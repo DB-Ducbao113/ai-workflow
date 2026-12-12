@@ -45,7 +45,7 @@ def sample_project() -> dict:
             "approval": "demo-only-no-client-approval",
             "logline": "A signal becomes a route, then a destination",
         },
-        "delivery": {"width": 720, "height": 405, "fps": 24,
+        "delivery": {"width": 768, "height": 432, "fps": 24,
                      "audio_sample_rate": 48000, "target": "web-sdr-reference"},
         "assets": [
             {"id": "drawn", "origin": "original procedural",
@@ -81,8 +81,8 @@ def validate(project: dict) -> int:
                      ("width", "height", "fps", "audio_sample_rate"))
     if any(type(x) is not int for x in (w, h, fps, sr)):
         raise ValueError("raster, FPS and sample rate must be exact integers")
-    if (w, h) != (720, 405) or fps != 24 or sr != 48000:
-        raise ValueError("reference renderer supports exactly 720x405/24fps/48kHz; production engines can implement other locked profiles")
+    if (w, h) != (768, 432) or fps != 24 or sr != 48000:
+        raise ValueError("reference renderer supports exactly 768x432/24fps/48kHz; production engines can implement other locked profiles")
     if deliver.get("target") != "web-sdr-reference":
         raise ValueError("unsupported reference delivery target")
     assets = project.get("assets")
@@ -266,7 +266,10 @@ def captions(project: dict) -> str:
 
 
 def run(argv: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(argv, check=True, capture_output=True, text=True)
+    try:
+        return subprocess.run(argv, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(f"tool failed ({exc.returncode}): {argv[0]}: {exc.stderr[-1800:]}") from exc
 
 
 def create_demo(target: Path) -> None:

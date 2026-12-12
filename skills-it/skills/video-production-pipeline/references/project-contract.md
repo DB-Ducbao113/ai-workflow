@@ -17,7 +17,7 @@ Required project fields:
         "approval": "demo-only-no-client-approval"
       },
       "delivery": {
-        "width": 720, "height": 405, "fps": 24,
+        "width": 768, "height": 432, "fps": 24,
         "audio_sample_rate": 48000, "target": "web-sdr-reference"
       },
       "assets": [
