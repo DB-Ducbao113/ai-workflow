@@ -34,3 +34,8 @@ Each specialist remains governed by the canonical `direct-video` and Gate 3, wit
 Install [Video Production Pipeline](skills-it/skills/video-production-pipeline/SKILL.md) for a complete direct-to-delivery production contract: approved script/shot list, real storyboard and animatic, scene source and rights, camera/actor/motion review, picture lock, audio/color/captions, export metadata, independent QA and archive.
 
 The bundled [reference CLI](skills-it/skills/video-production-pipeline/scripts/video_pipeline.py) creates and verifies an original six-second motion video with actual animated frames, synthetic stereo score and SRT. It needs Python/Pillow and an available FFmpeg with libx264/AAC plus ffprobe for rendering/verification. This small technical reference is not a substitute for a camera shoot, human acting, character rig, graded master or user acceptance of a film.
+
+## Voice casting and voice-over quality
+
+- [Voice Casting Direction](skills-it/skills/voice-casting-direction/SKILL.md) — research-driven voice shortlist for Vietnamese/English roles and local accents, a fixed audition script, sample WAV/sha256 validation, pronunciation and emotional-performance scoring, permission/consent verification and a mandatory owner approval record. The source catalog includes official FPT, Azure, Google and OpenAI voice IDs; Viettel/ElevenLabs are provider lookups whose dynamic IDs must not be guessed.
+- The [voice casting verifier](skills-it/skills/voice-casting-direction/scripts/voice_cast.py) **intentionally fails** final casting approval when no audio has been listened to and licensed. A system TTS voice or unit-test sine tone does not establish creative quality, commercial use rights or a person's consent.

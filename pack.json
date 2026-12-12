@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-design-media",
-  "pack_version": "0.4.0",
+  "pack_version": "0.5.0",
   "git_branch": "packs/design-media",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "maintained-pinned-specialist-pack",
@@ -72,6 +72,15 @@
       "gate": "3",
       "requires": [],
       "trigger": "Run an end-to-end cinematic, animation, branded video or short-film production workflow with script and shot approvals, versioned assets, storyboard, timed animatic, source capture/animation, editorial, sound, color, captions, frame-accurate export and independent QA. Use when asked to make a complete video, build a reusable video pipeline, or audit why a film's output is unfinished."
+    },
+    {
+      "id": "voice-casting-direction",
+      "path": "skills-it/skills/voice-casting-direction/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Cast and direct appropriate Vietnamese or English narration, characters and voice-over for filmmaking and animation. Research verified TTS voices, compare regional accent and emotional delivery through actual auditions, control pronunciation and pacing, document usage rights and cloning consent, and block release until voice approval and audio QA."
     }
   ],
   "files_sha256": {
@@ -120,11 +129,16 @@
     "skills-it/skills/storyboard-animatic/references/upstream-LICENSE.txt": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d",
     "skills-it/skills/storyboard-animatic/references/upstream-manifest.json": "13817bc252e9d53c334ffa0d2dc6ec657aaebd3c13f49b67cff738cf4d8aaed7",
     "skills-it/skills/storyboard-animatic/references/upstream-storyboard.md": "58ed7fe89b1340a74749d3b6b6226b5abc8ef016c888dd5257e188bd0714fcaf",
-    "skills-it/skills/video-production-pipeline/SKILL.md": "353831837253972e25edea797b2d056d22c6c1a43534f7e4de729d139db65ac5",
-    "skills-it/skills/video-production-pipeline/references/production-playbook.md": "4bfd37fe7928e7375d9388bd3872cb3056b7bc9458e07a7349dd5230545f57f0",
+    "skills-it/skills/video-production-pipeline/SKILL.md": "12cd815b40baa60ac44a8897069e07dddfb9ad98b08e52190ab06143594dd3ab",
+    "skills-it/skills/video-production-pipeline/references/production-playbook.md": "baf2dec1bbcbb9964e8f74cefce2d284ce1a4509a6411a3c47f532fc0c5c953a",
     "skills-it/skills/video-production-pipeline/references/project-contract.md": "bd17ae9411e8f55dae4c8c27c00035d1001b4f11a42139da9e17584c4e9ce19a",
     "skills-it/skills/video-production-pipeline/references/research-sources.md": "1283269f45d6dc64fbb5bfe6cdc4630761545ed893daf2c487fb472515309be9",
-    "skills-it/skills/video-production-pipeline/scripts/video_pipeline.py": "ba0215ab28384edb593f5129e337c59c94720777401f7710b9b0ba7473422f61"
+    "skills-it/skills/video-production-pipeline/scripts/video_pipeline.py": "ba0215ab28384edb593f5129e337c59c94720777401f7710b9b0ba7473422f61",
+    "skills-it/skills/voice-casting-direction/SKILL.md": "84f2f80778258067621b70fcd3978bc26a4fab9d4de12e80a75bd15e0b855072",
+    "skills-it/skills/voice-casting-direction/references/SOURCE.md": "04f1b362e8bfeeb453d5ebebac6867e6ae2d99d0024844449bc5a9c80c327ca6",
+    "skills-it/skills/voice-casting-direction/references/VOICE-AUDITION.md": "1b1b7030bdee218443ba76e14e129d53d59c96c75ec21837c9fb460f2b3e810d",
+    "skills-it/skills/voice-casting-direction/references/voice-catalog.json": "af07ec91467b330db0d3a1e875a9ddac74ca7c1503c25bbc9ff110cbfb9bed5e",
+    "skills-it/skills/voice-casting-direction/scripts/voice_cast.py": "53f89865f3332c3238bdac3179ff2d53563a72fd6fdbd1481fa7a1e81fe6d912"
   },
   "upstream_sources": [
     {

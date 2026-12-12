@@ -6,6 +6,7 @@ An **ordered handoff** with explicit proof is more useful than a list of unrelat
 | --- | --- | --- |
 | P0 Brief | Orchestrator, BA, Creative Director | Audience, platform, aspect, format/FPS, proposed duration, copyright/licensing, creative objective, acceptance checklist and budget; user-approved scope. |
 | P1 Story | director-performance, direct-video | Approved script/treatment, character/voice/look bible, beat map, pronunciation/research proof and continuity notes. |
+| P1b Voice casting | voice-casting-direction, director-performance | Identical audition script per candidate, actual recorded/played voice samples, correct language and local tones, fit/pauses scorecard, licensed usage/consent, approved voice ID and settings, voice glossary and scene timing. Do not select voices by catalog label alone. |
 | P2 Shots | shot-director | Stable shot IDs, purpose, timecode/frame count, lens and camera move start/stop, blocking, eyelines, source and sound cue per beat. |
 | P3 Boards | storyboard-animatic | Contact sheet, every shot panel, safe-zone and label timing; independently viewed images and scene-level feedback, user-approved direction. |
 | P4 Timed animatic | storyboard-animatic, film editor | Watchable rough video plus music/VO temp track if required, timecode and frame-perfect cut list, audible cues, notes and explicit approval. |

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-12",
+  "notes": "Metadata only. Audition quality, regional accent where unspecified and actual usage permission are UNVERIFIED until reviewed.",
+  "voices": [
+    {"provider": "fpt", "voice_id": "banmai", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "northern", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "fpt", "voice_id": "lannhi", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "southern", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "fpt", "voice_id": "leminh", "locale": "vi-VN", "listed_gender": "male", "listed_accent": "northern", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "fpt", "voice_id": "myan", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "central", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "fpt", "voice_id": "thuminh", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "northern", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "fpt", "voice_id": "giahuy", "locale": "vi-VN", "listed_gender": "male", "listed_accent": "central", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "fpt", "voice_id": "linhsan", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "southern", "source": "https://docs.fpt.ai/docs/vi/speech/api/text-to-speech/"},
+    {"provider": "azure", "voice_id": "vi-VN-HoaiMyNeural", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "unspecified", "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support"},
+    {"provider": "azure", "voice_id": "vi-VN-NamMinhNeural", "locale": "vi-VN", "listed_gender": "male", "listed_accent": "unspecified", "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support"},
+    {"provider": "azure", "voice_id": "vi-VN-Grant:MAI-Voice-2.1", "locale": "vi-VN", "listed_gender": "male", "listed_accent": "unspecified", "listed_style": "narrator and educational options", "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support"},
+    {"provider": "azure", "voice_id": "vi-VN-Harper:MAI-Voice-2.1", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "unspecified", "listed_style": "audiobook option", "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support"},
+    {"provider": "google", "voice_id": "vi-VN-Chirp3-HD-Achernar", "locale": "vi-VN", "listed_gender": "female", "listed_accent": "unspecified", "source": "https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types"},
+    {"provider": "google", "voice_id": "vi-VN-Chirp3-HD-Achird", "locale": "vi-VN", "listed_gender": "male", "listed_accent": "unspecified", "source": "https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types"},
+    {"provider": "openai", "voice_id": "marin", "locale": "en-US", "listed_gender": "unspecified", "listed_accent": "unspecified", "source": "https://developers.openai.com/api/docs/guides/text-to-speech"},
+    {"provider": "openai", "voice_id": "cedar", "locale": "en-US", "listed_gender": "unspecified", "listed_accent": "unspecified", "source": "https://developers.openai.com/api/docs/guides/text-to-speech"}
+  ],
+  "dynamic_providers": [
+    {"provider": "viettel", "lookup": "https://viettelai.vn/chuyen-giong-noi", "note": "Choose exact current account voice ID after audition, do not invent."},
+    {"provider": "elevenlabs", "lookup": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech", "note": "Use voice library ID of chosen current real entry and review license."}
+  ]
+}
