@@ -46,7 +46,9 @@ jobs:
     # Video codec and Rust toolchain compilation are expensive; run this
     # intentionally rather than compiling ffmpeg on every source-only push.
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    # The pinned prebuilt FFmpeg targets libx264 ABI 163 (Ubuntu 22.04).
+    # Ubuntu 24.04 provides ABI 164 and cannot link the published archive.
+    runs-on: ubuntu-22.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -66,10 +68,6 @@ jobs:
           cargo fframes new skill-smoke --backend cpu --format square --fps 15 --yes --dir "$RUNNER_TEMP/skill-smoke"
           python3 scripts/skill-smoke/fframes_smoke.py prepare --project "$RUNNER_TEMP/skill-smoke"
       - name: Build and execute fframes CLI smoke
-        env:
-          # Pinned prebuilt FFmpeg can target a different libx264 ABI than Ubuntu.
-          # Build FFmpeg against this runner's installed libx264-dev instead.
-          FFMPEG_FORCE_BUILD: '1'
         run: |
           cd "$RUNNER_TEMP/skill-smoke"
           cargo build --release
