@@ -100,6 +100,29 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(len(ids), 25)
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_fframes_source_guidance_preserves_qa_requirements(self):
+        self.assertEqual(packs.install("design-media", offline=True), 0)
+        source = (self.root / "skills-it/skills/fframes-video/SKILL.md").read_text()
+        self.assertIn("do not replace", source.lower())
+        self.assertIn("never replace required real device", source.lower())
+        self.assertIn("core QA gate", source)
+        self.assertIn("NOT_RUN", source)
+        self.assertIn("Rust/Cargo", source)
+
+    def test_karpathy_guidance_limits_scope_and_requires_verification(self):
+        self.assertEqual(packs.install("dev", offline=True), 0)
+        source = (self.root / "skills-it/skills/karpathy-guidelines/SKILL.md").read_text()
+        for required in (
+            "Understand before writing",
+            "Solve the required problem",
+            "Change only authorized scope",
+            "Measure completion",
+            "independent verification",
+            "cannot self-approve",
+        ):
+            self.assertIn(required, source)
+        self.assertIn("do not treat a refactoring opportunity as permission", source.lower())
+
     def test_pack_never_overwrites_different_existing_file(self):
         target = self.root / "skills-it/skills/3d-scene-qa/SKILL.md"
         target.parent.mkdir(parents=True, exist_ok=True)

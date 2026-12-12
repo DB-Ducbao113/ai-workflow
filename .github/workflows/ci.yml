@@ -2,6 +2,7 @@ name: Validate Agent Company OS core
 on:
   push:
   pull_request:
+  workflow_dispatch:
 jobs:
   core:
     runs-on: ubuntu-latest
@@ -41,3 +42,53 @@ jobs:
         run: |
           node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" guide "API gateway and database architecture" --json > "$RUNNER_TEMP/archify-guide.json"
           node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" validate architecture "$RUNNER_TEMP/archify-src/archify/examples/web-app.architecture.json" --quality showcase --json > "$RUNNER_TEMP/archify-validate.json"
+  fframes-functional-smoke:
+    # Video codec and Rust toolchain compilation are expensive; run this
+    # intentionally rather than compiling ffmpeg on every source-only push.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision FFmpeg and libraries in isolated runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pkg-config ffmpeg yasm nasm ninja-build libx264-dev libx265-dev libopus-dev libclang-dev clang libvpx-dev libasound2-dev
+      - name: Confirm Rust toolchain
+        run: rustc --version && cargo --version && ffprobe -version | head -n 1
+      - name: Install version-pinned official fframes scaffolder
+        run: cargo install --locked cargo-fframes --version 1.4.4
+      - name: Scaffold and prepare short visual/audio sequence
+        run: |
+          cargo fframes new skill-smoke --backend cpu --format square --fps 15 --yes --dir "$RUNNER_TEMP/skill-smoke"
+          python3 scripts/skill-smoke/fframes_smoke.py prepare --project "$RUNNER_TEMP/skill-smoke"
+      - name: Build and execute fframes CLI smoke
+        run: |
+          cd "$RUNNER_TEMP/skill-smoke"
+          cargo build --release
+          ./target/release/skill-smoke timeline --json > "$RUNNER_TEMP/timeline.json"
+          ./target/release/skill-smoke inspect all --json > "$RUNNER_TEMP/inspect.json"
+          ./target/release/skill-smoke frame 0.25s,1.0s -o "$RUNNER_TEMP/fframes-frames"
+          ./target/release/skill-smoke audio at 0.25s --json > "$RUNNER_TEMP/audio-at.json"
+          ./target/release/skill-smoke audio analyze --json > "$RUNNER_TEMP/audio-analyze.json"
+          ./target/release/skill-smoke render -o "$RUNNER_TEMP/fframes-smoke.mp4" --draft
+      - name: Inspect generated media streams
+        run: |
+          python3 scripts/skill-smoke/fframes_smoke.py verify \
+            --video "$RUNNER_TEMP/fframes-smoke.mp4" \
+            --frames "$RUNNER_TEMP/fframes-frames"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fframes-functional-evidence
+          path: |
+            ${{ runner.temp }}/fframes-smoke.mp4
+            ${{ runner.temp }}/fframes-frames
+            ${{ runner.temp }}/timeline.json
+            ${{ runner.temp }}/inspect.json
+            ${{ runner.temp }}/audio-at.json
+            ${{ runner.temp }}/audio-analyze.json
+          retention-days: 7
