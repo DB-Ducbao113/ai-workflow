@@ -98,13 +98,13 @@ jobs:
         with:
           node-version: '22'
       - name: Install visual storyboard Python dependencies
-        run: python3 -m pip install pillow==11.3.0 numpy==2.3.5 soundfile==0.13.1
+        run: python3 -m pip install pillow==11.3.0 numpy==2.3.5 soundfile==0.13.1 scipy==1.16.3 numba==0.62.1
       - name: Fetch and verify the exact ANVEAI storyboard source revision
         run: |
           git init -q "$RUNNER_TEMP/anve-storyboard-source"
           git -C "$RUNNER_TEMP/anve-storyboard-source" remote add origin https://github.com/ANVEAI/motion-pack.git
           git -C "$RUNNER_TEMP/anve-storyboard-source" sparse-checkout init --cone
-          git -C "$RUNNER_TEMP/anve-storyboard-source" sparse-checkout set storyboard skills/story-script skills/frame-design type templates/_shared/fonts
+          git -C "$RUNNER_TEMP/anve-storyboard-source" sparse-checkout set storyboard skills/story-script skills/frame-design type templates/_shared/fonts music sfx
           git -C "$RUNNER_TEMP/anve-storyboard-source" fetch --depth 1 --filter=blob:none origin 33f36b3f1a3c69a12352cf2a55e29b446cfeb991
           git -C "$RUNNER_TEMP/anve-storyboard-source" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/anve-storyboard-source" rev-parse HEAD)" = "33f36b3f1a3c69a12352cf2a55e29b446cfeb991"
