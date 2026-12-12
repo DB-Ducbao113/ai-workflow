@@ -3,7 +3,7 @@ name: scrolltide-ai-studio
 description: Build source-grounded scroll-driven React websites with pinned films, parallax layers, self-drawing SVG paths and horizontal storytelling; validate the running site at desktop and mobile scroll checkpoints and prepare full-source builder handoffs. Use for approved website, landing-page, portfolio, scrollytelling or scroll-motion redesign requests.
 ---
 
-> Agent Company OS specialist owned by `ui-ux-design`, Gate 3. Follow core AGENTS.md and workflow/MASTER-WORKFLOW.md. This specialist has no independent gate, permission to publish, or authority to replace existing brand/design requirements.
+> Agent Company OS: this is a specialist owned by `ui-ux-design` (Gate 3). Follow core AGENTS.md and workflow/MASTER-WORKFLOW.md. This specialist has no independent gate, permission to publish, or authority to replace existing brand/design requirements.
 
 # Scrolltide AI Studio — scroll narrative with real visual checks
 
