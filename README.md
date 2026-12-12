@@ -30,9 +30,9 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 
 | Branch | Scope | Skills |
 | --- | --- | ---: |
-| [`packs/dev`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/dev) | Graphify codebase graph, Archify diagrams and developer integrations | 3 |
+| [`packs/dev`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/dev) | Graphify, Archify, Karpathy-inspired coding discipline and integrations | 4 |
 | [`packs/3d`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/3d) | Characters, chibi, environments, rigging, cinematics, 3D QA | 6 |
-| [`packs/design-media`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/design-media) | Video scripts, storyboards, animation direction, voice and edit review | 1 |
+| [`packs/design-media`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/design-media) | Video direction, fframes Rust/SVG motion, real imagery and audio | 2 |
 | [`packs/web`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/web) | Web, frontend, performance, accessibility | 9 |
 | [`packs/mobile`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/mobile) | Flutter, iOS, mobile QA | 7 |
 | [`packs/backend-data`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/backend-data) | Backend, data and API integrations | 4 |
@@ -41,9 +41,11 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 | [`packs/ai-research`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/ai-research) | Scientific verification and AI engineering | 10 |
 | [`packs/hackathon`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/hackathon) | Time-limited challenge delivery | 1 |
 
-**49 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
+**51 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
 
 Archify is available through `python3 scripts/packs.py install dev`. Its rendering CLI is a separate pinned Apache-2.0 upstream runtime; read the installed `skills-it/skills/archify/SKILL.md` for the verified bootstrap procedure and Node.js prerequisites.
+
+Use `python3 scripts/packs.py install design-media` for `direct-video` and `fframes-video` (Rust/FFmpeg video production). Use `python3 scripts/packs.py install dev` for `karpathy-guidelines` (minimal, surgical, verified coding changes). Both are adaptations with pinned upstream references; toolchains and host activation are separate from skill installation.
 
 ## Core responsibilities
 

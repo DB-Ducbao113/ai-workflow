@@ -40,6 +40,10 @@ class PackInstallTests(unittest.TestCase):
             "git", "fetch", "-q", "--no-tags", str(SOURCE),
             "refs/heads/packs/dev:refs/heads/packs/dev",
         ], cwd=self.root, check=True)
+        subprocess.run([
+            "git", "fetch", "-q", "--no-tags", str(SOURCE),
+            "refs/heads/packs/design-media:refs/heads/packs/design-media",
+        ], cwd=self.root, check=True)
         original = {
             key: getattr(packs, key)
             for key in ("ROOT", "CATALOG", "REGISTRY", "MARKETPLACE")
@@ -62,13 +66,39 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("dev", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         skills = {item["id"]: item for item in registry["skills"]}
-        self.assertEqual(len(skills), 22)
+        self.assertEqual(len(skills), 23)
         self.assertEqual(skills["archify"]["owner"], "solution-architect")
         self.assertEqual(skills["archify"]["gate"], "2")
         self.assertTrue((self.root / "skills-it/skills/archify/SKILL.md").is_file())
         self.assertTrue((self.root / "skills-it/skills/archify/scripts/bootstrap_archify.py").is_file())
+        self.assertEqual(skills["karpathy-guidelines"]["owner"], "developer")
+        self.assertEqual(skills["karpathy-guidelines"]["gate"], "5")
+        self.assertTrue((self.root / "skills-it/skills/karpathy-guidelines/references/upstream-SKILL.md").is_file())
         self.assertEqual(packs.install("dev", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 22)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 23)
+
+    def test_design_media_pack_imports_fframes_with_source_attribution(self):
+        self.assertEqual(packs.install("design-media", offline=True), 0)
+        registry = json.loads(packs.REGISTRY.read_text())
+        skills = {item["id"]: item for item in registry["skills"]}
+        self.assertEqual(len(skills), 21)
+        self.assertEqual(skills["fframes-video"]["owner"], "ui-ux-design")
+        self.assertEqual(skills["fframes-video"]["gate"], "3")
+        refs = self.root / "skills-it/skills/fframes-video/references"
+        self.assertTrue((refs / "api.md").is_file())
+        self.assertTrue((refs / "audio.md").is_file())
+        self.assertIn("MIT License", (refs / "upstream-LICENSE.txt").read_text())
+        self.assertIn("dmtrKovalenko/fframes", (refs / "SOURCE.md").read_text())
+        self.assertEqual(packs.install("design-media", offline=True), 0)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 21)
+
+    def test_both_domain_packs_install_without_duplicate_skills(self):
+        self.assertEqual(packs.install("dev", offline=True), 0)
+        self.assertEqual(packs.install("design-media", offline=True), 0)
+        registry = json.loads(packs.REGISTRY.read_text())
+        ids = [item["id"] for item in registry["skills"]]
+        self.assertEqual(len(ids), 25)
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_pack_never_overwrites_different_existing_file(self):
         target = self.root / "skills-it/skills/3d-scene-qa/SKILL.md"

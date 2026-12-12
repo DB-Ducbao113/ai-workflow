@@ -62,21 +62,23 @@
     {
       "name": "design-media",
       "branch": "packs/design-media",
-      "commit": "1f8923759f48bcafdc80f7f002f283e652682ce5",
-      "purpose": "Video scripting, storyboarding, direction and sound",
+      "commit": "8e3a4932e08938e4ad02f03e72314cb6f08b4d88",
+      "purpose": "Video direction, frame-accurate Rust/SVG production, real visual assets and audio",
       "skills": [
-        "direct-video"
+        "direct-video",
+        "fframes-video"
       ]
     },
     {
       "name": "dev",
       "branch": "packs/dev",
-      "commit": "27f70dae158060b83e1209ebe0ff904c63148e00",
-      "purpose": "Codebase knowledge graphs, interactive Archify diagrams and developer integrations",
+      "commit": "bab81a5e63254ac0fab5aab57577d74eabc63603",
+      "purpose": "Codebase mapping, architecture, disciplined coding, developer integrations",
       "skills": [
         "graphify-codebase",
         "meta-developer-platform",
-        "archify"
+        "archify",
+        "karpathy-guidelines"
       ]
     },
     {

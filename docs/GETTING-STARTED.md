@@ -28,6 +28,10 @@ python3 scripts/validate-skill-registry.py
 
 For a 3D cinematic sequence, install `3d`. For video scripts, sound and illustrated narration, install `design-media` as well. For a web product, select `web`, and add `security` only if its specific expertise is needed. The pack manager verifies the exact commit in `packs/CATALOG.json` and checks each file's SHA-256 before copying it.
 
+For video production with timecoded SVG/Rust motion and real 2D assets, install `design-media` to use `direct-video` for story direction and `fframes-video` for code-rendered frames and audio. The official fframes engine requires an independently provisioned Rust/Cargo and FFmpeg toolchain. The skill references are pinned to an audited upstream Git revision; installing a pack does not install or compile fframes.
+
+For software changes, install `dev` to use `karpathy-guidelines` alongside Graphify and Archify. This skill applies minimal-change coding practices under the canonical Developer, Code Review and QA gates; it does not disable tests or override scope decisions. It is a community adaptation of Andrej Karpathy's public coding observations, not an official skill by Karpathy.
+
 For a source-backed interactive architecture map, install `dev`:
 
 ```bash
