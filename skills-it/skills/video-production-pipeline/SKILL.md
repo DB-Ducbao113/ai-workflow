@@ -3,7 +3,7 @@ name: video-production-pipeline
 description: Run an end-to-end cinematic, animation, branded video or short-film production workflow with script and shot approvals, versioned assets, storyboard, timed animatic, source capture/animation, editorial, sound, color, captions, frame-accurate export and independent QA. Use when asked to make a complete video, build a reusable video pipeline, or audit why a film's output is unfinished.
 ---
 
-> Agent Company OS: specialist owned by ui-ux-design (Gate 3). Root Orchestrator, user approval, implementation and independent QA gates remain authoritative. This is a production recipe and a small runnable reference smoke, not an independent workflow controller, a video generation model or a substitute for filmmaking judgment.
+> Agent Company OS: this is a specialist owned by `ui-ux-design` (Gate 3). Root Orchestrator, user approval, implementation and independent QA gates remain authoritative. This is a production recipe and a small runnable reference smoke, not an independent workflow controller, a video generation model or a substitute for filmmaking judgment.
 
 # End-to-end video production
 
