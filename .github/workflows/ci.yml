@@ -66,6 +66,10 @@ jobs:
           cargo fframes new skill-smoke --backend cpu --format square --fps 15 --yes --dir "$RUNNER_TEMP/skill-smoke"
           python3 scripts/skill-smoke/fframes_smoke.py prepare --project "$RUNNER_TEMP/skill-smoke"
       - name: Build and execute fframes CLI smoke
+        env:
+          # Pinned prebuilt FFmpeg can target a different libx264 ABI than Ubuntu.
+          # Build FFmpeg against this runner's installed libx264-dev instead.
+          FFMPEG_FORCE_BUILD: '1'
         run: |
           cd "$RUNNER_TEMP/skill-smoke"
           cargo build --release
