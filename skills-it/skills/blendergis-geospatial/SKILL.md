@@ -3,7 +3,7 @@ name: blendergis-geospatial
 description: Import and validate georeferenced terrain, OpenStreetMap roads and buildings, DEM/GeoTIFF rasters and Shapefiles into Blender using the pinned BlenderGIS add-on; preserve coordinate reference systems and geospatial provenance. Use for GIS-backed 3D landscapes, physical scale cityscapes and location-correct Blender environments.
 ---
 
-> Agent Company OS specialist owned by `developer`, Gate 5. Respect approved architecture, design, research boundaries, QA and publishing controls. This skill does not change existing motion/physics algorithms or create a second review gate.
+> Agent Company OS: this is a specialist owned by `developer` (Gate 5). Respect approved architecture, design, research boundaries, QA and publishing controls. This skill does not change existing motion/physics algorithms or create a second review gate.
 
 # BlenderGIS — geospatial 3D environments
 
