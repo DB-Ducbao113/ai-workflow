@@ -158,11 +158,11 @@ jobs:
         with:
           name: video-end-to-end-evidence
           path: |
-            \${{ runner.temp }}/video-plan/project.json
-            \${{ runner.temp }}/video-master/review.mp4
-            \${{ runner.temp }}/video-master/original-score.wav
-            \${{ runner.temp }}/video-master/captions.srt
-            \${{ runner.temp }}/video-master/qa
+            ${{ runner.temp }}/video-plan/project.json
+            ${{ runner.temp }}/video-master/review.mp4
+            ${{ runner.temp }}/video-master/original-score.wav
+            ${{ runner.temp }}/video-master/captions.srt
+            ${{ runner.temp }}/video-master/qa
           retention-days: 7
   fframes-functional-smoke:
     # Video codec and Rust toolchain compilation are expensive; run this

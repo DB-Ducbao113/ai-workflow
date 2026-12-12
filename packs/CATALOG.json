@@ -64,7 +64,7 @@
     {
       "name": "design-media",
       "branch": "packs/design-media",
-      "commit": "46d752d4b138ed18110afdcf8a985d6f52c275b6",
+      "commit": "7c2d62fed9e643f0c53cdca78d4c6b75d348c719",
       "purpose": "End-to-end video production, direction, storyboard/animatics, actor performance, editorial/postproduction QA and fframes",
       "skills": [
         "direct-video",
