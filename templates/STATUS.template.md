@@ -19,3 +19,7 @@ Retired aliases resolved: [if any]
 ## Decision ledger
 
 Append each action and verifier command/exit code, input/output/report digests, evidence, and verdict. For blocked work record owner, blockedAtStage, resumeStage, and nextAction. Preserve old attempts and failures; do not replace history with a new PASS. Follow [worker guards](../workflow/WORKER-GUARDS.md).
+
+## Terminal closeout requirements
+
+Before closing any task, generate the four-part report from `templates/TASK-FINAL-REPORT.template.md`. Verify planned/completed item counts and every PASS/FAIL/BLOCKED/NOT_RUN status, real evidence, exact stop reason, user support and executable next action. Run `python3 scripts/verify-task-final-report.py <report.md>` and preserve outstanding work in this STATUS record.

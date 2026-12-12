@@ -61,7 +61,7 @@ class PackInstallTests(unittest.TestCase):
     def test_pack_3d_install_is_verified_and_registered(self):
         self.assertEqual(packs.install("3d", offline=True), 0)
         current = json.loads(packs.REGISTRY.read_text())
-        self.assertEqual(len(current["skills"]), 26)
+        self.assertEqual(len(current["skills"]), 27)
         self.assertTrue((self.root / "skills-it/skills/3d-character-artist/SKILL.md").exists())
         gis = next(x for x in current["skills"] if x["id"] == "blendergis-geospatial")
         self.assertEqual((gis["owner"], gis["gate"]), ("developer", "5"))
@@ -69,7 +69,12 @@ class PackInstallTests(unittest.TestCase):
         self.assertIn("GNU GPL v3", info)
         self.assertFalse((self.root / "skills-it/skills/blendergis-geospatial/operators").exists())
         self.assertEqual(packs.install("3d", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 26)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 27)
+        previs = self.root / "skills-it/skills/blender-previs-storyboard"
+        self.assertTrue((previs / "scripts/bx_previs.py").is_file())
+        self.assertTrue((previs / "scripts/smoke_previs.py").is_file())
+        self.assertEqual(next(s for s in current["skills"] if s["id"] == "blender-previs-storyboard")["owner"], "developer")
+        self.assertFalse((previs / "scripts/__pycache__").exists())
 
     def test_scrolltide_web_pack_install_and_restricted_source_excluded(self):
         self.assertEqual(packs.install("web", offline=True), 0)
@@ -93,7 +98,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("3d", offline=True), 0)
         current = json.loads(packs.REGISTRY.read_text())
         ids = [item["id"] for item in current["skills"]]
-        self.assertEqual(len(ids), 36)
+        self.assertEqual(len(ids), 37)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_dev_pack_installs_archify_under_architect_gate(self):
@@ -115,7 +120,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         skills = {item["id"]: item for item in registry["skills"]}
-        self.assertEqual(len(skills), 21)
+        self.assertEqual(len(skills), 25)
         self.assertEqual(skills["fframes-video"]["owner"], "ui-ux-design")
         self.assertEqual(skills["fframes-video"]["gate"], "3")
         refs = self.root / "skills-it/skills/fframes-video/references"
@@ -123,15 +128,23 @@ class PackInstallTests(unittest.TestCase):
         self.assertTrue((refs / "audio.md").is_file())
         self.assertIn("MIT License", (refs / "upstream-LICENSE.txt").read_text())
         self.assertIn("dmtrKovalenko/fframes", (refs / "SOURCE.md").read_text())
+        for name in ("shot-director", "storyboard-animatic", "director-performance", "film-postproduction"):
+            self.assertEqual((skills[name]["owner"], skills[name]["gate"]), ("ui-ux-design", "3"))
+            base = self.root / "skills-it/skills" / name
+            self.assertTrue((base / "SKILL.md").is_file())
+            self.assertIn("MIT", (base / "references/SOURCE.md").read_text())
+        self.assertTrue((self.root / "skills-it/skills/shot-director/references/moves.md").is_file())
+        self.assertIn("Planned skills", (self.root / "skills-it/skills/film-postproduction/references/editing-roadmap.md").read_text())
+        self.assertIn("never represented as a final film", (self.root / "skills-it/skills/storyboard-animatic/SKILL.md").read_text())
         self.assertEqual(packs.install("design-media", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 21)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 25)
 
     def test_both_domain_packs_install_without_duplicate_skills(self):
         self.assertEqual(packs.install("dev", offline=True), 0)
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         ids = [item["id"] for item in registry["skills"]]
-        self.assertEqual(len(ids), 25)
+        self.assertEqual(len(ids), 29)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_fframes_source_guidance_preserves_qa_requirements(self):

@@ -5,8 +5,8 @@
     {
       "name": "3d",
       "branch": "packs/3d",
-      "commit": "1728701ef9e6787faf44903bbb2613c731f680ba",
-      "purpose": "3D, geospatial terrain, BlenderGIS, environments and scene QA",
+      "commit": "de179086cd4520df3dcbdc0cc1e861c9bcf45a3b",
+      "purpose": "Character/scene 3D, Blender geospatial imports, Scenario previs, camera/animatic QA",
       "skills": [
         "3d-reconstruction-specialist",
         "3d-environment-artist",
@@ -14,7 +14,8 @@
         "3d-character-artist",
         "3d-character-rigger",
         "3d-scene-qa",
-        "blendergis-geospatial"
+        "blendergis-geospatial",
+        "blender-previs-storyboard"
       ]
     },
     {
@@ -63,11 +64,15 @@
     {
       "name": "design-media",
       "branch": "packs/design-media",
-      "commit": "8e3a4932e08938e4ad02f03e72314cb6f08b4d88",
-      "purpose": "Video direction, frame-accurate Rust/SVG production, real visual assets and audio",
+      "commit": "a826f5c818587e035691962a751a19d1052d98da",
+      "purpose": "Film direction, camera shots, storyboards, animatics, performance, postproduction QA and fframes",
       "skills": [
         "direct-video",
-        "fframes-video"
+        "fframes-video",
+        "shot-director",
+        "storyboard-animatic",
+        "director-performance",
+        "film-postproduction"
       ]
     },
     {

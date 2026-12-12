@@ -90,3 +90,7 @@ Requirements changing mid-flight is normal; absorbing them silently is not.
 
 ## Retrospective (after Gate 8)
 Once a task is released (or closed), the Orchestrator appends a short lessons record to the task folder: what went well, what failed or surprised, which assumptions proved wrong, and what the company should do differently next time. Lessons that are durable (project facts, conventions, recurring pitfalls) are **proposed** as updates to `constitution/PROJECT-PROFILE.md` — the Orchestrator records the rationale and updates them within the authorized task (see AGENTS.md).
+
+## Mandatory terminal task report
+
+After execution, verification and any authorized publish/merge, the Orchestrator must produce the four-part final report required by [TASK-CLOSEOUT-CONTRACT.md](TASK-CLOSEOUT-CONTRACT.md), even on FAIL, BLOCKED or interrupted tasks. Say whether **the entire plan** is complete YES/NO; enumerate every significant PASS/FAIL/BLOCKED/NOT_RUN item with evidence; give the specific reason for stopping; and name exact user support or next action. Record incomplete work as a checkpoint. Do not claim a finished plan because this turn ended, some CI tests passed, or a commit was pushed. Where durable report records are needed, use the template and `scripts/verify-task-final-report.py`.

@@ -83,3 +83,9 @@ A correct file structure does not substitute for independent functional, visual,
 Develop new domain skill content in its own `packs/<domain>` branch. The branches are separate source histories and must **not** be merged directly into the core. Include `SKILL.md`, optional references/tests and the refreshed `pack.json`. Review, pin and validate the new branch revision in `packs/CATALOG.json`. Only core orchestration, shared policy, templates, and installation logic belong on `main`.
 
 Run the repository checks before proposing changes and retain exact file and commit evidence.
+
+## Film directing and truthful closeout
+
+Install `design-media` for film shot grammar, storyboard/animatic guidance, actor performance direction and postproduction QA; install `3d` for an executable Blender 3D previs helper. Source-only guidance is not a fully provisioned video/voice/color runtime; review each external dependency before claiming a functional PASS.
+
+Every completed, partially completed or blocked task requires four explicit statements: full plan YES/NO; per-item PASS/FAIL/BLOCKED/NOT_RUN and evidence; the exact reason work stopped; and user action or next executable step. See `workflow/TASK-CLOSEOUT-CONTRACT.md` and `templates/TASK-FINAL-REPORT.template.md`. Validate durable reports with `python3 scripts/verify-task-final-report.py report.md`.

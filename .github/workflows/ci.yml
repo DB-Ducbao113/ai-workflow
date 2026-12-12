@@ -11,6 +11,7 @@ on:
           - all
           - scrolltide
           - fframes
+          - film
         default: all
 jobs:
   core:
@@ -82,6 +83,44 @@ jobs:
         with:
           name: scrolltide-browser-evidence
           path: ${{ runner.temp }}/scrolltide-smoke-shots
+          retention-days: 7
+  film-storyboard-smoke:
+    # Source-only visual test. Audio+MP4 ANVEAI animatic needs separate SFX/music.
+    if: github.event_name == 'workflow_dispatch' && (inputs.smoke == 'film' || inputs.smoke == 'all')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install visual storyboard Python dependencies
+        run: python3 -m pip install pillow==11.3.0 numpy==2.3.5 soundfile==0.13.1
+      - name: Fetch and verify the exact ANVEAI storyboard source revision
+        run: |
+          git init -q "$RUNNER_TEMP/anve-storyboard-source"
+          git -C "$RUNNER_TEMP/anve-storyboard-source" remote add origin https://github.com/ANVEAI/motion-pack.git
+          git -C "$RUNNER_TEMP/anve-storyboard-source" sparse-checkout init --cone
+          git -C "$RUNNER_TEMP/anve-storyboard-source" sparse-checkout set storyboard skills/story-script skills/frame-design type templates/_shared/fonts
+          git -C "$RUNNER_TEMP/anve-storyboard-source" fetch --depth 1 --filter=blob:none origin 33f36b3f1a3c69a12352cf2a55e29b446cfeb991
+          git -C "$RUNNER_TEMP/anve-storyboard-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/anve-storyboard-source" rev-parse HEAD)" = "33f36b3f1a3c69a12352cf2a55e29b446cfeb991"
+          echo '7358a957aac90bb9927f0f18331a2c215f0edc86dbdce89422dc6ff148ddb99d  '"$RUNNER_TEMP/anve-storyboard-source/storyboard/board.py" | sha256sum -c -
+      - name: Render actual storyboard PNGs and validate shot-panel parity
+        run: |
+          python3 "$RUNNER_TEMP/anve-storyboard-source/storyboard/board.py" \
+            "$RUNNER_TEMP/anve-storyboard-source/skills/story-script/assets/shotlist.example.json" \
+            --design "$RUNNER_TEMP/anve-storyboard-source/skills/frame-design/assets/design.example.json" \
+            --out /tmp/aco-film-storyboard-smoke --no-animatic --no-pdf
+          python3 scripts/skill-smoke/film_storyboard_smoke.py /tmp/aco-film-storyboard-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-storyboard-visual-evidence
+          path: /tmp/aco-film-storyboard-smoke
           retention-days: 7
   fframes-functional-smoke:
     # Video codec and Rust toolchain compilation are expensive; run this
