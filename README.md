@@ -25,3 +25,7 @@ branch is not an automatically loaded skill module.
 ## Real-world geospatial scenes
 
 - [BlenderGIS geospatial](skills-it/skills/blendergis-geospatial/SKILL.md) — `developer`, Gate 5. Pinned GPLv3 Blender add-on integration for OSM, Shapefile, DEM/GeoTIFF and georeferenced terrain. The actual external add-on is not embedded in this source-only pack; host installation, optional dependencies and each importer must be tested separately.
+
+## Cinematic previsualization
+
+- [Blender Previs & Storyboard](skills-it/skills/blender-previs-storyboard/SKILL.md): pinned MIT Scenario `bx_previs.py` helper to build real camera shots, proxy characters, Workbench renders, contact sheets and editable Blender projects. Run `blender -b --python skills-it/skills/blender-previs-storyboard/scripts/smoke_previs.py -- --out /absolute/path` before claiming a compatible Blender runtime.

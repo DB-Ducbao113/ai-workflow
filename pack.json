@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-3d",
-  "pack_version": "0.2.0",
+  "pack_version": "0.3.0",
   "git_branch": "packs/3d",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "maintained-pinned-specialist-pack",
@@ -74,6 +74,15 @@
       "gate": "5",
       "requires": [],
       "trigger": "Import and validate georeferenced terrain, OpenStreetMap roads and buildings, DEM/GeoTIFF rasters and Shapefiles into Blender using the pinned BlenderGIS add-on; preserve coordinate reference systems and geospatial provenance. Use for GIS-backed 3D landscapes, physical scale cityscapes and location-correct Blender environments."
+    },
+    {
+      "id": "blender-previs-storyboard",
+      "path": "skills-it/skills/blender-previs-storyboard/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Convert an approved film beat list and shot table into testable Blender 3D previsualization with mannequin blocking, pinned cameras, focal lengths, shot markers, contact sheets and editable animatic evidence. Use for practical storyboarding, camera blocking and inspecting cuts before high-quality 3D rendering."
     }
   ],
   "files_sha256": {
@@ -116,6 +125,16 @@
     "skills-it/skills/3d-scene-qa/scripts/audit_gallery.py": "1224e14f0d3b47881ea5823f24da7aaa308e8a577223f26a685471c5feb88ca3",
     "skills-it/skills/3d-scene-qa/scripts/audit_nova.py": "1c9cbe3116939d0da0baeadbffe9dad696f3f4c30281103bdb8f18e60b90987f",
     "skills-it/skills/3d-scene-qa/scripts/audit_organic_sculpt.py": "ea3c8a1e5b3f2bd902f499cd7209a509211885f2d04732e959a8df634eadc1e3",
+    "skills-it/skills/blender-previs-storyboard/SKILL.md": "8c57324a819deef9cf9bb3962161b072b2df46add373cc5cc78de0cc37c64983",
+    "skills-it/skills/blender-previs-storyboard/references/SOURCE.md": "c0e1cd4f297163e0631df4f4fdc658b7bf78e1c060cc110f731efaebffd8cb67",
+    "skills-it/skills/blender-previs-storyboard/references/critique.md": "6fa0e16993da3852327f5d077bb55015f38d608a6aebfd02ef25f588b5fcbe09",
+    "skills-it/skills/blender-previs-storyboard/references/expert-notes.md": "f0278d0d1d85b4b42486a9e1b5c21442eaff72f9d26e3bb725516ba37287ee93",
+    "skills-it/skills/blender-previs-storyboard/references/procedures.md": "8a5688e27882bb462e8a01cec1d1b0738d18f22efffd58f2479b162143c616ac",
+    "skills-it/skills/blender-previs-storyboard/references/sources.md": "4519a47d4d30b4bdde0a317c0186144d8a8396d0a7ea9f81f4c07de1c6db8db6",
+    "skills-it/skills/blender-previs-storyboard/references/upstream-LICENSE.txt": "26f54ae8c2f3d1fb0e3f810a599e6fb51852d1f176b97578961826be3bb98cef",
+    "skills-it/skills/blender-previs-storyboard/references/upstream-SKILL.md": "6cd8d335f2c98d05d2a03f1440224531c8ac082ad1b21ac5ab513d926b261d22",
+    "skills-it/skills/blender-previs-storyboard/scripts/bx_previs.py": "8fdbcfb77f42bbfaac403bff5a163d0a7f741e2813c671172c5f068f607572ad",
+    "skills-it/skills/blender-previs-storyboard/scripts/smoke_previs.py": "306f1473e077d08db3f2466c0f050107db1ae52fa26c60d4e1af7cc4415c817b",
     "skills-it/skills/blendergis-geospatial/SKILL.md": "2aea421148d4facdbaf7ad4b8fe9832e485f124172cfad24c7668c220752cfc6",
     "skills-it/skills/blendergis-geospatial/references/SOURCE.md": "d3f62072ac1b4f3dc50700337b9e8d9bbf5379aaf8b25e23a9e02f99a96725e3"
   },
@@ -126,6 +145,13 @@
       "commit": "2add45ffec547f419cc77563a7fe976fd6c8f0c4",
       "license": "GPL-3.0 external add-on, source not vendored",
       "integration_skill": "blendergis-geospatial"
+    },
+    {
+      "name": "blender-previs-storyboard",
+      "repo": "https://github.com/scenario-labs/skills",
+      "commit": "a0dcdb3e8fddec61804d28351c930729b98ea398",
+      "license": "MIT",
+      "integration_skill": "blender-previs-storyboard"
     }
   ]
 }
