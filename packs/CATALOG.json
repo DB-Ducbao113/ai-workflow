@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "repository": "DB-Ducbao113/agent-company-os",
+  "repository": "DB-Ducbao113/ai-workflow",
   "packs": [
     {
       "name": "3d",
       "branch": "packs/3d",
-      "commit": "de179086cd4520df3dcbdc0cc1e861c9bcf45a3b",
+      "commit": "d886aa749b74cb538c43f69eeca77933a2656467",
       "purpose": "Character/scene 3D, Blender geospatial imports, Scenario previs, camera/animatic QA",
       "skills": [
         "3d-reconstruction-specialist",
@@ -21,7 +21,7 @@
     {
       "name": "ai-research",
       "branch": "packs/ai-research",
-      "commit": "d0b4881520bc3969100752e7147b118f49fb1d24",
+      "commit": "94537ee997c07d92aeb4b26f56a0d69175b38382",
       "purpose": "Scientific validation and AI engineering",
       "skills": [
         "scientific-algorithm-engineer",
@@ -39,7 +39,7 @@
     {
       "name": "backend-data",
       "branch": "packs/backend-data",
-      "commit": "03fa2e555f385375bec3b6b41880eab726170fca",
+      "commit": "ae01e04356142261840561831416b1f3877ef1ce",
       "purpose": "Backend, APIs and data",
       "skills": [
         "backend-developer",
@@ -51,7 +51,7 @@
     {
       "name": "cloud",
       "branch": "packs/cloud",
-      "commit": "47676ba93f02a489418cd1e11258d79eabb6bc13",
+      "commit": "c7759d34f075b14288d3513219138e7d279c1cc5",
       "purpose": "Cloud platforms and SRE",
       "skills": [
         "google-cloud-engineering",
@@ -64,7 +64,7 @@
     {
       "name": "design-media",
       "branch": "packs/design-media",
-      "commit": "a825c222bc90ca552d246b3a46514e9d9c614947",
+      "commit": "cf6cb6659d368f3f9bad8db30d91a54a4ae07f70",
       "purpose": "Video direction, voice casting/VO auditions, storyboards, animatics, sound, picture lock and delivery QA",
       "skills": [
         "direct-video",
@@ -80,7 +80,7 @@
     {
       "name": "dev",
       "branch": "packs/dev",
-      "commit": "bab81a5e63254ac0fab5aab57577d74eabc63603",
+      "commit": "2e7fa4730e7a307067d5bc2f7134dab129cb869d",
       "purpose": "Codebase mapping, architecture, disciplined coding, developer integrations",
       "skills": [
         "graphify-codebase",
@@ -92,7 +92,7 @@
     {
       "name": "hackathon",
       "branch": "packs/hackathon",
-      "commit": "f8bb3e08dba5ef466d6275fe448a3e42b8cf510c",
+      "commit": "20a440158f00fc7e1c300e473340482494eb9a9c",
       "purpose": "Hackathon delivery",
       "skills": [
         "hackathon-delivery"
@@ -101,7 +101,7 @@
     {
       "name": "mobile",
       "branch": "packs/mobile",
-      "commit": "2b5e9136ca0d77f15f2f030de13db48dfbd1bb28",
+      "commit": "594d6e788b73d54b384184bf42db0a87f8114db6",
       "purpose": "Mobile, Flutter and iOS",
       "skills": [
         "flutter-developer",
@@ -116,7 +116,7 @@
     {
       "name": "security",
       "branch": "packs/security",
-      "commit": "7f5ad975ba5680a88426c528a4e41c1ae2a5807c",
+      "commit": "3ef167b8b870dde0fedd448b9eea5fcdd743d314",
       "purpose": "Source and application security",
       "skills": [
         "source-code-protection-specialist",
@@ -127,7 +127,7 @@
     {
       "name": "web",
       "branch": "packs/web",
-      "commit": "abe756c211e5071f06625bf40334ad24a7b1669b",
+      "commit": "d41eb9622ddd4f08294871f561a0137a9ec1a755",
       "purpose": "Web UI, scroll-driven visual narratives and responsive screenshot QA",
       "skills": [
         "frontend-developer",
