@@ -19,3 +19,12 @@ scripts and tests. Relative links to core AGENTS.md / workflow can
 be unresolved here by design. `pack.json` pins each exported file's
 SHA-256 hash. The core remains the only workflow authority. A Git
 branch is not an automatically loaded skill module.
+
+## Film production direction pack
+
+- [Shot Director](skills-it/skills/shot-director/SKILL.md): executable camera, shot and lens grammar; licensed AustinZ21 references.
+- [Storyboard / Animatic](skills-it/skills/storyboard-animatic/SKILL.md): screenplay-to-board panels and timed edit checks based on pinned ANVEAI instructions; the large external renderer is NOT bundled automatically.
+- [Director Performance](skills-it/skills/director-performance/SKILL.md): implemented DenisHumen scene breakdown and performance notes for actors, animation and voice-over.
+- [Film Postproduction](skills-it/skills/film-postproduction/SKILL.md): editing, sound, grading and export review contract. The upstream DenisHumen editing/audio/color material is marked PLANNED, not presented as already operational software.
+
+Each specialist remains governed by the canonical `direct-video` and Gate 3, with independent QA for any delivered video. Review storyboard contact sheets and real animatics before approval.

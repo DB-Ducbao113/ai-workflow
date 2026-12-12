@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-design-media",
-  "pack_version": "0.2.0",
+  "pack_version": "0.3.0",
   "git_branch": "packs/design-media",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "maintained-pinned-specialist-pack",
@@ -27,6 +27,42 @@
       "gate": "3",
       "requires": [],
       "trigger": "Build and verify code-driven videos using fframes (Rust scenes, SVG animation, audio, real footage and FFmpeg exports). Use when a scoped video, motion graphic, visual explainer, title sequence or YouTube clip needs programmable timing, 2D photographic assets, precise frame-to-audio sync and inspectable render evidence; supplement the Direct Video specialist without replacing creative direction or independent QA."
+    },
+    {
+      "id": "shot-director",
+      "path": "skills-it/skills/shot-director/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Convert a film brief into camera-executable shot design with framing, lens, blocking, screen direction, sealed motion, rhythm and editor-ready shot lists; critique generated takes shot-by-shot. Use after story intent is approved and before 3D previs, video prompting or animation."
+    },
+    {
+      "id": "storyboard-animatic",
+      "path": "skills-it/skills/storyboard-animatic/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Turn a timed shot list into visible storyboard frames, a shot contact sheet and an animatic plan or MP4 for director/editor review; audit shot order, cut timing, safe areas, text readability and sound intents before final production."
+    },
+    {
+      "id": "director-performance",
+      "path": "skills-it/skills/director-performance/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Break down written scenes into dramatic events, actor objectives, obstacles, playable behavior, shot-relevant physical actions and voice-over delivery notes. Use when performances, character movement or spoken lines feel unmotivated or inconsistent between shots."
+    },
+    {
+      "id": "film-postproduction",
+      "path": "skills-it/skills/film-postproduction/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Organize editorial, shot continuity, subtitles, sound delivery and color-matching review after a storyboard/animatic or rough cut. Use to define repeatable cut decisions, export checks, mix/grade targets and defects with timecoded evidence; distinguish planning checklists from running render tools."
     }
   ],
   "files_sha256": {
@@ -39,6 +75,11 @@
     "skills-it/skills/direct-video/references/shot-direction.md": "a60c761aacdc36b42ed44a8aea30045634f7bd991bbf3a0ae23ca002db56fd11",
     "skills-it/skills/direct-video/references/shot-production.md": "c8dc9ae2b3f938ab5a2ecaf86ec8f59704f3835e5351d34f3a112653a67c6b88",
     "skills-it/skills/direct-video/scripts/review_frames.py": "4a19af19d70b3bae2abd691fd105f9e2fe489ee2a255e7a26f9156e5999166d8",
+    "skills-it/skills/director-performance/SKILL.md": "e1f4a8a7c70fc7331ec77466bfa63cc456965df479bc8f900fa4e62e0b2c58d0",
+    "skills-it/skills/director-performance/references/SOURCE.md": "e2c5b855054c9b77513c008518e307bf482596720f3b9c43e7a358db061acee7",
+    "skills-it/skills/director-performance/references/upstream-LICENSE.txt": "e4b84f53c67f93e2e143e35c7c12f7067e6dda5974751e2c0b9873caf0984ced",
+    "skills-it/skills/director-performance/references/upstream-performance.md": "71cfd8b05586066ddaf71d3cfa0097d94baacc7020ed930bfcf87cb9586fc09c",
+    "skills-it/skills/director-performance/references/upstream-scene-breakdown.md": "ebdc88b2b1b6c02fabd2d968eb8126bc581449d584c2d945ed4d57b06101e37a",
     "skills-it/skills/fframes-video/SKILL.md": "d33bc1cae65b2a6f62391c7a553c173d817d4c723e6c486c9a33f7546e98d382",
     "skills-it/skills/fframes-video/references/3d.md": "09e47ef2ba38bacbeeff8d22c3930a0191387803b39261288ffff50a13e58a5b",
     "skills-it/skills/fframes-video/references/SOURCE.md": "0301ff61780a0c72d1539491f87d7f0e2e32c556f06a343ef736d664a65f95ba",
@@ -46,7 +87,30 @@
     "skills-it/skills/fframes-video/references/audio.md": "0a42591abcbb665329d640a1e226afd9b2ebc25c7d02ace518edb950c59ef199",
     "skills-it/skills/fframes-video/references/captions.md": "6f6b7de004bd3668a4660361ce7c7b099682236c1f6a6d91e345faa4b3606271",
     "skills-it/skills/fframes-video/references/design.md": "59d605f773750be8f2176ea273b491ee47b5eaeec42c1893e7cf39012e6b21fb",
-    "skills-it/skills/fframes-video/references/upstream-LICENSE.txt": "648577feb8515d23cb9c762aafcb295397bc2f3a88f0dc3358c9eafc64c48d33"
+    "skills-it/skills/fframes-video/references/upstream-LICENSE.txt": "648577feb8515d23cb9c762aafcb295397bc2f3a88f0dc3358c9eafc64c48d33",
+    "skills-it/skills/film-postproduction/SKILL.md": "23d5f205fde5f4fd3307ed3b992cb66b0b1950d64ea7693e207f9b101886d5c5",
+    "skills-it/skills/film-postproduction/references/SOURCE.md": "12f1fbe6928ba8bd15da1b00d10cccfe731a191bee4adeab32a8ddf0516691f0",
+    "skills-it/skills/film-postproduction/references/color-roadmap.md": "06c5cc819a7c275edb8b9d00002c620b32d9ec51db82c4a6ab4580ae90a1b973",
+    "skills-it/skills/film-postproduction/references/editing-roadmap.md": "8302f6a0588720d85b19e7347c5e02bbba6d00e5d24e239cff4b65df78dc53e9",
+    "skills-it/skills/film-postproduction/references/sound-roadmap.md": "55bdbb91c1944cc129e273a8e2d7b096b350faa066a479d95c8c485dc02a85e1",
+    "skills-it/skills/film-postproduction/references/upstream-LICENSE.txt": "e4b84f53c67f93e2e143e35c7c12f7067e6dda5974751e2c0b9873caf0984ced",
+    "skills-it/skills/shot-director/SKILL.md": "2bc9c33c8ca830683d812ca98bdace6a2dafe42b47146719c4b02e213e3256b3",
+    "skills-it/skills/shot-director/references/SOURCE.md": "7bf1699663549f814fc9edef6718a159aad80786c1cf58a97eb6d7ee344b9590",
+    "skills-it/skills/shot-director/references/cheat-sheets.md": "cb68dcb36e4a25e96e1d10dcf3ec8baefe96374df5c8c36fd21480d603760ce2",
+    "skills-it/skills/shot-director/references/depth-renderer.md": "76a2deaff1fe4a4a281c182ce58210fe477bb9edf682c6a9770521225722eba1",
+    "skills-it/skills/shot-director/references/foundations.md": "560fd0c3a9ad4e6599fdfe608acc2feb8c70855e12615750a23ac3cae9ff57d7",
+    "skills-it/skills/shot-director/references/instructions.md": "c85cafa51a161d614bf363ce78396d71dbb5a833557a2cd2673eaf7cb805cfd0",
+    "skills-it/skills/shot-director/references/moves.md": "136e7f1f95913cb01207424bc412487c192c2476f526fec2282c900056afafb7",
+    "skills-it/skills/shot-director/references/review.md": "56021c4505bd2f058705b4ed1aa1c95cb817eb770a4ee69f857ea2154556bbe8",
+    "skills-it/skills/shot-director/references/templates.md": "8975dd49029953d02a6ee67bbec2e6f8298cc66641bbdda71040889bbd749d11",
+    "skills-it/skills/shot-director/references/time-and-space.md": "c31dff472b5d88827bf8125c737fccf4d7a24d6579469f78e4bbfa6f8f29e7bf",
+    "skills-it/skills/shot-director/references/upstream-LICENSE.txt": "cba4edde0c2a7f5da7dcfc03d6bb181f4623143cb5d323f673eda30d3d6f1d43",
+    "skills-it/skills/shot-director/references/upstream-SKILL.md": "c47525f6c0a4088c7cefd9b8724b7f64af9711f2e3a945389396e442b8c5ad60",
+    "skills-it/skills/storyboard-animatic/SKILL.md": "f5f18afaae33b5381322690cd8490fc08a0ec7020832496bb238f13702975e15",
+    "skills-it/skills/storyboard-animatic/references/SOURCE.md": "43b4da0479d752aedc4b126dfba0e81cde61f6fecfc1a68c80b85b4fa2e2be8e",
+    "skills-it/skills/storyboard-animatic/references/upstream-LICENSE.txt": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d",
+    "skills-it/skills/storyboard-animatic/references/upstream-manifest.json": "13817bc252e9d53c334ffa0d2dc6ec657aaebd3c13f49b67cff738cf4d8aaed7",
+    "skills-it/skills/storyboard-animatic/references/upstream-storyboard.md": "58ed7fe89b1340a74749d3b6b6226b5abc8ef016c888dd5257e188bd0714fcaf"
   },
   "upstream_sources": [
     {
@@ -55,6 +119,34 @@
       "commit": "f9538f7804a7cca0e6dc70ac8464132ae45f59c2",
       "license": "MIT",
       "integration_skill": "fframes-video"
+    },
+    {
+      "name": "shot-director",
+      "repo": "https://github.com/AustinZ21/cinematic-skills",
+      "commit": "0e5b3fe575740cd022d9ffdec7b7568684c885a5",
+      "license": "MIT",
+      "integration_skill": "shot-director"
+    },
+    {
+      "name": "storyboard-animatic",
+      "repo": "https://github.com/ANVEAI/motion-pack",
+      "commit": "33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "license": "MIT",
+      "integration_skill": "storyboard-animatic"
+    },
+    {
+      "name": "director-performance",
+      "repo": "https://github.com/DenisHumen/cinema-skills",
+      "commit": "cb163e2e4f806b8fd64faad5229dc71a7c08a6e1",
+      "license": "MIT",
+      "integration_skill": "director-performance"
+    },
+    {
+      "name": "film-postproduction",
+      "repo": "https://github.com/DenisHumen/cinema-skills",
+      "commit": "cb163e2e4f806b8fd64faad5229dc71a7c08a6e1",
+      "license": "MIT",
+      "integration_skill": "film-postproduction"
     }
   ]
 }
