@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-design-media",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/design-media",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "source_state": "maintained-pinned-specialist-pack",
   "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
@@ -18,6 +18,15 @@
       "gate": "3",
       "requires": [],
       "trigger": "Direct and produce short films, animation, and video from a brief. Use for storyboards, shot lists, take generation, continuity within and between shots, character-prop contact, dialogue, sound editing, and composite review."
+    },
+    {
+      "id": "fframes-video",
+      "path": "skills-it/skills/fframes-video/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Build and verify code-driven videos using fframes (Rust scenes, SVG animation, audio, real footage and FFmpeg exports). Use when a scoped video, motion graphic, visual explainer, title sequence or YouTube clip needs programmable timing, 2D photographic assets, precise frame-to-audio sync and inspectable render evidence; supplement the Direct Video specialist without replacing creative direction or independent QA."
     }
   ],
   "files_sha256": {
@@ -29,6 +38,23 @@
     "skills-it/skills/direct-video/references/motion-sound-acceptance.md": "0adbac1c8acc4e3cdc088fe583f19dea885b11b01c757ce7b162b2bda84d84d6",
     "skills-it/skills/direct-video/references/shot-direction.md": "a60c761aacdc36b42ed44a8aea30045634f7bd991bbf3a0ae23ca002db56fd11",
     "skills-it/skills/direct-video/references/shot-production.md": "c8dc9ae2b3f938ab5a2ecaf86ec8f59704f3835e5351d34f3a112653a67c6b88",
-    "skills-it/skills/direct-video/scripts/review_frames.py": "4a19af19d70b3bae2abd691fd105f9e2fe489ee2a255e7a26f9156e5999166d8"
-  }
+    "skills-it/skills/direct-video/scripts/review_frames.py": "4a19af19d70b3bae2abd691fd105f9e2fe489ee2a255e7a26f9156e5999166d8",
+    "skills-it/skills/fframes-video/SKILL.md": "d33bc1cae65b2a6f62391c7a553c173d817d4c723e6c486c9a33f7546e98d382",
+    "skills-it/skills/fframes-video/references/3d.md": "09e47ef2ba38bacbeeff8d22c3930a0191387803b39261288ffff50a13e58a5b",
+    "skills-it/skills/fframes-video/references/SOURCE.md": "0301ff61780a0c72d1539491f87d7f0e2e32c556f06a343ef736d664a65f95ba",
+    "skills-it/skills/fframes-video/references/api.md": "c4f15863cc822893892cfd4da4e524cf451c1914eead36b8facd7f6ffaca5cf5",
+    "skills-it/skills/fframes-video/references/audio.md": "0a42591abcbb665329d640a1e226afd9b2ebc25c7d02ace518edb950c59ef199",
+    "skills-it/skills/fframes-video/references/captions.md": "6f6b7de004bd3668a4660361ce7c7b099682236c1f6a6d91e345faa4b3606271",
+    "skills-it/skills/fframes-video/references/design.md": "59d605f773750be8f2176ea273b491ee47b5eaeec42c1893e7cf39012e6b21fb",
+    "skills-it/skills/fframes-video/references/upstream-LICENSE.txt": "648577feb8515d23cb9c762aafcb295397bc2f3a88f0dc3358c9eafc64c48d33"
+  },
+  "upstream_sources": [
+    {
+      "name": "fframes",
+      "repo": "https://github.com/dmtrKovalenko/fframes",
+      "commit": "f9538f7804a7cca0e6dc70ac8464132ae45f59c2",
+      "license": "MIT",
+      "integration_skill": "fframes-video"
+    }
+  ]
 }
