@@ -50,6 +50,7 @@ Run `python3 scripts/validate-skill-registry.py --resolve <selected-skill-id> ..
 | --- | --- | --- |
 | Web frontend / Flutter Web | frontend-developer | developer |
 | Scroll animation / parallax / drawn paths / horizontal web narratives | scrolltide-ai-studio (if installed) | ui-ux-design; developer implements; QA verifies live screenshots |
+| Video narration, character voices, Vietnamese accents, voice auditions and TTS rights | voice-casting-direction (if installed) | ui-ux-design; independent QA hears real candidate audio and checks release rights |
 | Flutter Android/iOS | flutter-developer | developer |
 | APIs, persistence, jobs | backend-developer; backend-system-design if architecture changes | developer / solution-architect |
 | Scientific method or algorithm | literature researcher, method reviewer, algorithm engineer, independent model validator in that order | business-analyst / solution-architect / developer / qa-tester |

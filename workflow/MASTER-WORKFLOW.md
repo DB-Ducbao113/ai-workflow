@@ -98,3 +98,7 @@ After execution, verification and any authorized publish/merge, the Orchestrator
 ## Video production stage contract
 
 If a task produces a multi-shot video, animation or cinematic sequence, apply the [VIDEO-PRODUCTION-CONTRACT.md](VIDEO-PRODUCTION-CONTRACT.md) in addition to normal Deep Work, creative Gate 3, technical Gate 5 and independent Gate 7. Lock shot IDs and frame-based timing, show and review real boards/animatic, verify actual motion/cuts/decoded sound, document provenance/rights/captions/color, and inspect the finished delivery file. A synthetic demo or a passing codec checker alone cannot approve any real film. Missing studio tools and unexecuted visual/audio checks are BLOCKED/NOT_RUN in the mandatory final report.
+
+## Casting/voice approval for film
+
+Spoken video deliverables require the [VIDEO-PRODUCTION-CONTRACT.md](VIDEO-PRODUCTION-CONTRACT.md) voice-casting stage. Shortlist source-verifiable voice candidates and run comparable 20–40-second auditions. Record exact voice IDs, region/language, tested words, accent/pronunciation, scene fit, real listened notes, authorized use/consent and owner approval before definitive VO production. Rerecord/recheck captions and picture/cue timing when a voice or spoken script changes. No audio sample, license, voice-owner permission or listener evidence means BLOCKED or NOT_RUN; a valid WAV/MP4 stream alone is not a voice PASS.

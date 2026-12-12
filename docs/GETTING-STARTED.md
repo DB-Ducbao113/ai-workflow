@@ -93,3 +93,7 @@ Every completed, partially completed or blocked task requires four explicit stat
 ## Complete video workflow (source-only skill)
 
 After `python3 scripts/packs.py install design-media`, read the installed `skills-it/skills/video-production-pipeline/SKILL.md`. Use the brief/story/shotlist/boards/animatic/source/version/edit/picture-lock/sound/color/captions/delivery gates in `workflow/VIDEO-PRODUCTION-CONTRACT.md`. The optional demo CLI requires Pillow, FFmpeg (libx264/AAC) and ffprobe. Run the original 3-shot smoke only as technical evidence, not user movie acceptance. For actual films play and inspect the complete export with sound and collect timecoded review notes and real user approval.
+
+## Voice casting for narrated film
+
+Install `design-media` and read `skills-it/skills/voice-casting-direction/SKILL.md`. It includes a source-cited voice catalog, fixed 20–40-second Vietnamese audition text, role/voice selection and license/consent gate, and the standard-library `scripts/voice_cast.py` verifier. Use `init` to create an unapproved A/B audition plan, `lint` for schema/catalog checks, `verify` for strict WAV/audio checksum, listened scorecard and user authorization evidence. Synthesizing a voice or passing PCM checks does not make it natural or permitted for commercial video. Actual voice production requires an authorized provider or contracted voice actor, replay and independent QA, and reconforming subtitles/timing after any voice or script change.

@@ -1,9 +1,12 @@
 """Pinned specialist packs: real Git objects, integrity and safe registration."""
 import importlib.util
 import copy
+import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -39,22 +42,15 @@ class PackInstallTests(unittest.TestCase):
         # Disable it for this disposable repository before any fetch begins.
         subprocess.run(["git", "config", "gc.auto", "0"], cwd=self.root, check=True)
         subprocess.run(["git", "config", "maintenance.auto", "false"], cwd=self.root, check=True)
-        subprocess.run([
-            "git", "fetch", "-q", "--no-tags", str(SOURCE),
-            "refs/heads/packs/3d:refs/heads/packs/3d",
-        ], cwd=self.root, check=True)
-        subprocess.run([
-            "git", "fetch", "-q", "--no-tags", str(SOURCE),
-            "refs/heads/packs/dev:refs/heads/packs/dev",
-        ], cwd=self.root, check=True)
-        subprocess.run([
-            "git", "fetch", "-q", "--no-tags", str(SOURCE),
-            "refs/heads/packs/design-media:refs/heads/packs/design-media",
-        ], cwd=self.root, check=True)
-        subprocess.run([
-            "git", "fetch", "-q", "--no-tags", str(SOURCE),
-            "refs/heads/packs/web:refs/heads/packs/web",
-        ], cwd=self.root, check=True)
+        # A different worktree may advance a pack branch concurrently.
+        # Exercise *reviewed catalog commits*, not mutable local branch tips.
+        catalog = json.loads((self.root / "packs/CATALOG.json").read_text())
+        for name in ("3d", "dev", "design-media", "web"):
+            pinned = next(p["commit"] for p in catalog["packs"] if p["name"] == name)
+            subprocess.run([
+                "git", "fetch", "-q", "--no-tags", str(SOURCE),
+                f"{pinned}:refs/heads/packs/{name}",
+            ], cwd=self.root, check=True)
         original = {
             key: getattr(packs, key)
             for key in ("ROOT", "CATALOG", "REGISTRY", "MARKETPLACE")
@@ -127,7 +123,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         skills = {item["id"]: item for item in registry["skills"]}
-        self.assertEqual(len(skills), 26)
+        self.assertEqual(len(skills), 27)
         self.assertEqual(skills["fframes-video"]["owner"], "ui-ux-design")
         self.assertEqual(skills["fframes-video"]["gate"], "3")
         refs = self.root / "skills-it/skills/fframes-video/references"
@@ -144,15 +140,107 @@ class PackInstallTests(unittest.TestCase):
         self.assertIn("Planned skills", (self.root / "skills-it/skills/film-postproduction/references/editing-roadmap.md").read_text())
         self.assertIn("never represented as a final film", (self.root / "skills-it/skills/storyboard-animatic/SKILL.md").read_text())
         self.assertEqual(packs.install("design-media", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 26)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 27)
 
     def test_both_domain_packs_install_without_duplicate_skills(self):
         self.assertEqual(packs.install("dev", offline=True), 0)
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         ids = [item["id"] for item in registry["skills"]]
-        self.assertEqual(len(ids), 30)
+        self.assertEqual(len(ids), 31)
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_voice_casting_requires_audio_review_rights_and_approval(self):
+        self.assertEqual(packs.install("design-media", offline=True), 0)
+        base = self.root / "skills-it/skills/voice-casting-direction"
+        self.assertTrue((base / "references/voice-catalog.json").is_file())
+        self.assertIn("do not assume", (base / "references/VOICE-AUDITION.md").read_text().lower())
+        path = base / "scripts/voice_cast.py"
+        spec = importlib.util.spec_from_file_location("voice_cast_tested", path)
+        voice = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(voice)
+        self.assertGreaterEqual(len(voice.catalog()), 15)
+        plan = voice.original_project()
+        voice.lint(plan)
+        initial = voice.review(plan, self.root)
+        self.assertFalse(initial["casting_pass"])
+        self.assertEqual(initial["auditions"]["VO1"]["status"], "NOT_RUN")
+        self.assertEqual(initial["selections"]["narrator"]["status"], "BLOCKED")
+        dest = self.root / "casting"
+        self.assertEqual(voice.main(["init", "--out", str(dest)]), 0)
+        self.assertEqual(voice.main(["init", "--out", str(dest)]), 1)
+        self.assertTrue((dest / "voice-casting.json").is_file())
+        self.assertEqual(voice.main([
+            "lint", "--project", str(dest / "voice-casting.json")
+        ]), 0)
+        self.assertEqual(voice.main([
+            "verify", "--project", str(dest / "voice-casting.json")
+        ]), 1)
+
+        # Synthetic tone proves structural WAV handling only; these metadata
+        # fixtures DO NOT establish a naturally spoken or legally licensed voice.
+        audio = self.root / "synthetic-unit-tone.wav"
+        with wave.open(str(audio), "wb") as f:
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(16000)
+            f.writeframes(b"".join(
+                struct.pack("<h", int(5200 * math.sin(2 * math.pi * 330 * i / 16000)))
+                for i in range(32000)
+            ))
+        stats = voice.wav_stats(audio)
+        self.assertEqual(stats["rate"], 16000)
+        self.assertAlmostEqual(stats["duration_seconds"], 2.0)
+        digest = hashlib.sha256(audio.read_bytes()).hexdigest()
+        for cid, rid in (("VO1", "narrator"), ("VO3", "character")):
+            matching_role = next(x for x in plan["roles"] if x["id"] == rid)
+            plan["auditions"].append({
+                "candidate_id": cid, "audio_file": audio.name, "sha256": digest,
+                "listened": True, "reviewer": "fixture reviewer",
+                "notes": "This is a synthetic sine tone for checking software gates; not a human voice review.",
+                "scores": {k: 5 for k in voice.WEIGHTS},
+                "script_text": matching_role["script"],
+            })
+            candidate = next(x for x in plan["candidates"] if x["id"] == cid)
+            candidate["rights"] = {
+                "status": "VERIFIED", "scope": "internal-preview",
+                "evidence_file": "rights.txt",
+            }
+            plan["selections"].append({
+                "role_id": rid, "candidate_id": cid, "user_approved": True,
+                "approval_evidence_file": "approval.txt",
+            })
+        plan["release_use"] = "internal-preview"
+        (self.root / "rights.txt").write_text(
+            "Unit test fictional rights fixture only, not a genuine provider license or commercial permission."
+        )
+        (self.root / "approval.txt").write_text(
+            "Unit test fictional approval fixture only, not actual client creative acceptance."
+        )
+        self.assertTrue(voice.review(plan, self.root)["casting_pass"])
+        invalid = copy.deepcopy(plan)
+        invalid["candidates"][0]["rights"]["status"] = "UNVERIFIED"
+        self.assertFalse(voice.review(invalid, self.root)["casting_pass"])
+        invalid = copy.deepcopy(plan)
+        invalid["auditions"][0]["sha256"] = "f" * 64
+        self.assertEqual(voice.review(invalid, self.root)["auditions"]["VO1"]["status"], "FAIL")
+        invalid = copy.deepcopy(plan)
+        invalid["auditions"][0]["scores"]["tone_accuracy"] = 2
+        self.assertEqual(voice.review(invalid, self.root)["auditions"]["VO1"]["status"], "FAIL")
+        invalid = copy.deepcopy(plan)
+        invalid["auditions"][0]["listened"] = False
+        self.assertFalse(voice.review(invalid, self.root)["casting_pass"])
+        invalid = copy.deepcopy(plan)
+        invalid["auditions"][0]["audio_file"] = "../outside.wav"
+        self.assertEqual(voice.review(invalid, self.root)["auditions"]["VO1"]["status"], "FAIL")
+        invalid = copy.deepcopy(plan)
+        invalid["candidates"][0]["voice_id"] = "nonexistent-voice"
+        with self.assertRaisesRegex(ValueError, "not in documented catalog"):
+            voice.lint(invalid)
+        invalid = copy.deepcopy(plan)
+        invalid["candidates"][0]["voice_origin"] = "custom-consented"
+        with self.assertRaisesRegex(ValueError, "provider-authorized consent"):
+            voice.lint(invalid)
 
     def test_full_video_pipeline_contract_and_source_install(self):
         self.assertEqual(packs.install("design-media", offline=True), 0)
