@@ -21,3 +21,7 @@ scripts and tests. Relative links to core AGENTS.md / workflow can
 be unresolved here by design. `pack.json` pins each exported file's
 SHA-256 hash. The core remains the only workflow authority. A Git
 branch is not an automatically loaded skill module.
+
+## Real-world geospatial scenes
+
+- [BlenderGIS geospatial](skills-it/skills/blendergis-geospatial/SKILL.md) — `developer`, Gate 5. Pinned GPLv3 Blender add-on integration for OSM, Shapefile, DEM/GeoTIFF and georeferenced terrain. The actual external add-on is not embedded in this source-only pack; host installation, optional dependencies and each importer must be tested separately.

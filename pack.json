@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-3d",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/3d",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "source_state": "maintained-pinned-specialist-pack",
   "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
@@ -65,6 +65,15 @@
       "gate": "7",
       "requires": [],
       "trigger": "Independently evaluate 3D geometry and environment scenes, interactive models and rendered animations for scale, topology, materials, camera continuity, render correctness, glTF export parity, licensing, accessibility and device performance. Use for release-quality 3D room, product scene, flythrough or cinematic acceptance at QA Gate 7."
+    },
+    {
+      "id": "blendergis-geospatial",
+      "path": "skills-it/skills/blendergis-geospatial/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Import and validate georeferenced terrain, OpenStreetMap roads and buildings, DEM/GeoTIFF rasters and Shapefiles into Blender using the pinned BlenderGIS add-on; preserve coordinate reference systems and geospatial provenance. Use for GIS-backed 3D landscapes, physical scale cityscapes and location-correct Blender environments."
     }
   ],
   "files_sha256": {
@@ -106,6 +115,17 @@
     "skills-it/skills/3d-scene-qa/scripts/audit_chibi.py": "74c5f41f534aad526d50e4387a76d5ea9cb87b50c9fa0755ddd2416c2bf8f3d7",
     "skills-it/skills/3d-scene-qa/scripts/audit_gallery.py": "1224e14f0d3b47881ea5823f24da7aaa308e8a577223f26a685471c5feb88ca3",
     "skills-it/skills/3d-scene-qa/scripts/audit_nova.py": "1c9cbe3116939d0da0baeadbffe9dad696f3f4c30281103bdb8f18e60b90987f",
-    "skills-it/skills/3d-scene-qa/scripts/audit_organic_sculpt.py": "ea3c8a1e5b3f2bd902f499cd7209a509211885f2d04732e959a8df634eadc1e3"
-  }
+    "skills-it/skills/3d-scene-qa/scripts/audit_organic_sculpt.py": "ea3c8a1e5b3f2bd902f499cd7209a509211885f2d04732e959a8df634eadc1e3",
+    "skills-it/skills/blendergis-geospatial/SKILL.md": "80a7e3c61c274e591b137d6426aee79e8fdc7f361305824decc07eae8eae4b58",
+    "skills-it/skills/blendergis-geospatial/references/SOURCE.md": "d3f62072ac1b4f3dc50700337b9e8d9bbf5379aaf8b25e23a9e02f99a96725e3"
+  },
+  "upstream_sources": [
+    {
+      "name": "blendergis-geospatial",
+      "repo": "https://github.com/domlysz/BlenderGIS",
+      "commit": "2add45ffec547f419cc77563a7fe976fd6c8f0c4",
+      "license": "GPL-3.0 external add-on, source not vendored",
+      "integration_skill": "blendergis-geospatial"
+    }
+  ]
 }
