@@ -12,7 +12,7 @@ Adapted from the MIT-licensed [ANVEAI/motion-pack storyboard module](https://git
 ## Deliverables
 
 1. Convert approved beats/shot list into explicit `shotlist.json` with ID, purpose, duration/FPS, framing, direction, title/voice text, source image and transition/cut cue. Do not imply a panel is a real composition when only a diagram was generated. Preserve continuity and original asset rights.
-2. Use the pinned ANVEAI `storyboard/board.py` against the current project's compatible `story-script` and `frame-design` inputs, or the inspected source examples. In a project-local checkout with Python Pillow, NumPy, SoundFile, Node.js and FFmpeg as applicable:
+2. Use the pinned ANVEAI `storyboard/board.py` against the current project's compatible `story-script` and `frame-design` inputs, or the inspected source examples. In a project-local checkout with Python Pillow, NumPy, SoundFile, SciPy, Numba, Node.js and the upstream `music/` and `sfx/` modules (required even for `--no-animatic` because the CLI builds an audio plan), plus FFmpeg for actual MP4 export:
 
    ```sh
    python3 storyboard/board.py skills/story-script/assets/shotlist.example.json \
