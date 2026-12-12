@@ -1,3 +1,0 @@
-# Local Blender/Python evaluation caches are never source skill artifacts.
-__pycache__/
-*.pyc
