@@ -94,3 +94,7 @@ Once a task is released (or closed), the Orchestrator appends a short lessons re
 ## Mandatory terminal task report
 
 After execution, verification and any authorized publish/merge, the Orchestrator must produce the four-part final report required by [TASK-CLOSEOUT-CONTRACT.md](TASK-CLOSEOUT-CONTRACT.md), even on FAIL, BLOCKED or interrupted tasks. Say whether **the entire plan** is complete YES/NO; enumerate every significant PASS/FAIL/BLOCKED/NOT_RUN item with evidence; give the specific reason for stopping; and name exact user support or next action. Record incomplete work as a checkpoint. Do not claim a finished plan because this turn ended, some CI tests passed, or a commit was pushed. Where durable report records are needed, use the template and `scripts/verify-task-final-report.py`.
+
+## Video production stage contract
+
+If a task produces a multi-shot video, animation or cinematic sequence, apply the [VIDEO-PRODUCTION-CONTRACT.md](VIDEO-PRODUCTION-CONTRACT.md) in addition to normal Deep Work, creative Gate 3, technical Gate 5 and independent Gate 7. Lock shot IDs and frame-based timing, show and review real boards/animatic, verify actual motion/cuts/decoded sound, document provenance/rights/captions/color, and inspect the finished delivery file. A synthetic demo or a passing codec checker alone cannot approve any real film. Missing studio tools and unexecuted visual/audio checks are BLOCKED/NOT_RUN in the mandatory final report.

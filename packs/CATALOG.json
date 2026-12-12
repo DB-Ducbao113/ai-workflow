@@ -64,15 +64,16 @@
     {
       "name": "design-media",
       "branch": "packs/design-media",
-      "commit": "e191fcd21470ad48ccd3dcb40abc8c4d3250201d",
-      "purpose": "Film direction, camera shots, storyboards, animatics, performance, postproduction QA and fframes",
+      "commit": "46d752d4b138ed18110afdcf8a985d6f52c275b6",
+      "purpose": "End-to-end video production, direction, storyboard/animatics, actor performance, editorial/postproduction QA and fframes",
       "skills": [
         "direct-video",
         "fframes-video",
         "shot-director",
         "storyboard-animatic",
         "director-performance",
-        "film-postproduction"
+        "film-postproduction",
+        "video-production-pipeline"
       ]
     },
     {

@@ -89,3 +89,7 @@ Run the repository checks before proposing changes and retain exact file and com
 Install `design-media` for film shot grammar, storyboard/animatic guidance, actor performance direction and postproduction QA; install `3d` for an executable Blender 3D previs helper. Source-only guidance is not a fully provisioned video/voice/color runtime; review each external dependency before claiming a functional PASS.
 
 Every completed, partially completed or blocked task requires four explicit statements: full plan YES/NO; per-item PASS/FAIL/BLOCKED/NOT_RUN and evidence; the exact reason work stopped; and user action or next executable step. See `workflow/TASK-CLOSEOUT-CONTRACT.md` and `templates/TASK-FINAL-REPORT.template.md`. Validate durable reports with `python3 scripts/verify-task-final-report.py report.md`.
+
+## Complete video workflow (source-only skill)
+
+After `python3 scripts/packs.py install design-media`, read the installed `skills-it/skills/video-production-pipeline/SKILL.md`. Use the brief/story/shotlist/boards/animatic/source/version/edit/picture-lock/sound/color/captions/delivery gates in `workflow/VIDEO-PRODUCTION-CONTRACT.md`. The optional demo CLI requires Pillow, FFmpeg (libx264/AAC) and ffprobe. Run the original 3-shot smoke only as technical evidence, not user movie acceptance. For actual films play and inspect the complete export with sound and collect timecoded review notes and real user approval.

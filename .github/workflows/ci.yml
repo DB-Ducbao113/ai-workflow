@@ -12,6 +12,7 @@ on:
           - scrolltide
           - fframes
           - film
+          - video
         default: all
 jobs:
   core:
@@ -121,6 +122,47 @@ jobs:
         with:
           name: film-storyboard-visual-evidence
           path: /tmp/aco-film-storyboard-smoke
+          retention-days: 7
+  video-end-to-end-smoke:
+    if: github.event_name == 'workflow_dispatch' && (inputs.smoke == 'video' || inputs.smoke == 'all')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision isolated FFmpeg plus Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install pillow==11.3.0
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Install SHA-verified film specialist
+        run: python3 scripts/packs.py install design-media
+      - name: Construct and validate original 3-shot film reference
+        run: |
+          python3 skills-it/skills/video-production-pipeline/scripts/video_pipeline.py demo --out "$RUNNER_TEMP/video-plan"
+          python3 skills-it/skills/video-production-pipeline/scripts/video_pipeline.py validate --project "$RUNNER_TEMP/video-plan/project.json"
+      - name: Render MP4 with real moving frames and original stereo audio
+        run: |
+          python3 skills-it/skills/video-production-pipeline/scripts/video_pipeline.py render --project "$RUNNER_TEMP/video-plan/project.json" --out "$RUNNER_TEMP/video-master"
+      - name: Independently decode video and verify frames, audio and captions
+        run: |
+          python3 skills-it/skills/video-production-pipeline/scripts/video_pipeline.py verify --project "$RUNNER_TEMP/video-plan/project.json" --video "$RUNNER_TEMP/video-master/review.mp4" --out "$RUNNER_TEMP/video-master/qa"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-end-to-end-evidence
+          path: |
+            \${{ runner.temp }}/video-plan/project.json
+            \${{ runner.temp }}/video-master/review.mp4
+            \${{ runner.temp }}/video-master/original-score.wav
+            \${{ runner.temp }}/video-master/captions.srt
+            \${{ runner.temp }}/video-master/qa
           retention-days: 7
   fframes-functional-smoke:
     # Video codec and Rust toolchain compilation are expensive; run this

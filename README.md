@@ -32,7 +32,7 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 | --- | --- | ---: |
 | [`packs/dev`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/dev) | Graphify, Archify, Karpathy-inspired coding discipline and integrations | 4 |
 | [`packs/3d`](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/3d) | Characters, BlenderGIS real-terrain mapping, environments and 3D QA | 8 |
-| [`packs/design-media`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/design-media) | Video direction, fframes Rust/SVG motion, real imagery, animation and audio | 6 |
+| [`packs/design-media`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/design-media) | Video direction, fframes Rust/SVG motion, real imagery, animation and audio | 7 |
 | [`packs/web`](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web) | Web, Scrolltide scroll animation, responsive design and accessibility | 10 |
 | [`packs/mobile`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/mobile) | Flutter, iOS, mobile QA | 7 |
 | [`packs/backend-data`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/backend-data) | Backend, data and API integrations | 4 |
@@ -41,7 +41,7 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 | [`packs/ai-research`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/ai-research) | Scientific verification and AI engineering | 10 |
 | [`packs/hackathon`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/hackathon) | Time-limited challenge delivery | 1 |
 
-**58 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
+**59 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
 
 **Required UI verification:** all designed or changed web interfaces must be run and reviewed via desktop/mobile browser screenshots; all native mobile interfaces must be run on simulator/emulator and visually reviewed. A Gate 3/5/7 report is rejected without the evidence bundle specified in [UI run and screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md). Structural checks do not replace an independent view of the captured images.
 
@@ -54,6 +54,8 @@ Use `python3 scripts/packs.py install design-media` for `direct-video` and `ffra
 **Film directing:** install design-media for shot-director, storyboard-animatic, director-performance and film-postproduction, alongside direct-video/fframes. Install 3d to use blender-previs-storyboard with a locally tested Blender runtime. ANVEAI audio/animatic dependencies and DenisHumen planned editing/color/sound engines are not bundled or claimed working.
 
 **Mandatory closeout report:** every task answer reports (1) plan complete YES/NO; (2) PASS/FAIL/BLOCKED/NOT_RUN per part; (3) exact reason for stopping; (4) user support or next action. See [Task Closeout Contract](workflow/TASK-CLOSEOUT-CONTRACT.md), [template](templates/TASK-FINAL-REPORT.template.md) and validation tool.
+
+**Full video workflow:** install the `design-media` pack for `video-production-pipeline`, a 11-stage process from brief/story/shot list/animatic through capture/animation, picture lock, audio, color, captions and delivery QA. Its small Python+Pillow+FFmpeg reference outputs an original 6-second video and machine-verifiable evidence; it is **not** a complete NLE, sound studio or approval of a user film. See [Video Production Contract](workflow/VIDEO-PRODUCTION-CONTRACT.md).
 
 ## Core responsibilities
 

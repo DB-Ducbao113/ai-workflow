@@ -1,11 +1,13 @@
 """Pinned specialist packs: real Git objects, integrity and safe registration."""
 import importlib.util
+import copy
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+import wave
 
 
 SOURCE = Path(__file__).resolve().parents[2]
@@ -125,7 +127,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         skills = {item["id"]: item for item in registry["skills"]}
-        self.assertEqual(len(skills), 25)
+        self.assertEqual(len(skills), 26)
         self.assertEqual(skills["fframes-video"]["owner"], "ui-ux-design")
         self.assertEqual(skills["fframes-video"]["gate"], "3")
         refs = self.root / "skills-it/skills/fframes-video/references"
@@ -142,15 +144,69 @@ class PackInstallTests(unittest.TestCase):
         self.assertIn("Planned skills", (self.root / "skills-it/skills/film-postproduction/references/editing-roadmap.md").read_text())
         self.assertIn("never represented as a final film", (self.root / "skills-it/skills/storyboard-animatic/SKILL.md").read_text())
         self.assertEqual(packs.install("design-media", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 25)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 26)
 
     def test_both_domain_packs_install_without_duplicate_skills(self):
         self.assertEqual(packs.install("dev", offline=True), 0)
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         ids = [item["id"] for item in registry["skills"]]
-        self.assertEqual(len(ids), 29)
+        self.assertEqual(len(ids), 30)
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_full_video_pipeline_contract_and_source_install(self):
+        self.assertEqual(packs.install("design-media", offline=True), 0)
+        registry = json.loads(packs.REGISTRY.read_text())
+        new = next(s for s in registry["skills"] if s["id"] == "video-production-pipeline")
+        self.assertEqual((new["owner"], new["gate"]), ("ui-ux-design", "3"))
+        path = self.root / "skills-it/skills/video-production-pipeline"
+        self.assertIn("picture lock", (path / "SKILL.md").read_text().lower())
+        self.assertTrue((path / "references/research-sources.md").is_file())
+        module_path = path / "scripts/video_pipeline.py"
+        spec = importlib.util.spec_from_file_location("video_reference", module_path)
+        pipeline = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pipeline)
+        plan = pipeline.sample_project()
+        self.assertEqual(pipeline.validate(plan), 144)
+        self.assertEqual(len(plan["shots"]), 3)
+        self.assertEqual(pipeline.captions(plan).count("-->"), 3)
+        cases = []
+        for key, value in (
+            ("frames", 0),
+            ("start_frame", 4),
+            ("style", "unknown"),
+            ("camera", ""),
+            ("id", "SH010"),
+        ):
+            changed = copy.deepcopy(plan)
+            changed["shots"][1][key] = value
+            cases.append(changed)
+        changed = copy.deepcopy(plan)
+        changed["assets"][0]["rights"] = "unknown"
+        cases.append(changed)
+        changed = copy.deepcopy(plan)
+        changed["delivery"]["fps"] = 60
+        cases.append(changed)
+        changed = copy.deepcopy(plan)
+        changed["brief"]["approval"] = ""
+        cases.append(changed)
+        changed = copy.deepcopy(plan)
+        changed["shots"].pop()
+        cases.append(changed)
+        for broken in cases:
+            with self.subTest(broken=broken):
+                with self.assertRaises(ValueError):
+                    pipeline.validate(broken)
+        project_dir = self.root / "video-demo-test"
+        pipeline.create_demo(project_dir)
+        self.assertTrue((project_dir / "project.json").is_file())
+        with self.assertRaisesRegex(ValueError, "overwrite"):
+            pipeline.create_demo(project_dir)
+        audio = self.root / "demo-score.wav"
+        pipeline.make_score(audio, 144, 24, 48000)
+        with wave.open(str(audio)) as f:
+            self.assertEqual(f.getnframes(), 6 * 48000)
+            self.assertEqual((f.getnchannels(), f.getframerate()), (2, 48000))
 
     def test_fframes_source_guidance_preserves_qa_requirements(self):
         self.assertEqual(packs.install("design-media", offline=True), 0)
