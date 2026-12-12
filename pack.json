@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-design-media",
-  "pack_version": "0.3.0",
+  "pack_version": "0.4.0",
   "git_branch": "packs/design-media",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "maintained-pinned-specialist-pack",
@@ -63,6 +63,15 @@
       "gate": "3",
       "requires": [],
       "trigger": "Organize editorial, shot continuity, subtitles, sound delivery and color-matching review after a storyboard/animatic or rough cut. Use to define repeatable cut decisions, export checks, mix/grade targets and defects with timecoded evidence; distinguish planning checklists from running render tools."
+    },
+    {
+      "id": "video-production-pipeline",
+      "path": "skills-it/skills/video-production-pipeline/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Run an end-to-end cinematic, animation, branded video or short-film production workflow with script and shot approvals, versioned assets, storyboard, timed animatic, source capture/animation, editorial, sound, color, captions, frame-accurate export and independent QA. Use when asked to make a complete video, build a reusable video pipeline, or audit why a film's output is unfinished."
     }
   ],
   "files_sha256": {
@@ -110,7 +119,12 @@
     "skills-it/skills/storyboard-animatic/references/SOURCE.md": "43b4da0479d752aedc4b126dfba0e81cde61f6fecfc1a68c80b85b4fa2e2be8e",
     "skills-it/skills/storyboard-animatic/references/upstream-LICENSE.txt": "7080ba63a1a2efb210a00aa00b9ec6c1026f5bffe5c71db7f48622674b52e96d",
     "skills-it/skills/storyboard-animatic/references/upstream-manifest.json": "13817bc252e9d53c334ffa0d2dc6ec657aaebd3c13f49b67cff738cf4d8aaed7",
-    "skills-it/skills/storyboard-animatic/references/upstream-storyboard.md": "58ed7fe89b1340a74749d3b6b6226b5abc8ef016c888dd5257e188bd0714fcaf"
+    "skills-it/skills/storyboard-animatic/references/upstream-storyboard.md": "58ed7fe89b1340a74749d3b6b6226b5abc8ef016c888dd5257e188bd0714fcaf",
+    "skills-it/skills/video-production-pipeline/SKILL.md": "9236dfd165b1454ef77d0ae1c6dccd478019e85135957510e532aa517b06cf23",
+    "skills-it/skills/video-production-pipeline/references/production-playbook.md": "4bfd37fe7928e7375d9388bd3872cb3056b7bc9458e07a7349dd5230545f57f0",
+    "skills-it/skills/video-production-pipeline/references/project-contract.md": "05745752c9bc05f78c0404d21bbbd9f1784c386b35099b83da5600725d10f45f",
+    "skills-it/skills/video-production-pipeline/references/research-sources.md": "1283269f45d6dc64fbb5bfe6cdc4630761545ed893daf2c487fb472515309be9",
+    "skills-it/skills/video-production-pipeline/scripts/video_pipeline.py": "cd2ea9826737bfb62cbe5648181352a3f74b9a604e5c8a9c37124cafe274cc0d"
   },
   "upstream_sources": [
     {

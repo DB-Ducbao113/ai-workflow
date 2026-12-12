@@ -28,3 +28,9 @@ branch is not an automatically loaded skill module.
 - [Film Postproduction](skills-it/skills/film-postproduction/SKILL.md): editing, sound, grading and export review contract. The upstream DenisHumen editing/audio/color material is marked PLANNED, not presented as already operational software.
 
 Each specialist remains governed by the canonical `direct-video` and Gate 3, with independent QA for any delivered video. Review storyboard contact sheets and real animatics before approval.
+
+## Reproducible full video production
+
+Install [Video Production Pipeline](skills-it/skills/video-production-pipeline/SKILL.md) for a complete direct-to-delivery production contract: approved script/shot list, real storyboard and animatic, scene source and rights, camera/actor/motion review, picture lock, audio/color/captions, export metadata, independent QA and archive.
+
+The bundled [reference CLI](skills-it/skills/video-production-pipeline/scripts/video_pipeline.py) creates and verifies an original six-second motion video with actual animated frames, synthetic stereo score and SRT. It needs Python/Pillow and an available FFmpeg with libx264/AAC plus ffprobe for rendering/verification. This small technical reference is not a substitute for a camera shoot, human acting, character rig, graded master or user acceptance of a film.
