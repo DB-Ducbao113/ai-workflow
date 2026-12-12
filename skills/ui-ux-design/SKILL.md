@@ -234,6 +234,7 @@ Task: "Design the order list screen for an admin web app."
 - [ ] Motion (if any) has a clear purpose and respects reduced-motion + device constraints
 - [ ] The artifact opens and can be viewed immediately; `STATUS.md` updated
 - [ ] The demo checkpoint passed: the main screens were demoed (image/prototype) and the user approved the direction — approval recorded in STATUS.md before detail design began
+- [ ] For every web/mobile UI design: the actual interface/prototype was run, desktop+mobile browser screenshots or native simulator screenshots were captured for all affected screens, reviewed visually, and the UI evidence manifest passed `scripts/verify-ui-evidence.py`. Missing runnable UI/device evidence blocks the design gate (see `workflow/UI-RUN-SCREENSHOT-CONTRACT.md`).
 
 ### Gate Test Cases (starter set — extend for each task)
 
@@ -249,6 +250,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 | TC-03-06 | Accessibility floor is met (WCAG 2.2 AA) | Measure text/background contrast for body text and status colors; check focus visibility and target sizes against the playbook's WCAG table | Contrast measurements recorded (≥ 4.5:1 normal text, ≥ 3:1 large text); self-audit results section in `03-design.md` |
 | TC-03-07 | Brand integrity: icons and logo come from the project's system only | Inspect the board/prototype for emoji icons, foreign icon sets, or a redrawn logo/wordmark | Zero emoji/foreign icons; logo/wordmark used as-is, referencing the original brand asset |
 | TC-03-08 | Motion and responsive behavior respect the project constraints | Check each animation for a stated purpose and reduced-motion behavior; view the design at the DS breakpoints, including narrow screens | Motion list with purpose + reduced-motion note; breakpoint check results recorded; light option noted when weak devices are in scope |
+| TC-03-09 | Live web/mobile UI screenshot verification is complete | Run the real web site at desktop + phone sizes, or launch the native mobile simulator. Capture actual screen PNGs and inspect final changed states; for scroll motion cover all five checkpoints per viewport | Successful run log, review notes, screenshots and valid `UI evidence manifest` from `workflow/UI-RUN-SCREENSHOT-CONTRACT.md` |
 
 ## 10. Common Failures & Anti-Patterns
 

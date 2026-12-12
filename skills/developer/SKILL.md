@@ -243,6 +243,7 @@ Story: "The user filters the invoice list by month."
 - [ ] FE: correct DS/components/tokens, all 5 states, errors handled per contract code
 - [ ] BE: validation + permission checks on the server, errors per contract, no internal details leaked
 - [ ] SEC-REQs (if any) obeyed, with the verification method recorded for each
+- [ ] When the scoped change affects a web or mobile UI, run the final implementation and attach reviewed browser desktop/mobile or native simulator screenshots under `workflow/UI-RUN-SCREENSHOT-CONTRACT.md`; a successful compile alone does not satisfy this condition. For non-UI changes declare the exclusion with its reason.
 - [ ] Build + tests + lint actually ran; raw output is in the dev notes
 - [ ] Every AC has an honest status: passed / not passed / could not verify
 - [ ] Diff self-reviewed: no secrets, no debug code, no undeclared mocks, no out-of-scope changes

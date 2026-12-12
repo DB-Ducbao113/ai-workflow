@@ -49,11 +49,13 @@ Run `python3 scripts/validate-skill-registry.py --resolve <selected-skill-id> ..
 | Situation | Specialist contribution | Core owner |
 | --- | --- | --- |
 | Web frontend / Flutter Web | frontend-developer | developer |
+| Scroll animation / parallax / drawn paths / horizontal web narratives | scrolltide-ai-studio (if installed) | ui-ux-design; developer implements; QA verifies live screenshots |
 | Flutter Android/iOS | flutter-developer | developer |
 | APIs, persistence, jobs | backend-developer; backend-system-design if architecture changes | developer / solution-architect |
 | Scientific method or algorithm | literature researcher, method reviewer, algorithm engineer, independent model validator in that order | business-analyst / solution-architect / developer / qa-tester |
 | Reference website reconstruction | frontend-reconstruction-specialist; frontend-developer where implementation is required | developer |
 | 3D reconstruction | 3d-reconstruction-specialist; approved design direction when user-facing | developer |
+| Georeferenced terrain / OSM in Blender | blendergis-geospatial (if installed) | developer; 3D QA verifies source-coordinate fidelity |
 | Video and visual direction | direct-video | ui-ux-design |
 | Protected assets or secrets | web-asset-security-specialist | security-engineer |
 | Mobile lifecycle/device acceptance | mobile-qa-engineer | qa-tester |
@@ -62,3 +64,5 @@ Run `python3 scripts/validate-skill-registry.py --resolve <selected-skill-id> ..
 If a specialist is routed while its default core owner would otherwise be skipped, activate that owner or document the root routing matrix's explicit artifact substitution. Scientific research without a product implementation is a scoped research deliverable; do not fabricate implementation or validation. For scientific implementation require source/variant, applicability, equation-to-code traceability and independent validation; empirical accuracy remains unverified without suitable data.
 
 Apply the worker guards to all core and specialist work. A specialist's PASS is evidence for its assigned checks, not the gate verdict. Independent checks, final source digests, coverage and publication authorization are not waived.
+
+Every UI design and UI-changing implementation additionally follows [UI-RUN-SCREENSHOT-CONTRACT.md](UI-RUN-SCREENSHOT-CONTRACT.md): real website run + desktop/mobile screenshots, or a native iOS/Android simulator run + screenshots of affected screens. A mockup, screenshot from a different build or green unit test is not equivalent. Preserve the exact source/run identity and review after changes.

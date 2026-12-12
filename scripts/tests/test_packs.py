@@ -44,6 +44,10 @@ class PackInstallTests(unittest.TestCase):
             "git", "fetch", "-q", "--no-tags", str(SOURCE),
             "refs/heads/packs/design-media:refs/heads/packs/design-media",
         ], cwd=self.root, check=True)
+        subprocess.run([
+            "git", "fetch", "-q", "--no-tags", str(SOURCE),
+            "refs/heads/packs/web:refs/heads/packs/web",
+        ], cwd=self.root, check=True)
         original = {
             key: getattr(packs, key)
             for key in ("ROOT", "CATALOG", "REGISTRY", "MARKETPLACE")
@@ -57,10 +61,40 @@ class PackInstallTests(unittest.TestCase):
     def test_pack_3d_install_is_verified_and_registered(self):
         self.assertEqual(packs.install("3d", offline=True), 0)
         current = json.loads(packs.REGISTRY.read_text())
-        self.assertEqual(len(current["skills"]), 25)
+        self.assertEqual(len(current["skills"]), 26)
         self.assertTrue((self.root / "skills-it/skills/3d-character-artist/SKILL.md").exists())
+        gis = next(x for x in current["skills"] if x["id"] == "blendergis-geospatial")
+        self.assertEqual((gis["owner"], gis["gate"]), ("developer", "5"))
+        info = (self.root / "skills-it/skills/blendergis-geospatial/references/SOURCE.md").read_text()
+        self.assertIn("GNU GPL v3", info)
+        self.assertFalse((self.root / "skills-it/skills/blendergis-geospatial/operators").exists())
         self.assertEqual(packs.install("3d", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 25)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 26)
+
+    def test_scrolltide_web_pack_install_and_restricted_source_excluded(self):
+        self.assertEqual(packs.install("web", offline=True), 0)
+        current = json.loads(packs.REGISTRY.read_text())
+        self.assertEqual(len(current["skills"]), 29)
+        skill = next(x for x in current["skills"] if x["id"] == "scrolltide-ai-studio")
+        self.assertEqual((skill["owner"], skill["gate"]), ("ui-ux-design", "3"))
+        base = self.root / "skills-it/skills/scrolltide-ai-studio"
+        self.assertTrue((base / "scripts/scrollshot.mjs").is_file())
+        self.assertTrue((base / "references/patterns/drawn.md").is_file())
+        self.assertTrue((base / "references/library-index.md").is_file())
+        self.assertFalse((base / "references/library/naiade.md").exists())
+        self.assertFalse((base / "library/naiade.md").exists())
+        terms = (base / "references/upstream-LICENSE.txt").read_text()
+        self.assertIn("may not resell, redistribute", terms)
+        self.assertEqual(packs.install("web", offline=True), 0)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 29)
+
+    def test_web_and_3d_install_with_unique_ids(self):
+        self.assertEqual(packs.install("web", offline=True), 0)
+        self.assertEqual(packs.install("3d", offline=True), 0)
+        current = json.loads(packs.REGISTRY.read_text())
+        ids = [item["id"] for item in current["skills"]]
+        self.assertEqual(len(ids), 36)
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_dev_pack_installs_archify_under_architect_gate(self):
         self.assertEqual(packs.install("dev", offline=True), 0)

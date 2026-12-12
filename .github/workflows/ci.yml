@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Fetch published pack test fixture
-        run: git fetch --no-tags origin refs/heads/packs/3d:refs/heads/packs/3d refs/heads/packs/dev:refs/heads/packs/dev refs/heads/packs/design-media:refs/heads/packs/design-media
+        run: git fetch --no-tags origin refs/heads/packs/3d:refs/heads/packs/3d refs/heads/packs/web:refs/heads/packs/web refs/heads/packs/dev:refs/heads/packs/dev refs/heads/packs/design-media:refs/heads/packs/design-media
       - run: python scripts/validate-repo.py
       - run: python scripts/validate-skill-registry.py
       - run: python scripts/validate-core-links.py
@@ -42,6 +42,37 @@ jobs:
         run: |
           node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" guide "API gateway and database architecture" --json > "$RUNNER_TEMP/archify-guide.json"
           node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" validate architecture "$RUNNER_TEMP/archify-src/archify/examples/web-app.architecture.json" --quality showcase --json > "$RUNNER_TEMP/archify-validate.json"
+  scrolltide-browser-smoke:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Scrolltide source specialist
+        run: python3 scripts/packs.py install web
+      - name: Install Playwright and headless Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Capture real browser screenshots on a fixture site
+        run: |
+          python3 scripts/skill-smoke/scrolltide_smoke.py create --dest "$RUNNER_TEMP/scrolltide-smoke-site"
+          node skills-it/skills/scrolltide-ai-studio/scripts/scrollshot.mjs "$RUNNER_TEMP/scrolltide-smoke-site" "$RUNNER_TEMP/scrolltide-smoke-shots" --stops 0,25,50,75,100 --wait 90 --settle 180 --reduced
+          python3 scripts/skill-smoke/scrolltide_smoke.py verify --shots "$RUNNER_TEMP/scrolltide-smoke-shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scrolltide-browser-evidence
+          path: ${{ runner.temp }}/scrolltide-smoke-shots
+          retention-days: 7
   fframes-functional-smoke:
     # Video codec and Rust toolchain compilation are expensive; run this
     # intentionally rather than compiling ffmpeg on every source-only push.

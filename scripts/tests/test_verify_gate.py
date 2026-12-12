@@ -1,5 +1,6 @@
 """Negative controls for the gate report checker. Run with unittest discovery."""
 import json
+import importlib.util
 import os
 from pathlib import Path
 import shutil
@@ -22,6 +23,7 @@ class VerifyGateTests(unittest.TestCase):
         (self.root / "workflow").mkdir()
         self.script = self.root / "scripts/verify-gate.py"
         shutil.copyfile(SCRIPT, self.script)
+        shutil.copyfile(ROOT / "scripts/verify-ui-evidence.py", self.root / "scripts/verify-ui-evidence.py")
         self.checklist = self.root / "workflow/gate-checklists.json"
         self.checklist.write_text(json.dumps({"gates": {"example-gate": {"required": [
             {"label": "Mandatory control", "match": ["mandatory control"]}
@@ -201,6 +203,74 @@ Additional checks:
         )
         result = self.run_report(content, gate="security-engineer")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_web_ui_gate_rejects_missing_live_evidence(self):
+        self.checklist.write_text(json.dumps({"gates": {
+            "ui-ux-design": {"required": [{"label": "Mandatory control", "match": ["mandatory control"]}]}
+        }}))
+        self.assert_rejected(self.content() + "\nUI review target: web\n",
+                             "UI evidence manifest:", gate="ui-ux-design")
+
+    def test_ui_gate_requires_explicit_surface(self):
+        self.checklist.write_text(json.dumps({"gates": {
+            "ui-ux-design": {"required": [{"label": "Mandatory control", "match": ["mandatory control"]}]}
+        }}))
+        self.assert_rejected(self.content(), "UI review target:", gate="ui-ux-design")
+
+    def test_backend_gate_can_mark_none_with_reason(self):
+        self.checklist.write_text(json.dumps({"gates": {
+            "developer": {"required": [{"label": "Mandatory control", "match": ["mandatory control"]}]}
+        }}))
+        content = self.content() + (
+            "\nUI review target: none\n"
+            "UI scope rationale: Only a headless API schema was modified; there are no UI changes.\n"
+        )
+        self.assertEqual(self.run_report(content, gate="developer").returncode, 0)
+
+    def test_none_without_reason_rejected(self):
+        self.checklist.write_text(json.dumps({"gates": {
+            "qa-tester": {"required": [{"label": "Mandatory control", "match": ["mandatory control"]}]}
+        }}))
+        self.assert_rejected(self.content() + "\nUI review target: none\n",
+                             "UI scope rationale", gate="qa-tester")
+
+    def test_web_design_gate_accepts_complete_runtime_screenshot_bundle(self):
+        self.checklist.write_text(json.dumps({"gates": {
+            "ui-ux-design": {"required": [{"label": "Mandatory control", "match": ["mandatory control"]}]}
+        }}))
+        spec = importlib.util.spec_from_file_location(
+            "test_image_helper", ROOT / "scripts/tests/test_verify_ui_evidence.py"
+        )
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+        photos = [
+            ("desktop.png", "desktop", 1440, 900),
+            ("mobile.png", "mobile", 390, 844),
+        ]
+        for name, _, w, h in photos:
+            (self.root / name).write_bytes(helper.png(w, h, 30))
+        (self.root / "run.log").write_text("Real website launched; screenshot capture run ended successfully.")
+        (self.root / "review.md").write_text(
+            "Inspected desktop and mobile captures separately. No layout clipping or overflow "
+            "on this synthetic integration fixture. This is not a product quality review.\n"
+        )
+        manifest = {
+            "schema_version": 1, "surface": "web", "source_commit": "deadbee",
+            "scroll_effects": False,
+            "runtime": {"command": "npm run dev", "exit_code": 0, "log": "run.log"},
+            "review": {"reviewer": "fixture QA", "status": "PASS", "notes": "review.md"},
+            "captures": [
+                {"file": name, "viewport": viewport, "checkpoint": 0, "pixels": [w, h]}
+                for name, viewport, w, h in photos
+            ],
+        }
+        (self.root / "ui.json").write_text(json.dumps(manifest))
+        report = self.content() + "\nUI review target: web\nUI evidence manifest: ui.json\n"
+        result = self.run_report(report, gate="ui-ux-design")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        (self.root / "mobile.png").write_bytes(b"fake screenshot")
+        self.assert_rejected(report, "invalid PNG screenshot", gate="ui-ux-design")
 
 
 if __name__ == "__main__":

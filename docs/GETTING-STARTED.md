@@ -28,6 +28,12 @@ python3 scripts/validate-skill-registry.py
 
 For a 3D cinematic sequence, install `3d`. For video scripts, sound and illustrated narration, install `design-media` as well. For a web product, select `web`, and add `security` only if its specific expertise is needed. The pack manager verifies the exact commit in `packs/CATALOG.json` and checks each file's SHA-256 before copying it.
 
+For a scroll-driven website, use `python3 scripts/packs.py install web`. The `scrolltide-ai-studio` specialist includes MIT-licensed animation patterns and the `scrollshot.mjs` Chromium/Playwright capture tool. The nine complete website references stay in the pinned upstream checkout for authorized private use under separate no-redistribution terms; they are not copied to the public skill pack.
+
+For georeferenced terrain, use `python3 scripts/packs.py install 3d` and its `blendergis-geospatial` skill. BlenderGIS is a separate GPLv3 add-on requiring a compatible installed Blender and any necessary optional geospatial Python dependencies; a successful source-pack install does not verify live GIS import functions.
+
+**Mandatory design loop**: a web UI must actually run, be captured at desktop and mobile browser sizes and be visually reviewed; a native mobile UI must actually run in a simulator/emulator, with screenshots of each changed screen. For scroll-linked animation, check scroll positions 0/25/50/75/100 on both viewports. Use `workflow/UI-RUN-SCREENSHOT-CONTRACT.md` and `scripts/verify-ui-evidence.py` to prepare a report. Missing runtime, image or visual review evidence blocks Gate 3/5/7, even when unit tests pass.
+
 For video production with timecoded SVG/Rust motion and real 2D assets, install `design-media` to use `direct-video` for story direction and `fframes-video` for code-rendered frames and audio. The official fframes engine requires an independently provisioned Rust/Cargo and FFmpeg toolchain. The skill references are pinned to an audited upstream Git revision; installing a pack does not install or compile fframes.
 
 For software changes, install `dev` to use `karpathy-guidelines` alongside Graphify and Archify. This skill applies minimal-change coding practices under the canonical Developer, Code Review and QA gates; it does not disable tests or override scope decisions. It is a community adaptation of Andrej Karpathy's public coding observations, not an official skill by Karpathy.

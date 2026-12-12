@@ -276,6 +276,7 @@ regression over the checkout group → pass → conclusion PASS.
 - [ ] Fixed bugs were all re-verified with their reproducing case; regression around the fixed areas has run
 - [ ] The unverified / cut portion is honestly listed with reasons
 - [ ] The gate conclusion states its applicable conditions (environment, scope) — no fake unconditional PASS
+- [ ] For all UI changes, independently check the actual web runtime with desktop/mobile screenshots (including scroll checkpoints) or native simulator launch/screenshots, and verify the UI manifest plus visual review. No simulator/browser evidence means BLOCKED, not PASS. See `workflow/UI-RUN-SCREENSHOT-CONTRACT.md`.
 
 ### Gate Test Cases (starter set — extend for each task)
 

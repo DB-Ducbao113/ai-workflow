@@ -11,6 +11,12 @@ Date: [ ] · Reported by: [role] · Artifact: [file name]
 [How the work was checked, and the evidence: logs, screenshots, file:line references, measured values.
 Every claim states its exact scope — what ran, where, and which dimensions it covered.]
 
+UI review target: [web / mobile / none]
+UI evidence manifest: [evidence/ui/manifest.json — required for web or mobile]
+UI scope rationale: [specific reason when and only when UI review target is none]
+
+For a web or mobile UI design/implementation/QA report, this is a **mandatory** real run + screenshot review under [UI-RUN-SCREENSHOT-CONTRACT.md](../workflow/UI-RUN-SCREENSHOT-CONTRACT.md). Missing evidence blocks Gate 3/5/7. For genuinely non-UI work, declare `none` with a concrete explanation; the Orchestrator cross-checks the actual change scope.
+
 Gate test cases: Total: [N] · PASS: [N] · FAIL: [N] · BLOCKED: [N]
 
 | ID | Result (PASS / FAIL / BLOCKED) | Evidence |

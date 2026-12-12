@@ -32,6 +32,7 @@ Pure standard library; no network; deterministic.
 import json
 import os
 import re
+import subprocess
 import sys
 
 
@@ -217,6 +218,46 @@ def main(argv):
                     missing += 1
             if not missing:
                 oks.append(f"Checklist diff ({gate_key}): all mandatory items present in the matrix.")
+
+    # --- mandatory live UI proof for design/developer/QA ------------------------
+    # The report declares the real product surface; no screenshots means no PASS
+    # for a web/mobile design, regardless of a superficially green test tally.
+    if gate_key in ("ui-ux-design", "developer", "qa-tester"):
+        ui_targets = re.findall(r"^UI review target:\s*(\S+)\s*$", text, re.I | re.M)
+        if len(ui_targets) != 1 or ui_targets[0].lower() not in ("web", "mobile", "none"):
+            problems.append("UI review target: exactly one of web, mobile, none is mandatory for Gate 3/5/7.")
+        else:
+            target = ui_targets[0].lower()
+            if target == "none":
+                rationales = re.findall(r"^UI scope rationale:\s*(.+)$", text, re.I | re.M)
+                if len(rationales) != 1 or len(rationales[0].strip()) < 20:
+                    problems.append("Non-UI gate requires a concrete UI scope rationale; web/mobile work cannot be declared none.")
+                else:
+                    oks.append("UI review target none has an explicit non-UI scope rationale (scope independently reviewable).")
+            else:
+                proofs = re.findall(r"^UI evidence manifest:\s*(.+)$", text, re.I | re.M)
+                if len(proofs) != 1:
+                    problems.append("UI evidence manifest: path is mandatory for web/mobile Gate 3/5/7.")
+                else:
+                    value = proofs[0].strip().strip("`")
+                    if not value or os.path.isabs(value) or ".." in value.replace("\\", "/").split("/"):
+                        problems.append("UI evidence manifest must be a safe, report-relative path.")
+                    else:
+                        manifest = os.path.join(base, value)
+                        if not os.path.isfile(manifest):
+                            problems.append(f"UI evidence manifest does not exist: {value}")
+                        else:
+                            result = subprocess.run(
+                                [sys.executable,
+                                 os.path.join(os.path.dirname(__file__), "verify-ui-evidence.py"),
+                                 manifest, "--surface", target],
+                                capture_output=True, text=True, check=False,
+                            )
+                            if result.returncode:
+                                problems.append("UI evidence validation FAILED: " +
+                                                (result.stdout.strip() or result.stderr.strip())[:1200])
+                            else:
+                                oks.append(result.stdout.strip())
 
     # --- §5 not tested ----------------------------------------------------------
     nt = section(text, r"^##\s*5\..*[Nn]ot tested")

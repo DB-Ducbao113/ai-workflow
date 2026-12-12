@@ -31,9 +31,9 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 | Branch | Scope | Skills |
 | --- | --- | ---: |
 | [`packs/dev`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/dev) | Graphify, Archify, Karpathy-inspired coding discipline and integrations | 4 |
-| [`packs/3d`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/3d) | Characters, chibi, environments, rigging, cinematics, 3D QA | 6 |
+| [`packs/3d`](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/3d) | Characters, BlenderGIS real-terrain mapping, environments and 3D QA | 7 |
 | [`packs/design-media`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/design-media) | Video direction, fframes Rust/SVG motion, real imagery and audio | 2 |
-| [`packs/web`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/web) | Web, frontend, performance, accessibility | 9 |
+| [`packs/web`](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web) | Web, Scrolltide scroll animation, responsive design and accessibility | 10 |
 | [`packs/mobile`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/mobile) | Flutter, iOS, mobile QA | 7 |
 | [`packs/backend-data`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/backend-data) | Backend, data and API integrations | 4 |
 | [`packs/cloud`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/cloud) | Cloud platforms, SRE | 5 |
@@ -41,7 +41,11 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 | [`packs/ai-research`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/ai-research) | Scientific verification and AI engineering | 10 |
 | [`packs/hackathon`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/hackathon) | Time-limited challenge delivery | 1 |
 
-**51 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
+**53 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
+
+**Required UI verification:** all designed or changed web interfaces must be run and reviewed via desktop/mobile browser screenshots; all native mobile interfaces must be run on simulator/emulator and visually reviewed. A Gate 3/5/7 report is rejected without the evidence bundle specified in [UI run and screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md). Structural checks do not replace an independent view of the captured images.
+
+Install `web` for the Scrolltide AI Studio patterns and browser screenshot helper. The nine original full-source Scrolltide project prompts are separately licensed and **not redistributed** as skill templates; use the pinned upstream source privately under its terms. Install `3d` for the BlenderGIS integration skill; this does not itself install the separate GPL-3.0 Blender add-on.
 
 Archify is available through `python3 scripts/packs.py install dev`. Its rendering CLI is a separate pinned Apache-2.0 upstream runtime; read the installed `skills-it/skills/archify/SKILL.md` for the verified bootstrap procedure and Node.js prerequisites.
 

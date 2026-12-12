@@ -5,15 +5,16 @@
     {
       "name": "3d",
       "branch": "packs/3d",
-      "commit": "a98fa378021c58d603f1902f832e61b124d58322",
-      "purpose": "3D characters, chibi, modeling, animation, scene QA",
+      "commit": "1728701ef9e6787faf44903bbb2613c731f680ba",
+      "purpose": "3D, geospatial terrain, BlenderGIS, environments and scene QA",
       "skills": [
         "3d-reconstruction-specialist",
         "3d-environment-artist",
         "3d-cinematic-production",
         "3d-character-artist",
         "3d-character-rigger",
-        "3d-scene-qa"
+        "3d-scene-qa",
+        "blendergis-geospatial"
       ]
     },
     {
@@ -119,8 +120,8 @@
     {
       "name": "web",
       "branch": "packs/web",
-      "commit": "bafc5640f0d651ca37a789781cb8c01b40daf978",
-      "purpose": "Frontend and web quality",
+      "commit": "abe756c211e5071f06625bf40334ad24a7b1669b",
+      "purpose": "Web UI, scroll-driven visual narratives and responsive screenshot QA",
       "skills": [
         "frontend-developer",
         "frontend-reconstruction-specialist",
@@ -130,7 +131,8 @@
         "web-incident-responder",
         "web-test-automation-engineer",
         "stitch-design-integration",
-        "docusaurus-documentation"
+        "docusaurus-documentation",
+        "scrolltide-ai-studio"
       ]
     }
   ]
