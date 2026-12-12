@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-dev",
-  "pack_version": "0.2.0",
+  "pack_version": "0.3.0",
   "git_branch": "packs/dev",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "maintained-pinned-specialist-pack",
@@ -36,6 +36,15 @@
       "gate": "2",
       "requires": [],
       "trigger": "Create source-backed interactive architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline and waterfall diagrams with the pinned Archify runtime. Use when an approved task needs an explorable system map, code architecture diagnosis or diagram export, with evidence linking actual repository components and relationships."
+    },
+    {
+      "id": "karpathy-guidelines",
+      "path": "skills-it/skills/karpathy-guidelines/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Apply a lightweight, evidence-driven coding discipline inspired by Andrej Karpathy: examine assumptions, choose minimal solutions, edit surgically, and verify against explicit outcomes. Use for implementation, refactoring and code review where agent overengineering, scope drift or untested claims are risks, under the canonical Developer and independent QA gates."
     }
   ],
   "files_sha256": {
@@ -43,6 +52,18 @@
     "skills-it/skills/archify/references/upstream.md": "428b4838e4eafe5b85f9370aae01a517ad6addc1a42286a8fdbbe80ce618d9fe",
     "skills-it/skills/archify/scripts/bootstrap_archify.py": "6658dbace34905a99bb1f3b34eff947b6b1a79f668c3d6c1740fe273133e0e43",
     "skills-it/skills/graphify-codebase/SKILL.md": "89d908723a5e891f7a54f977aeaca519d7004f00df9b23f7d00019d07c1bea42",
+    "skills-it/skills/karpathy-guidelines/SKILL.md": "d600ffcea1d0a73780bd441e9ed534240dbb0012ad7a9b45159cfa564c9d0dfd",
+    "skills-it/skills/karpathy-guidelines/references/SOURCE.md": "004dc728769f9f2c99075a7516f005b70316eb1f3b4cafecdfcd962542a2dc32",
+    "skills-it/skills/karpathy-guidelines/references/upstream-SKILL.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
     "skills-it/skills/meta-developer-platform/SKILL.md": "ac714dbba5a2b646df3c83797b346224acc3a0f0e1ebe904f653b66645cd63cd"
-  }
+  },
+  "upstream_sources": [
+    {
+      "name": "andrej-karpathy-skills",
+      "repo": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "license": "MIT",
+      "integration_skill": "karpathy-guidelines"
+    }
+  ]
 }
