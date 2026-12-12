@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-web",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/web",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "source_state": "maintained-pinned-specialist-pack",
   "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
@@ -90,6 +90,15 @@
       "gate": "5",
       "requires": [],
       "trigger": "Build and maintain Docusaurus documentation websites with React, Markdown/MDX, sidebars, routing, versioning, i18n, themes and deployment configuration. Use for docs portals, API and developer documentation websites, migrations to Docusaurus, or existing Docusaurus build/navigation defects. Verify the real static build and page routes before handoff; do not confuse Meta's contributor-only agent instructions with end-user site setup."
+    },
+    {
+      "id": "scrolltide-ai-studio",
+      "path": "skills-it/skills/scrolltide-ai-studio/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Build source-grounded scroll-driven React websites with pinned films, parallax layers, self-drawing SVG paths and horizontal storytelling; validate the running site at desktop and mobile scroll checkpoints and prepare full-source builder handoffs. Use for approved website, landing-page, portfolio, scrollytelling or scroll-motion redesign requests."
     }
   ],
   "files_sha256": {
@@ -113,6 +122,24 @@
     "skills-it/skills/frontend-reconstruction-specialist/references/motion-preview-and-gestures.md": "9d56a26060319a54fec7a30beea639d192619880e666af0f5fc6c967a493640c",
     "skills-it/skills/frontend-reconstruction-specialist/references/web-motion.md": "2fc29194814c6892de0ac3e96e9462a2ece9ab656728e24b7a1943e603837c7f",
     "skills-it/skills/react-production-engineering/SKILL.md": "f0fef72028049a972cc3db68993063ecabf707d57bb820faf7b11a04069dbdd9",
+    "skills-it/skills/scrolltide-ai-studio/SKILL.md": "0c0eb5d2e9deea1a951270c4e28fcf81b90e99f708068b2f80ef57c39fd2a485",
+    "skills-it/skills/scrolltide-ai-studio/references/SOURCE.md": "6513e81625c0d30b6a3aa87ee69ffd0f781540099ce4c89cafcebd5e5a971948",
+    "skills-it/skills/scrolltide-ai-studio/references/checks.md": "2a97b4b963df3d34ad437a9b700d5699751f7dd53f9006142a098ded3e194ae3",
+    "skills-it/skills/scrolltide-ai-studio/references/handoff.md": "f397b8e74e96c0fcc90e67572f0157260b51c11b62c65db1c996f2d67e4e7911",
+    "skills-it/skills/scrolltide-ai-studio/references/house-style.md": "dfc65cd216251338b8dc24dfc16e4b8e709135293267d66063054d37adfd4b7a",
+    "skills-it/skills/scrolltide-ai-studio/references/library-index.md": "8c6622dff08e52c0e26f257a0c6b5dbeb026fc28dc4e191319d87c9c1408aa65",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/INDEX.md": "c23d73d87e3a6b20853c3dc283a78ba622451bca7cbf2955f3ce83e86fda0560",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/drawn.md": "0c0acc0ea287e9ae917b8bda6f8244deae3ed4911007e5007a62a3779df2ae14",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/engine.md": "d9a98aa55e6251073002528ed08564cb2b5204e85d3eabbd4712d98b02a9126c",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/film.md": "d6958462b8485380991dd8e01db547fa220d950abf4f8df34ba656ea07341c4f",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/layers.md": "6e089e711f8effd831f9f3dec962ee8212d0c17464e46d3e8d085f8c1696468e",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/reel.md": "895a2e7a0006bf880652b7d0a939c8a815878f2bf593924f47944aac30adc68a",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/reveals.md": "b4943723cacdd81a84ede001b4c8980a389799cd72cbd257336febc02e985f37",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/type.md": "d23dae9cd938d3daa7939b7c4952de49322435b7a2ea7c4ea8e3612f433a414a",
+    "skills-it/skills/scrolltide-ai-studio/references/patterns/video-hero.md": "50c65bd3f7de0e506e5ed5fcf53bc7d9d781a876dc599851e2a7f60e46183716",
+    "skills-it/skills/scrolltide-ai-studio/references/upstream-LICENSE.txt": "fea3186e7b88fc7a057b9955e7c13b891474569b766b4f8da21ffed088064ac4",
+    "skills-it/skills/scrolltide-ai-studio/references/upstream-SKILL.md": "21318d49bdde15d5f5ff601c7e6ca5c2d74e294865fcc62a4d4378edb6daad10",
+    "skills-it/skills/scrolltide-ai-studio/scripts/scrollshot.mjs": "7f457017d4f32cc79341e70f1fad2a20b19f6a04eeb3d5a632465eeaf51a94e7",
     "skills-it/skills/stitch-design-integration/SKILL.md": "d476602d8d5eaee9f84a01fc589716220032e5cc8a4a2217b803c541d9ead4d3",
     "skills-it/skills/stitch-design-integration/references/STITCH-CAPABILITIES.md": "ad648d21ce89013d773e2c0b28b5a3fdf95d214f4abcdc4d9985b5fb28d20b6b",
     "skills-it/skills/web-accessibility-auditor/SKILL.md": "4bb64d93476337b5fcdc88a98b543748c5772e4a63537593f36e89a3f6b7d647",
@@ -127,5 +154,14 @@
     "skills-it/skills/web-test-automation-engineer/SKILL.md": "821c7c94a8db60d934da3ac4ce89070e1584974f4d89ed7745bc880483404939",
     "skills-it/skills/web-test-automation-engineer/evals/evals.json": "0ee01c21178e5663631233498a91233b484036278a9840c37f043d1fe9fa5bec",
     "skills-it/skills/web-test-automation-engineer/references/checklist.md": "c2b9c7073c5b4bf1bf53c5a7dc49b9592ba73d477c87c7b3cd06cb217623c119"
-  }
+  },
+  "upstream_sources": [
+    {
+      "name": "scrolltide-ai-studio",
+      "repo": "https://github.com/scrolltide/ai-studio-skill",
+      "commit": "c8f31ea93ee21ffc1531f7acdcc9a76d9775f062",
+      "license": "MIT instructions and assets-protected nine library builds",
+      "integration_skill": "scrolltide-ai-studio"
+    }
+  ]
 }

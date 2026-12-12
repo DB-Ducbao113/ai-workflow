@@ -24,3 +24,7 @@ scripts and tests. Relative links to core AGENTS.md / workflow can
 be unresolved here by design. `pack.json` pins each exported file's
 SHA-256 hash. The core remains the only workflow authority. A Git
 branch is not an automatically loaded skill module.
+
+## Interactive scroll design
+
+- [Scrolltide AI Studio](skills-it/skills/scrolltide-ai-studio/SKILL.md) — `ui-ux-design`, Gate 3, pinned reference for scroll films, parallax, drawn paths, horizontal scrollytelling and desktop/mobile checkpoint screenshots. The MIT-licensed patterns and screenshot tool are included; nine separately licensed full-source website builds are **not redistributed**. Use the original pinned upstream checkout privately in authorized website projects, following its license. Every UI deliverable requires live run, screenshots and reviewed evidence under the core policy.
