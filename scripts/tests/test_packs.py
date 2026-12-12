@@ -32,6 +32,11 @@ class PackInstallTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(SOURCE / path, target)
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        # Git 2.56+ can start asynchronous auto-maintenance during fixture
+        # fetches; it can race TemporaryDirectory cleanup on fast CI workers.
+        # Disable it for this disposable repository before any fetch begins.
+        subprocess.run(["git", "config", "gc.auto", "0"], cwd=self.root, check=True)
+        subprocess.run(["git", "config", "maintenance.auto", "false"], cwd=self.root, check=True)
         subprocess.run([
             "git", "fetch", "-q", "--no-tags", str(SOURCE),
             "refs/heads/packs/3d:refs/heads/packs/3d",
