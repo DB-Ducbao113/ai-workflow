@@ -17,7 +17,7 @@
 
 A good mobile experience respects platform navigation, accessibility, permissions, lifecycle and performance—not only a pleasing static mockup.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **DESIGN** | iOS-native interaction, scalable touch and accessible semantics. |
 | **BUILD** | Flutter application changes within the existing architecture. |
@@ -27,25 +27,25 @@ A good mobile experience respects platform navigation, accessibility, permission
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Build a Flutter feature without breaking state | [flutter-developer](skills-it/skills/flutter-developer/SKILL.md) |
-| Review iPhone screen layout and navigation | [ios-mobile-design](skills-it/skills/ios-mobile-design/SKILL.md) |
-| Test permissions, lifecycle and accessibility | [mobile-qa-engineer](skills-it/skills/mobile-qa-engineer/SKILL.md) |
+| **Build a Flutter feature without breaking state** | [flutter-developer](skills-it/skills/flutter-developer/SKILL.md) |
+| **Review iPhone screen layout and navigation** | [ios-mobile-design](skills-it/skills/ios-mobile-design/SKILL.md) |
+| **Test permissions, lifecycle and accessibility** | [mobile-qa-engineer](skills-it/skills/mobile-qa-engineer/SKILL.md) |
 
 ## Skill atlas
 
 **7 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [flutter-developer](skills-it/skills/flutter-developer/SKILL.md) | Flutter features within the current app architecture | G5 · Build |
-| [ios-mobile-design](skills-it/skills/ios-mobile-design/SKILL.md) | Native-feeling iPhone UX and Human Interface Guidelines | G3 · Design |
-| [mobile-accessibility-auditor](skills-it/skills/mobile-accessibility-auditor/SKILL.md) | VoiceOver/TalkBack semantics, scaling and focus | G7 · QA |
-| [mobile-incident-responder](skills-it/skills/mobile-incident-responder/SKILL.md) | Crash/ANR triage and rollback coordination | G0 · Intake |
-| [mobile-performance-engineer](skills-it/skills/mobile-performance-engineer/SKILL.md) | Startup, memory, frame pacing, battery and thermals | G7 · QA |
-| [mobile-qa-engineer](skills-it/skills/mobile-qa-engineer/SKILL.md) | Device lifecycle, permissions and end-to-end QA | G7 · QA |
-| [mobile-test-automation-engineer](skills-it/skills/mobile-test-automation-engineer/SKILL.md) | Deterministic Android/iOS test harnesses | G7 · QA |
+| **[flutter-developer](skills-it/skills/flutter-developer/SKILL.md)** | Flutter features within the current app architecture | **G5** · Build |
+| **[ios-mobile-design](skills-it/skills/ios-mobile-design/SKILL.md)** | Native-feeling iPhone UX and Human Interface Guidelines | **G3** · Design |
+| **[mobile-accessibility-auditor](skills-it/skills/mobile-accessibility-auditor/SKILL.md)** | VoiceOver/TalkBack semantics, scaling and focus | **G7** · QA |
+| **[mobile-incident-responder](skills-it/skills/mobile-incident-responder/SKILL.md)** | Crash/ANR triage and rollback coordination | **G0** · Intake |
+| **[mobile-performance-engineer](skills-it/skills/mobile-performance-engineer/SKILL.md)** | Startup, memory, frame pacing, battery and thermals | **G7** · QA |
+| **[mobile-qa-engineer](skills-it/skills/mobile-qa-engineer/SKILL.md)** | Device lifecycle, permissions and end-to-end QA | **G7** · QA |
+| **[mobile-test-automation-engineer](skills-it/skills/mobile-test-automation-engineer/SKILL.md)** | Deterministic Android/iOS test harnesses | **G7** · QA |
 
 ## Workflow
 
@@ -53,9 +53,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["User journey"] --> B["Platform design"]
-    B["Platform design"] --> C["App implementation"]
-    C["App implementation"] --> D["Simulator/device QA"]
+    A["User journey"]
+    B["Platform design"]
+    C["App implementation"]
+    D["Simulator/device QA"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
