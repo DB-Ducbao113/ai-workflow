@@ -17,7 +17,7 @@
 
 A video production is a chain of explicit creative decisions: script, cast, framing, storyboard, previs, animation, edit, voice, sound and delivery—not simply exporting MP4.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **DIRECT** | Story beats, camera grammar, blocking, acting and voice casting. |
 | **PRODUCE** | Visible storyboards, animatics, motion/fframes and timed cuts. |
@@ -27,26 +27,26 @@ A video production is a chain of explicit creative decisions: script, cast, fram
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Design a shot list and cinematic camera path | [shot-director](skills-it/skills/shot-director/SKILL.md) |
-| Audition Vietnamese/English VO with consent and license checks | [voice-casting-direction](skills-it/skills/voice-casting-direction/SKILL.md) |
-| Build a source-backed video workflow | [video-production-pipeline](skills-it/skills/video-production-pipeline/SKILL.md) |
+| **Design a shot list and cinematic camera path** | [shot-director](skills-it/skills/shot-director/SKILL.md) |
+| **Audition Vietnamese/English VO with consent and license checks** | [voice-casting-direction](skills-it/skills/voice-casting-direction/SKILL.md) |
+| **Build a source-backed video workflow** | [video-production-pipeline](skills-it/skills/video-production-pipeline/SKILL.md) |
 
 ## Skill atlas
 
 **8 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [direct-video](skills-it/skills/direct-video/SKILL.md) | Film direction, continuity, shots and review | G3 · Design |
-| [fframes-video](skills-it/skills/fframes-video/SKILL.md) | Code-driven video, Rust/SVG motion and audio exports | G3 · Design |
-| [shot-director](skills-it/skills/shot-director/SKILL.md) | Framing, lenses, blocking and camera movement | G3 · Design |
-| [storyboard-animatic](skills-it/skills/storyboard-animatic/SKILL.md) | Shot panels, timed cut plans and animatic review | G3 · Design |
-| [director-performance](skills-it/skills/director-performance/SKILL.md) | Scene beats, actor objectives, gestures and delivery | G3 · Design |
-| [film-postproduction](skills-it/skills/film-postproduction/SKILL.md) | Editorial, sound, grade and export QA contract | G3 · Design |
-| [video-production-pipeline](skills-it/skills/video-production-pipeline/SKILL.md) | Eleven-stage film production and runnable reference | G3 · Design |
-| [voice-casting-direction](skills-it/skills/voice-casting-direction/SKILL.md) | Voice auditions, performance fit, rights and consent | G3 · Design |
+| **[direct-video](skills-it/skills/direct-video/SKILL.md)** | Film direction, continuity, shots and review | **G3** · Design |
+| **[fframes-video](skills-it/skills/fframes-video/SKILL.md)** | Code-driven video, Rust/SVG motion and audio exports | **G3** · Design |
+| **[shot-director](skills-it/skills/shot-director/SKILL.md)** | Framing, lenses, blocking and camera movement | **G3** · Design |
+| **[storyboard-animatic](skills-it/skills/storyboard-animatic/SKILL.md)** | Shot panels, timed cut plans and animatic review | **G3** · Design |
+| **[director-performance](skills-it/skills/director-performance/SKILL.md)** | Scene beats, actor objectives, gestures and delivery | **G3** · Design |
+| **[film-postproduction](skills-it/skills/film-postproduction/SKILL.md)** | Editorial, sound, grade and export QA contract | **G3** · Design |
+| **[video-production-pipeline](skills-it/skills/video-production-pipeline/SKILL.md)** | Eleven-stage film production and runnable reference | **G3** · Design |
+| **[voice-casting-direction](skills-it/skills/voice-casting-direction/SKILL.md)** | Voice auditions, performance fit, rights and consent | **G3** · Design |
 
 ## Workflow
 
@@ -54,9 +54,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Script & casting"] --> B["Shots & animatic"]
-    B["Shots & animatic"] --> C["Render & edit"]
-    C["Render & edit"] --> D["Listen & deliver"]
+    A["Script & casting"]
+    B["Shots & animatic"]
+    C["Render & edit"]
+    D["Listen & deliver"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
