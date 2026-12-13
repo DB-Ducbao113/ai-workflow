@@ -3,6 +3,14 @@
 Applies to the main README and ten source-pack READMEs. It supplements the
 UI/UX design gate, rather than altering other product UI or spreadsheet rules.
 
+AI Workflow architecture pattern: every README displays a 1920x960 system
+dashboard first, with four grounded stages and three supporting layers.
+The arrowheads indicate stage direction; cross-cutting control layers do not
+pretend to represent real-time service health. A reproducible Pillow renderer
+lives in `scripts/render-readme-architecture.py`. Retain the original editable
+Mermaid workflow inside an expandable technical-details section after the
+image; an architecture must never become an inaccessible image alone.
+
 ## One GitHub Markdown table system
 
 - Native GitHub-Flavored Markdown tables, no inline HTML styling or screenshot
@@ -50,6 +58,8 @@ UI/UX design gate, rather than altering other product UI or spreadsheet rules.
 2. Update the SHA-256 and arrow inventory in the visual-audit.json alongside
    the PNGs *only after actual image review*. A passing hash check proves
    reviewed bytes, not a user's aesthetic approval.
+   Architecture diagrams have a separate architecture-audit.json with
+   source-derived four-stage and three-control-layer records and image hashes.
 3. Run the README visual validator, source pack/registry validators,
    GitHub Markdown rendering checks and the full core regression suite.
 4. Confirm GitHub shows **all table body rows** and that the rendered

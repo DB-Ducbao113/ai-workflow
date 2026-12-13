@@ -3,14 +3,14 @@
     "description": "Run your AI coding agent like a disciplined software company: intake & clarification, spec-driven development, and gated specialist role skills (BA, Architect, UI/UX, Security, Developer, Code Review, Integration, QA, Release).",
     "version": "3.6.4"
   },
-  "name": "agent-company-os",
+  "name": "ai-workflow",
   "owner": {
     "name": "Nguyen Duc Bao"
   },
   "plugins": [
     {
       "description": "Core orchestration: ten roles and nine Spec Kit tools. Optional specialists install from packs/* branches.",
-      "name": "agent-company-os",
+      "name": "ai-workflow",
       "skills": [
         "./skills/business-analyst",
         "./skills/code-review",

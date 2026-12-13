@@ -1,4 +1,4 @@
-# Agent Company OS — Core instructions
+# AI Workflow — Core instructions
 
 Read this file before routing a task. The canonical workflow is [MASTER-WORKFLOW.md](workflow/MASTER-WORKFLOW.md). The only Orchestrator is [orchestrator-intake](skills/orchestrator-intake/SKILL.md).
 

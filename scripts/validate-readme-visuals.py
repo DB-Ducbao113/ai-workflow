@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -79,6 +80,15 @@ def tables(text: str) -> list[tuple[list[str], list[str], list[list[str]]]]:
 
 
 def validate_markdown(text: str, name: str, manifest: dict | None = None) -> int:
+    if "Agent Company OS" in text or "AGENT COMPANY OS" in text:
+        raise ValueError(f"{name}: old product brand remains in README")
+    if name == "main":
+        path = 'src="assets/readme/architecture/main.png"'
+    else:
+        path = ('src="https://raw.githubusercontent.com/DB-Ducbao113/'
+                f'ai-workflow/main/assets/readme/architecture/{name}.png"')
+    if path not in text or '<summary><strong>Technical flow / Mermaid source</strong></summary>' not in text:
+        raise ValueError(f"{name}: missing technology architecture preview or accessible Mermaid source")
     found = tables(text)
     schema = HEADERS["main" if name == "main" else "pack"]
     if len(found) != len(schema):
@@ -172,6 +182,46 @@ def validate_assets() -> int:
     return len(images)
 
 
+def validate_architecture_assets() -> int:
+    """Validate eleven source-backed architecture schematics without Pillow."""
+    audit = json.loads((ROOT / "assets/readme/architecture-audit.json").read_text())
+    if audit.get("schema") != "ai-workflow-architecture/v1":
+        raise ValueError("architecture audit missing")
+    images = audit.get("images", {})
+    if set(images) != set(IMAGE_ARROWS):
+        raise ValueError("expected eleven architecture diagram images")
+    tree = ast.parse((ROOT / "scripts/render-readme-architecture.py").read_text())
+    definitions = [node.value for node in tree.body
+                   if isinstance(node, ast.Assign) and
+                   any(isinstance(t, ast.Name) and t.id == "TEMPLATES" for t in node.targets)]
+    if len(definitions) != 1:
+        raise ValueError("architecture templates not reproducibly declared")
+    templates = ast.literal_eval(definitions[0])
+    if set(templates) != set(images):
+        raise ValueError("renderer and architecture inventory disagree")
+    hashes = set()
+    for name, meta in images.items():
+        data = (ROOT / "assets/readme/architecture" / (name + ".png")).read_bytes()
+        if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+            raise ValueError(f"{name}: invalid architecture PNG")
+        width, height = struct.unpack(">II", data[16:24])
+        if (width, height) != (1920, 960) or data[25] != 2:
+            raise ValueError(f"{name}: wrong architecture image dimensions/color")
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != meta.get("sha256") or digest in hashes:
+            raise ValueError(f"{name}: unreviewed or duplicate architecture artwork")
+        hashes.add(digest)
+        title, accent, subtitle, stages, controls = templates[name]
+        if len(stages) != 4 or len(controls) != 3 or \
+                meta.get("stages") != 4 or meta.get("control_layers") != 3:
+            raise ValueError(f"{name}: architecture dashboard layout mismatch")
+        if not title or not accent or not subtitle or \
+                not all(all(isinstance(field, str) and field for field in item)
+                        for item in stages + controls):
+            raise ValueError(f"{name}: architecture content incomplete")
+    return len(images)
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--pack-source", type=Path,
@@ -196,10 +246,11 @@ def main() -> int:
             n_tables += validate_markdown(content, item["name"], meta)
             n_skills += len(meta["skills"])
         n_images = validate_assets()
-        if (n_tables, n_skills, n_images) != (34, 60, 11):
-            raise ValueError("incomplete 34 tables / 60 skills / 11 images coverage")
+        n_architecture = validate_architecture_assets()
+        if (n_tables, n_skills, n_images, n_architecture) != (34, 60, 11, 11):
+            raise ValueError("incomplete tables / skills / images / architecture coverage")
         print("README VISUALS: PASS — 34 tables, 11 directed diagrams, "
-              "60 skill links, 11 reviewed images and arrow inventories")
+              "60 skill links, 11 branded banners and 11 reviewed architecture dashboards")
     except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
         print("README VISUALS: FAIL —", exc, file=sys.stderr)
         return 1

@@ -1,6 +1,6 @@
 # PROJECT PROFILE — [Project Name]
 
-> Fill this file in ONCE when adopting Agent Company OS for a project, and save it as `PROJECT-PROFILE.md`.
+> Fill this file in ONCE when adopting AI Workflow for a project, and save it as `PROJECT-PROFILE.md`.
 > Every agent reads this file before every task. What is written here beats any agent assumption.
 > If you don't know a field yet, write `[TBC]` — never let the agent fill it in for you.
 

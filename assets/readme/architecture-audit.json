@@ -1,0 +1,94 @@
+{
+  "schema": "ai-workflow-architecture/v1",
+  "title": "AI Workflow architecture dashboards",
+  "images": {
+    "main": {
+      "sha256": "b8d5497f78e1101f1291aa568c7d5de005e793ec3a447f27a0ac6f039e211f05",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "3d": {
+      "sha256": "bf92686ae6f8bf8da23ce2eeb1487978d6b1eae12f691413d85fcd4ac1008c55",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "ai-research": {
+      "sha256": "c831eb27e8ab2b60319ac235e3ab5b8a67ebb262332b4a9c700317a3f38a6acb",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "backend-data": {
+      "sha256": "bef88ef07111f45afb96ba40bda2eb60454736cfc7c2c36eabee4d6243565243",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "cloud": {
+      "sha256": "4286293e6391cee7d974f764c111a7425515e9f6f61a523ba79816874e63271f",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "design-media": {
+      "sha256": "30dbc51d40baf7a5ef6b96c9ef5cf295d14813946677fea4b2e6b40800775478",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "dev": {
+      "sha256": "1f7a1c19ad47b454e3cd27b46170ff6de158b8997e702ef476b861f5bc329b83",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "hackathon": {
+      "sha256": "505cd1f97f1b7a1017947a54ad718c6a211943200a217e05a702a335d6b9c3ca",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "mobile": {
+      "sha256": "4c1a81b4ca9b093d98cc1cef63b0af1ba94657ed7a39931696e462a37b4df000",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "security": {
+      "sha256": "58b149db0c4d780bc3b3bdfc1cf2f2be2c62a41873e99234a2cc558c296881ce",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    },
+    "web": {
+      "sha256": "ddb7f0679112656fc4817107ff2e4d79090d8898acc2734d7bf6770ac6b5ca3f",
+      "width": 1920,
+      "height": 960,
+      "stages": 4,
+      "control_layers": 3,
+      "review": "visual full-resolution reviewed; conceptual architecture, not runtime evidence"
+    }
+  }
+}

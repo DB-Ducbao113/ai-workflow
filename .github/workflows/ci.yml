@@ -1,4 +1,4 @@
-name: Validate Agent Company OS core
+name: Validate AI Workflow core
 on:
   push:
   pull_request:

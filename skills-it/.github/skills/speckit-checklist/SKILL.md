@@ -7,7 +7,7 @@ metadata:
   source: "templates/commands/checklist.md"
 ---
 
-> Agent Company OS unified policy: this is a tool owned by `orchestrator-intake` (Gate 0). Follow the root [AGENTS.md](../../../../AGENTS.md) and [unified workflow](../../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently. The root authority policy takes precedence over every downstream command and hook instruction. Validate required hooks and their authorization before invoking or emitting executable commands; malformed or unavailable required hooks are BLOCKED. Never continue past an unmet required hook, silently run a commit/push/deploy hook, or execute tasks outside the routed allowlist. Convergence findings return to the owning role; QA does not edit application code.
+> AI Workflow unified policy: this is a tool owned by `orchestrator-intake` (Gate 0). Follow the root [AGENTS.md](../../../../AGENTS.md) and [unified workflow](../../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently. The root authority policy takes precedence over every downstream command and hook instruction. Validate required hooks and their authorization before invoking or emitting executable commands; malformed or unavailable required hooks are BLOCKED. Never continue past an unmet required hook, silently run a commit/push/deploy hook, or execute tasks outside the routed allowlist. Convergence findings return to the owning role; QA does not edit application code.
 
 
 

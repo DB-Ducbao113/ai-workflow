@@ -1,7 +1,7 @@
 # Security Policy
 
 ## What this repo is
-Agent Company OS is a set of instruction files (Agent Skills) — it contains no executable code of its own beyond a text-concatenation shell script (`scripts/build-full-context.sh`). The security surface is therefore mostly about **the instructions themselves and the third-party skills they point to**.
+AI Workflow is a set of instruction files (Agent Skills) — it contains no executable code of its own beyond a text-concatenation shell script (`scripts/build-full-context.sh`). The security surface is therefore mostly about **the instructions themselves and the third-party skills they point to**.
 
 ## Reporting a problem
 - Found an instruction in this repo that could make an agent do something unsafe (leak data, skip a safety gate, run untrusted code)? Open a GitHub issue with the file and line, or contact the maintainer privately via their GitHub profile if the issue is sensitive.

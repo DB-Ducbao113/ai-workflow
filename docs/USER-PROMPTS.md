@@ -1,6 +1,6 @@
 # USER PROMPTS — Ready-made commands for the repo's owner
 
-> Copy-paste prompts for steering an agent that runs Agent Company OS. Keep this file next to chat/START-PROMPTS.md (which covers starting a session; this file covers everything after).
+> Copy-paste prompts for steering an agent that runs AI Workflow. Keep this file next to chat/START-PROMPTS.md (which covers starting a session; this file covers everything after).
 
 ## Starting a task
 ```

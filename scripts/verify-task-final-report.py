@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the four required sections in an Agent Company OS closeout report."""
+"""Validate the four required sections in an AI Workflow closeout report."""
 
 from __future__ import annotations
 

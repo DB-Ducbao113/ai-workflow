@@ -210,8 +210,10 @@ def validate(root, registry, marketplace):
     if retired_paths != observed_retired:
         errors.append("retired role inventory differs from registry")
 
+    if marketplace.get("name") != "ai-workflow":
+        errors.append("marketplace identity must be ai-workflow")
     plugins = marketplace.get("plugins", [])
-    if len(plugins) != 1 or plugins[0].get("name") != "agent-company-os":
+    if len(plugins) != 1 or plugins[0].get("name") != "ai-workflow":
         errors.append("marketplace must expose one unified plugin")
     else:
         registered = plugins[0].get("skills", [])

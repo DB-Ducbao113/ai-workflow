@@ -1,10 +1,10 @@
-# Getting started with Agent Company OS
+# Getting started with AI Workflow
 
 ## 1. Install the core
 
 ```bash
-git clone https://github.com/DB-Ducbao113/agent-company-os.git
-cd agent-company-os
+git clone https://github.com/DB-Ducbao113/ai-workflow.git
+cd ai-workflow
 python3 scripts/validate-skill-registry.py
 ```
 
@@ -59,11 +59,11 @@ python3 skills-it/skills/archify/scripts/bootstrap_archify.py --destination /abs
 From Claude Code:
 
 ```text
-/plugin marketplace add DB-Ducbao113/agent-company-os
-/plugin install agent-company-os@agent-company-os
+/plugin marketplace add DB-Ducbao113/ai-workflow
+/plugin install ai-workflow@ai-workflow
 ```
 
-This installs the core plugin published on `main`. Optional pack specialists require separate installation and host re-discovery. The GitHub skill branches are source snapshots, so using them requires a compatible core workflow.
+This installs the core plugin published on `main`. The earlier repository name was `agent-company-os`; installations using that older Claude marketplace/plugin ID may require reconfiguration under the new `ai-workflow` identity. Core role and specialist skill IDs remain unchanged. Optional pack specialists require separate installation and host re-discovery. The GitHub skill branches are source snapshots, so using them requires a compatible core workflow.
 
 ## 5. Verify a task
 

@@ -41,6 +41,20 @@ class ReadmeVisualRegressionTests(unittest.TestCase):
     def test_eleven_reviewed_image_checksums_and_arrows(self):
         self.assertEqual(VISUAL.validate_assets(), 11)
 
+    def test_ai_workflow_architecture_dashboards_and_source(self):
+        self.assertEqual(VISUAL.validate_architecture_assets(), 11)
+
+    def test_ai_workflow_brand_is_primary(self):
+        self.assertIn("AI Workflow", self.core)
+        self.assertNotIn("Agent Company OS", self.core)
+        self.assertIn("github.com/DB-Ducbao113/ai-workflow", self.core)
+
+    def test_architecture_image_is_required(self):
+        broken = self.core.replace('src="assets/readme/architecture/main.png"',
+                                   'src="assets/readme/architecture/missing.png"', 1)
+        with self.assertRaisesRegex(ValueError, "architecture preview"):
+            VISUAL.validate_markdown(broken, "main")
+
 
 if __name__ == "__main__":
     unittest.main()

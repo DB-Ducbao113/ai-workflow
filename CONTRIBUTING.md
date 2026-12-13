@@ -1,4 +1,4 @@
-# Contributing to Agent Company OS
+# Contributing to AI Workflow
 
 Contributions are welcome — a new role, a better checklist, a sharper test case, a translation, a worked example.
 

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/readme/main.png" alt="Agent Company OS — one orchestrator, clear ownership and evidence before PASS" width="100%" /></p>
+<p align="center"><img src="assets/readme/main.png" alt="AI Workflow — one orchestrator, clear ownership and evidence before PASS" width="100%" /></p>
 
 <div align="center">
 
@@ -13,7 +13,7 @@
 > [!IMPORTANT]
 > **One canonical orchestrator, ten core roles, ten optional source packs.** Specialists contribute expertise to an existing gate; they do not create independent authority to merge, deploy or publish. A tool output and a completed worker message are not acceptance evidence on their own.
 
-## Why Agent Company OS?
+## Why AI Workflow?
 
 | **Capability** | **What it delivers** |
 | :--- | :--- |
@@ -47,6 +47,13 @@ The installer pins a reviewed Git commit, checks every specialist file against S
 
 ## Architecture
 
+<p align="center"><img src="assets/readme/architecture/main.png" alt="AI Workflow architecture: intake and specification, orchestration, scoped implementation, independent review and controlled release; lower layers for governance, pinned specialist packs and evidence" width="100%" /></p>
+
+**System view.** The image is a designed architecture schematic, not a runtime screenshot. The exact role ownership, loops and gates remain in the editable flow below.
+
+<details>
+<summary><strong>Technical flow / Mermaid source</strong></summary>
+
 ```mermaid
 flowchart TD
     Task["Task & approved scope"]
@@ -69,6 +76,8 @@ flowchart TD
     V -->|Yes| D
     D --> C
 ```
+
+</details>
 
 **Gate ownership is stable.** Work follows the applicable subset of [the role chain](workflow/ROLE-CHAIN.md), with cross-gate handoffs and independent QA. Unneeded stages can be deliberately skipped with reasons; required failures cannot be marked PASS.
 
@@ -181,4 +190,4 @@ The **core repository** is [MIT licensed](LICENSE). External-source adaptations 
 
 ---
 
-<p align="center"><strong>AGENT COMPANY OS</strong><br /><sub>Plan deliberately · Execute within scope · Verify before PASS</sub></p>
+<p align="center"><strong>AI WORKFLOW</strong><br /><sub>Plan deliberately · Execute within scope · Verify before PASS</sub></p>

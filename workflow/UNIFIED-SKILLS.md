@@ -2,7 +2,7 @@
 
 ## Authority and discovery
 
-The root AGENTS.md, MASTER-WORKFLOW.md, ROUTING-MATRIX.md, ROLE-CHAIN.md, and WORKER-GUARDS.md govern all work routed through Agent Company OS, including imported packages. The only coordinator is `orchestrator-intake`. Only the Orchestrator may record technical gate verdicts, dispatch or accept workers, or advance dependencies. User decisions and publication permissions remain distinct.
+The root AGENTS.md, MASTER-WORKFLOW.md, ROUTING-MATRIX.md, ROLE-CHAIN.md, and WORKER-GUARDS.md govern all work routed through AI Workflow, including imported packages. The only coordinator is `orchestrator-intake`. Only the Orchestrator may record technical gate verdicts, dispatch or accept workers, or advance dependencies. User decisions and publication permissions remain distinct.
 
 At each user command enumerate the current repository and discover every active SKILL.md, excluding .git and generated caches. Read the frontmatter of all discovered skills and reconcile it with [SKILL-REGISTRY.json](../skills-index/SKILL-REGISTRY.json) using `python3 scripts/validate-skill-registry.py`. Do not route an unknown, duplicated, or unregistered entry. Load the selected skills, applicable references and prior gate artifacts in full before acting. Use exact registry IDs and paths in every assignment.
 

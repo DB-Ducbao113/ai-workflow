@@ -1,6 +1,6 @@
 # EVALS — the OS's own regression suite
 
-> **Purpose.** Agent Company OS is itself a product made of instructions, and
+> **Purpose.** AI Workflow is itself a product made of instructions, and
 > instructions regress silently: an edit that sharpens one skill can break
 > another role's behavior, and nothing "fails to compile." This file turns
 > the owner-facing workflow tests in `docs/TESTING-GUIDE.md` (WT-01…WT-15)
