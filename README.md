@@ -17,7 +17,7 @@
 
 Build measurable browser experiences with responsive layouts, interactive scroll storytelling and evidence from the running site—not only design-system screenshots.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **DESIGN** | Stitch handoff, layout reconstruction, motion and UI consistency. |
 | **ENGINEER** | React/Next.js, documentation, performance and interactions. |
@@ -27,28 +27,28 @@ Build measurable browser experiences with responsive layouts, interactive scroll
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Build a responsive React/Next.js experience | [react-production-engineering](skills-it/skills/react-production-engineering/SKILL.md) |
-| Create scroll-driven narrative and parallax | [scrolltide-ai-studio](skills-it/skills/scrolltide-ai-studio/SKILL.md) |
-| Verify the site on desktop and mobile | [web-test-automation-engineer](skills-it/skills/web-test-automation-engineer/SKILL.md) |
+| **Build a responsive React/Next.js experience** | [react-production-engineering](skills-it/skills/react-production-engineering/SKILL.md) |
+| **Create scroll-driven narrative and parallax** | [scrolltide-ai-studio](skills-it/skills/scrolltide-ai-studio/SKILL.md) |
+| **Verify the site on desktop and mobile** | [web-test-automation-engineer](skills-it/skills/web-test-automation-engineer/SKILL.md) |
 
 ## Skill atlas
 
 **10 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [frontend-developer](skills-it/skills/frontend-developer/SKILL.md) | Accessible and responsive interface implementation | G5 · Build |
-| [frontend-reconstruction-specialist](skills-it/skills/frontend-reconstruction-specialist/SKILL.md) | Reference website reconstruction with browser evidence | G5 · Build |
-| [react-production-engineering](skills-it/skills/react-production-engineering/SKILL.md) | React/Next.js architecture and runtime performance | G5 · Build |
-| [web-accessibility-auditor](skills-it/skills/web-accessibility-auditor/SKILL.md) | Keyboard, focus, semantics and screen reader QA | G7 · QA |
-| [web-performance-engineer](skills-it/skills/web-performance-engineer/SKILL.md) | Web vitals, latency and performance budgets | G7 · QA |
-| [web-incident-responder](skills-it/skills/web-incident-responder/SKILL.md) | Browser/service incident impact and mitigation | G0 · Intake |
-| [web-test-automation-engineer](skills-it/skills/web-test-automation-engineer/SKILL.md) | Playwright/browser/API regression and CI evidence | G7 · QA |
-| [stitch-design-integration](skills-it/skills/stitch-design-integration/SKILL.md) | Google Stitch screen workflows and design handoff | G3 · Design |
-| [docusaurus-documentation](skills-it/skills/docusaurus-documentation/SKILL.md) | Docusaurus sites, docs structure and versioning | G5 · Build |
-| [scrolltide-ai-studio](skills-it/skills/scrolltide-ai-studio/SKILL.md) | Scroll animation, parallax and SVG path storytelling | G3 · Design |
+| **[frontend-developer](skills-it/skills/frontend-developer/SKILL.md)** | Accessible and responsive interface implementation | **G5** · Build |
+| **[frontend-reconstruction-specialist](skills-it/skills/frontend-reconstruction-specialist/SKILL.md)** | Reference website reconstruction with browser evidence | **G5** · Build |
+| **[react-production-engineering](skills-it/skills/react-production-engineering/SKILL.md)** | React/Next.js architecture and runtime performance | **G5** · Build |
+| **[web-accessibility-auditor](skills-it/skills/web-accessibility-auditor/SKILL.md)** | Keyboard, focus, semantics and screen reader QA | **G7** · QA |
+| **[web-performance-engineer](skills-it/skills/web-performance-engineer/SKILL.md)** | Web vitals, latency and performance budgets | **G7** · QA |
+| **[web-incident-responder](skills-it/skills/web-incident-responder/SKILL.md)** | Browser/service incident impact and mitigation | **G0** · Intake |
+| **[web-test-automation-engineer](skills-it/skills/web-test-automation-engineer/SKILL.md)** | Playwright/browser/API regression and CI evidence | **G7** · QA |
+| **[stitch-design-integration](skills-it/skills/stitch-design-integration/SKILL.md)** | Google Stitch screen workflows and design handoff | **G3** · Design |
+| **[docusaurus-documentation](skills-it/skills/docusaurus-documentation/SKILL.md)** | Docusaurus sites, docs structure and versioning | **G5** · Build |
+| **[scrolltide-ai-studio](skills-it/skills/scrolltide-ai-studio/SKILL.md)** | Scroll animation, parallax and SVG path storytelling | **G3** · Design |
 
 ## Workflow
 
@@ -56,9 +56,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Reference & UX"] --> B["Implement & animate"]
-    B["Implement & animate"] --> C["Run browser"]
-    C["Run browser"] --> D["Screenshot & QA"]
+    A["Reference & UX"]
+    B["Implement & animate"]
+    C["Run browser"]
+    D["Screenshot & QA"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
