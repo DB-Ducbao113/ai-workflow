@@ -17,7 +17,7 @@
 
 From a reference image to a reproducible scene: this pack focuses on real geometry, believable scale, motion, camera intent, and technical evidence—not a single attractive still.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **CREATE** | Characters, environments and reconstructed objects with editable geometry. |
 | **DIRECT** | Rigging, camera movement, previs, shot markers and scene timing. |
@@ -27,26 +27,26 @@ From a reference image to a reproducible scene: this pack focuses on real geomet
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Rebuild a reference as an editable model | [3d-reconstruction-specialist](skills-it/skills/3d-reconstruction-specialist/SKILL.md) |
-| Block a cinematic scene before final rendering | [blender-previs-storyboard](skills-it/skills/blender-previs-storyboard/SKILL.md) |
-| Import georeferenced terrain and buildings | [blendergis-geospatial](skills-it/skills/blendergis-geospatial/SKILL.md) |
+| **Rebuild a reference as an editable model** | [3d-reconstruction-specialist](skills-it/skills/3d-reconstruction-specialist/SKILL.md) |
+| **Block a cinematic scene before final rendering** | [blender-previs-storyboard](skills-it/skills/blender-previs-storyboard/SKILL.md) |
+| **Import georeferenced terrain and buildings** | [blendergis-geospatial](skills-it/skills/blendergis-geospatial/SKILL.md) |
 
 ## Skill atlas
 
 **8 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [3d-reconstruction-specialist](skills-it/skills/3d-reconstruction-specialist/SKILL.md) | Editable mesh reconstruction from images and 3D sources | G5 · Build |
-| [3d-environment-artist](skills-it/skills/3d-environment-artist/SKILL.md) | Real-scale environments, rooms and modular spatial scenes | G5 · Build |
-| [3d-cinematic-production](skills-it/skills/3d-cinematic-production/SKILL.md) | Camera-driven sequences and reproducible 3D renders | G5 · Build |
-| [3d-character-artist](skills-it/skills/3d-character-artist/SKILL.md) | Original character silhouette, anatomy and materials | G5 · Build |
-| [3d-character-rigger](skills-it/skills/3d-character-rigger/SKILL.md) | Armatures, skin weights, animation and facial shapes | G5 · Build |
-| [3d-scene-qa](skills-it/skills/3d-scene-qa/SKILL.md) | Independent scene, camera and motion verification | G7 · QA |
-| [blendergis-geospatial](skills-it/skills/blendergis-geospatial/SKILL.md) | Georeferenced Blender terrain, OSM and GIS imports | G5 · Build |
-| [blender-previs-storyboard](skills-it/skills/blender-previs-storyboard/SKILL.md) | 3D shot blocking, camera markers and previs stills | G5 · Build |
+| **[3d-reconstruction-specialist](skills-it/skills/3d-reconstruction-specialist/SKILL.md)** | Editable mesh reconstruction from images and 3D sources | **G5** · Build |
+| **[3d-environment-artist](skills-it/skills/3d-environment-artist/SKILL.md)** | Real-scale environments, rooms and modular spatial scenes | **G5** · Build |
+| **[3d-cinematic-production](skills-it/skills/3d-cinematic-production/SKILL.md)** | Camera-driven sequences and reproducible 3D renders | **G5** · Build |
+| **[3d-character-artist](skills-it/skills/3d-character-artist/SKILL.md)** | Original character silhouette, anatomy and materials | **G5** · Build |
+| **[3d-character-rigger](skills-it/skills/3d-character-rigger/SKILL.md)** | Armatures, skin weights, animation and facial shapes | **G5** · Build |
+| **[3d-scene-qa](skills-it/skills/3d-scene-qa/SKILL.md)** | Independent scene, camera and motion verification | **G7** · QA |
+| **[blendergis-geospatial](skills-it/skills/blendergis-geospatial/SKILL.md)** | Georeferenced Blender terrain, OSM and GIS imports | **G5** · Build |
+| **[blender-previs-storyboard](skills-it/skills/blender-previs-storyboard/SKILL.md)** | 3D shot blocking, camera markers and previs stills | **G5** · Build |
 
 ## Workflow
 
@@ -54,9 +54,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Reference & scale"] --> B["Model & rig"]
-    B["Model & rig"] --> C["Camera & animation"]
-    C["Camera & animation"] --> D["Render & inspect"]
+    A["Reference & scale"]
+    B["Model & rig"]
+    C["Camera & animation"]
+    D["Render & inspect"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
