@@ -17,7 +17,7 @@
 
 Provider-specific cloud skills meet service reliability: architecture is only ready when identity, secrets, cost, logs, rollback and production safety have been tested.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **BUILD** | AWS, Azure, Google Cloud and Cloudflare workload integration. |
 | **OBSERVE** | SLIs/SLOs, telemetry, alerting and incident response readiness. |
@@ -27,23 +27,23 @@ Provider-specific cloud skills meet service reliability: architecture is only re
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Implement a serverless cloud workload | [aws-platform-engineering](skills-it/skills/aws-platform-engineering/SKILL.md) |
-| Integrate Workers and Durable Objects | [cloudflare-edge-engineering](skills-it/skills/cloudflare-edge-engineering/SKILL.md) |
-| Set up an SLO and rollback review | [site-reliability-engineer](skills-it/skills/site-reliability-engineer/SKILL.md) |
+| **Implement a serverless cloud workload** | [aws-platform-engineering](skills-it/skills/aws-platform-engineering/SKILL.md) |
+| **Integrate Workers and Durable Objects** | [cloudflare-edge-engineering](skills-it/skills/cloudflare-edge-engineering/SKILL.md) |
+| **Set up an SLO and rollback review** | [site-reliability-engineer](skills-it/skills/site-reliability-engineer/SKILL.md) |
 
 ## Skill atlas
 
 **5 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [google-cloud-engineering](skills-it/skills/google-cloud-engineering/SKILL.md) | GCP managed workloads, IAM and cloud AI integration | G5 · Build |
-| [microsoft-azure-engineering](skills-it/skills/microsoft-azure-engineering/SKILL.md) | Azure applications, Functions and managed AI | G5 · Build |
-| [aws-platform-engineering](skills-it/skills/aws-platform-engineering/SKILL.md) | AWS application services and security boundaries | G5 · Build |
-| [cloudflare-edge-engineering](skills-it/skills/cloudflare-edge-engineering/SKILL.md) | Workers, Durable Objects, D1/R2 and edge APIs | G5 · Build |
-| [site-reliability-engineer](skills-it/skills/site-reliability-engineer/SKILL.md) | SLOs, observability, incidents, capacity and rollback | G8 · Release |
+| **[google-cloud-engineering](skills-it/skills/google-cloud-engineering/SKILL.md)** | GCP managed workloads, IAM and cloud AI integration | **G5** · Build |
+| **[microsoft-azure-engineering](skills-it/skills/microsoft-azure-engineering/SKILL.md)** | Azure applications, Functions and managed AI | **G5** · Build |
+| **[aws-platform-engineering](skills-it/skills/aws-platform-engineering/SKILL.md)** | AWS application services and security boundaries | **G5** · Build |
+| **[cloudflare-edge-engineering](skills-it/skills/cloudflare-edge-engineering/SKILL.md)** | Workers, Durable Objects, D1/R2 and edge APIs | **G5** · Build |
+| **[site-reliability-engineer](skills-it/skills/site-reliability-engineer/SKILL.md)** | SLOs, observability, incidents, capacity and rollback | **G8** · Release |
 
 ## Workflow
 
@@ -51,9 +51,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Workload design"] --> B["IAM & config"]
-    B["IAM & config"] --> C["Deployment checks"]
-    C["Deployment checks"] --> D["SLO & recovery"]
+    A["Workload design"]
+    B["IAM & config"]
+    C["Deployment checks"]
+    D["SLO & recovery"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
