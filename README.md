@@ -17,7 +17,7 @@
 
 Security requires verifiable controls, clear permission scopes, supply-chain awareness and honest threat models—not promises that content can never be copied.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **PROTECT** | Code and research asset handling across repositories, agents and CI. |
 | **DEFEND** | Review authorization, web asset delivery and leakage boundaries. |
@@ -27,21 +27,21 @@ Security requires verifiable controls, clear permission scopes, supply-chain awa
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Threat-model proprietary code workflows | [source-code-protection-specialist](skills-it/skills/source-code-protection-specialist/SKILL.md) |
-| Review website asset exposure and access control | [web-asset-security-specialist](skills-it/skills/web-asset-security-specialist/SKILL.md) |
-| Audit a third-party agent skill before adoption | [enterprise-skill-security](skills-it/skills/enterprise-skill-security/SKILL.md) |
+| **Threat-model proprietary code workflows** | [source-code-protection-specialist](skills-it/skills/source-code-protection-specialist/SKILL.md) |
+| **Review website asset exposure and access control** | [web-asset-security-specialist](skills-it/skills/web-asset-security-specialist/SKILL.md) |
+| **Audit a third-party agent skill before adoption** | [enterprise-skill-security](skills-it/skills/enterprise-skill-security/SKILL.md) |
 
 ## Skill atlas
 
 **3 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [source-code-protection-specialist](skills-it/skills/source-code-protection-specialist/SKILL.md) | Proprietary code, repo and CI protection | G4 · Security |
-| [web-asset-security-specialist](skills-it/skills/web-asset-security-specialist/SKILL.md) | Frontend assets, sessions and CDN security | G4 · Security |
-| [enterprise-skill-security](skills-it/skills/enterprise-skill-security/SKILL.md) | External skill, supply-chain and prompt-injection review | G4 · Security |
+| **[source-code-protection-specialist](skills-it/skills/source-code-protection-specialist/SKILL.md)** | Proprietary code, repo and CI protection | **G4** · Security |
+| **[web-asset-security-specialist](skills-it/skills/web-asset-security-specialist/SKILL.md)** | Frontend assets, sessions and CDN security | **G4** · Security |
+| **[enterprise-skill-security](skills-it/skills/enterprise-skill-security/SKILL.md)** | External skill, supply-chain and prompt-injection review | **G4** · Security |
 
 ## Workflow
 
@@ -49,9 +49,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Assets & threats"] --> B["Trust boundaries"]
-    B["Trust boundaries"] --> C["Controls"]
-    C["Controls"] --> D["Adversarial review"]
+    A["Assets & threats"]
+    B["Trust boundaries"]
+    C["Controls"]
+    D["Adversarial review"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
