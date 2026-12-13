@@ -17,7 +17,7 @@
 
 The focus is not just endpoints: transaction safety, migration plans, authentication, retries, integrations and observability must survive realistic failure modes.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **ARCHITECT** | Service contracts, schemas, permissions, transactions and queues. |
 | **ENGINEER** | APIs, workers, jobs, persistence and database performance. |
@@ -27,22 +27,22 @@ The focus is not just endpoints: transaction safety, migration plans, authentica
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Design APIs and consistency boundaries | [backend-system-design](skills-it/skills/backend-system-design/SKILL.md) |
-| Implement a safe schema migration | [database-engineer](skills-it/skills/database-engineer/SKILL.md) |
-| Verify Stripe webhooks and billing flow | [stripe-payments-integration](skills-it/skills/stripe-payments-integration/SKILL.md) |
+| **Design APIs and consistency boundaries** | [backend-system-design](skills-it/skills/backend-system-design/SKILL.md) |
+| **Implement a safe schema migration** | [database-engineer](skills-it/skills/database-engineer/SKILL.md) |
+| **Verify Stripe webhooks and billing flow** | [stripe-payments-integration](skills-it/skills/stripe-payments-integration/SKILL.md) |
 
 ## Skill atlas
 
 **4 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [backend-developer](skills-it/skills/backend-developer/SKILL.md) | APIs, auth, jobs, queues and persistence | G5 · Build |
-| [backend-system-design](skills-it/skills/backend-system-design/SKILL.md) | Service boundaries, traffic, transactions and contracts | G2 · Architecture |
-| [database-engineer](skills-it/skills/database-engineer/SKILL.md) | Schema, migrations, query plans and recovery | G5 · Build |
-| [stripe-payments-integration](skills-it/skills/stripe-payments-integration/SKILL.md) | Billing, payments, webhook and refund integration | G6 · Integration |
+| **[backend-developer](skills-it/skills/backend-developer/SKILL.md)** | APIs, auth, jobs, queues and persistence | **G5** · Build |
+| **[backend-system-design](skills-it/skills/backend-system-design/SKILL.md)** | Service boundaries, traffic, transactions and contracts | **G2** · Architecture |
+| **[database-engineer](skills-it/skills/database-engineer/SKILL.md)** | Schema, migrations, query plans and recovery | **G5** · Build |
+| **[stripe-payments-integration](skills-it/skills/stripe-payments-integration/SKILL.md)** | Billing, payments, webhook and refund integration | **G6** · Integration |
 
 ## Workflow
 
@@ -50,9 +50,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Contract & threat review"] --> B["Code & migrations"]
-    B["Code & migrations"] --> C["Integration tests"]
-    C["Integration tests"] --> D["Recovery evidence"]
+    A["Contract & threat review"]
+    B["Code & migrations"]
+    C["Integration tests"]
+    D["Recovery evidence"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
