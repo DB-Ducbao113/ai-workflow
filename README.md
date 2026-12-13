@@ -1,17 +1,17 @@
-<p align="center"><img src="https://raw.githubusercontent.com/DB-Ducbao113/ai-workflow/main/assets/readme/hackathon.png" alt="Hackathon Delivery — Agent Company OS specialist pack" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/DB-Ducbao113/ai-workflow/main/assets/readme/hackathon.png" alt="Hackathon Delivery — AI Workflow specialist pack" width="100%" /></p>
 
 <div align="center">
 
   <p><strong>A focused 24-hour sprint from challenge rules to a demo-ready MVP.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/hackathon"><img src="https://img.shields.io/badge/BRANCH-packs%2Fhackathon-dc9b3b?style=flat-square" alt="Branch packs/hackathon" /></a> <img src="https://img.shields.io/badge/SKILLS-01-dc9b3b?style=flat-square" alt="1 specialist skill" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-Agent%20Company%20OS-284968?style=flat-square" alt="Agent Company OS core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/hackathon"><img src="https://img.shields.io/badge/BRANCH-packs%2Fhackathon-dc9b3b?style=flat-square" alt="Branch packs/hackathon" /></a> <img src="https://img.shields.io/badge/SKILLS-01-dc9b3b?style=flat-square" alt="1 specialist skill" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
-  <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#workflow">Workflow</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
+  <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
 </div>
 
 > [!IMPORTANT]
-> **A specialist pack, not a standalone application.** The canonical orchestrator, gates and release authority remain in [Agent Company OS main](https://github.com/DB-Ducbao113/ai-workflow). Installing a pack registers source guidance; it does not install its external runtimes or grant account permissions.
+> **A specialist pack, not a standalone application.** The canonical orchestrator, gates and release authority remain in [AI Workflow main](https://github.com/DB-Ducbao113/ai-workflow). Installing a pack registers source guidance; it does not install its external runtimes or grant account permissions.
 
 ## Overview
 
@@ -41,7 +41,14 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | :--- | :--- | :--- |
 | **[hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md)** | 24-hour MVP scope, checkpoints, demo and submission | **G0** · Intake |
 
-## Workflow
+## Architecture
+
+**System blueprint.** The four-stage pipeline and supporting technical layers are tailored to this pack. The image illustrates architecture, not a running application or a completed task.
+
+<p align="center"><img src="https://raw.githubusercontent.com/DB-Ducbao113/ai-workflow/main/assets/readme/architecture/hackathon.png" alt="AI Workflow hackathon architecture blueprint showing four linked implementation stages and three supporting system layers" width="100%" /></p>
+
+<details>
+<summary><strong>Technical flow / Mermaid source</strong></summary>
 
 The output of each stage must be inspectable before the next gate is marked complete.
 
@@ -56,6 +63,8 @@ flowchart LR
     B --> C
     C --> D
 ```
+
+</details>
 
 ## Install
 
@@ -86,9 +95,9 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 
 ## Explore the system
 
-- [Agent Company OS — architecture, core roles and all 10 packs](https://github.com/DB-Ducbao113/ai-workflow)
+- [AI Workflow — architecture, core roles and all 10 packs](https://github.com/DB-Ducbao113/ai-workflow)
 - [Pinned pack catalog](https://github.com/DB-Ducbao113/ai-workflow/blob/main/packs/CATALOG.json)
 - [Core workflow and gates](https://github.com/DB-Ducbao113/ai-workflow/blob/main/workflow/MASTER-WORKFLOW.md)
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
-<p align="center"><sub>AGENT COMPANY OS · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+<p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
