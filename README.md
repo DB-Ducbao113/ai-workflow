@@ -17,7 +17,7 @@
 
 Treat tight deadlines as a constrained engineering process: pick the right problem, eliminate scope creep, ship a narrow working path, test the demo and preserve a fallback.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **PRIORITIZE** | Translate challenge criteria into a realistic MVP and timebox. |
 | **BUILD** | Assign ownership and finish one demonstrable end-to-end path. |
@@ -27,19 +27,19 @@ Treat tight deadlines as a constrained engineering process: pick the right probl
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Plan a bounded 24-hour MVP sprint | [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) |
-| Create a resilient demo and submission checklist | [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) |
-| Record risks, checkpoints and next decisions | [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) |
+| **Plan a bounded 24-hour MVP sprint** | [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) |
+| **Create a resilient demo and submission checklist** | [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) |
+| **Record risks, checkpoints and next decisions** | [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) |
 
 ## Skill atlas
 
 **1 source specialist**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md) | 24-hour MVP scope, checkpoints, demo and submission | G0 · Intake |
+| **[hackathon-delivery](skills-it/skills/hackathon-delivery/SKILL.md)** | 24-hour MVP scope, checkpoints, demo and submission | **G0** · Intake |
 
 ## Workflow
 
@@ -47,9 +47,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Challenge & scope"] --> B["Prototype"]
-    B["Prototype"] --> C["Demo & QA"]
-    C["Demo & QA"] --> D["Submit & reflect"]
+    A["Challenge & scope"]
+    B["Prototype"]
+    C["Demo & QA"]
+    D["Submit & reflect"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
