@@ -17,7 +17,7 @@
 
 A compact toolbox for finding code relationships, visualizing architecture and making minimal, testable changes while keeping external API integration within scope.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **DISCOVER** | Graphify for code relationships and change-impact navigation. |
 | **EXPLAIN** | Archify for architecture, sequence and data-flow diagrams. |
@@ -27,22 +27,22 @@ A compact toolbox for finding code relationships, visualizing architecture and m
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Map code ownership, calls and dependency paths | [graphify-codebase](skills-it/skills/graphify-codebase/SKILL.md) |
-| Generate and validate an architecture diagram | [archify](skills-it/skills/archify/SKILL.md) |
-| Keep a refactor scoped and independently tested | [karpathy-guidelines](skills-it/skills/karpathy-guidelines/SKILL.md) |
+| **Map code ownership, calls and dependency paths** | [graphify-codebase](skills-it/skills/graphify-codebase/SKILL.md) |
+| **Generate and validate an architecture diagram** | [archify](skills-it/skills/archify/SKILL.md) |
+| **Keep a refactor scoped and independently tested** | [karpathy-guidelines](skills-it/skills/karpathy-guidelines/SKILL.md) |
 
 ## Skill atlas
 
 **4 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [graphify-codebase](skills-it/skills/graphify-codebase/SKILL.md) | Code knowledge graph and change-impact queries | G2 · Architecture |
-| [meta-developer-platform](skills-it/skills/meta-developer-platform/SKILL.md) | Meta/WhatsApp/Instagram API integration | G6 · Integration |
-| [archify](skills-it/skills/archify/SKILL.md) | Architecture, sequence and interactive diagram outputs | G2 · Architecture |
-| [karpathy-guidelines](skills-it/skills/karpathy-guidelines/SKILL.md) | Minimal, evidence-led coding discipline | G5 · Build |
+| **[graphify-codebase](skills-it/skills/graphify-codebase/SKILL.md)** | Code knowledge graph and change-impact queries | **G2** · Architecture |
+| **[meta-developer-platform](skills-it/skills/meta-developer-platform/SKILL.md)** | Meta/WhatsApp/Instagram API integration | **G6** · Integration |
+| **[archify](skills-it/skills/archify/SKILL.md)** | Architecture, sequence and interactive diagram outputs | **G2** · Architecture |
+| **[karpathy-guidelines](skills-it/skills/karpathy-guidelines/SKILL.md)** | Minimal, evidence-led coding discipline | **G5** · Build |
 
 ## Workflow
 
@@ -50,9 +50,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Map the system"] --> B["Review the change"]
-    B["Review the change"] --> C["Implement narrowly"]
-    C["Implement narrowly"] --> D["Verify & explain"]
+    A["Map the system"]
+    B["Review the change"]
+    C["Implement narrowly"]
+    D["Verify & explain"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
