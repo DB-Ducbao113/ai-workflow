@@ -15,9 +15,11 @@
 
 ## Why Agent Company OS?
 
-| **Plan with context** | **Execute within scope** | **Close with evidence** |
-| :--- | :--- | :--- |
-| Turn a request into a traceable specification, choose owners and identify relevant specialists. | Make controlled changes, preserve unrelated work, test the real behavior and resolve failures. | Verify every required outcome, surface blockers honestly and produce a four-part closeout report. |
+| **Capability** | **What it delivers** |
+| :--- | :--- |
+| **PLAN** | Turn a request into a traceable specification, choose owners and identify relevant specialists. |
+| **EXECUTE** | Make controlled changes, preserve unrelated work, test the real behavior and resolve failures. |
+| **VERIFY** | Verify every required outcome, surface blockers honestly and produce a four-part closeout report. |
 
 The goal is a **repeatable development process**, not a larger collection of prompts. The core system defines handoffs and test gates; domain packs are optional capabilities selected only when a task requires them.
 
@@ -47,15 +49,25 @@ The installer pins a reviewed Git commit, checks every specialist file against S
 
 ```mermaid
 flowchart TD
-    Task["Task & approved scope"] --> O["Orchestrator · spec + checkpoint"]
-    O --> R["Relevant core role / gate"]
-    R <--> S["Optional pinned specialist pack"]
-    R --> I["Real implementation + evidence"]
-    I --> V{"Independent checks pass?"}
-    V -->|No| F["Fix, retest or record blocker"]
+    Task["Task & approved scope"]
+    O["Orchestrator · spec + checkpoint"]
+    R["Relevant core role / gate"]
+    S["Optional pinned specialist pack"]
+    I["Real implementation + evidence"]
+    V{"Independent checks pass?"}
+    F["Fix, retest or record blocker"]
+    D["Authorized delivery / release"]
+    C["Four-part completion report"]
+
+    Task --> O
+    O --> R
+    R <--> S
+    R --> I
+    I --> V
+    V -->|No| F
     F --> R
-    V -->|Yes| D["Authorized delivery / release"]
-    D --> C["Four-part completion report"]
+    V -->|Yes| D
+    D --> C
 ```
 
 **Gate ownership is stable.** Work follows the applicable subset of [the role chain](workflow/ROLE-CHAIN.md), with cross-gate handoffs and independent QA. Unneeded stages can be deliberately skipped with reasons; required failures cannot be marked PASS.
@@ -64,9 +76,8 @@ flowchart TD
 
 Install a pack only when its skill applies. Each branch is a **self-contained source distribution** with a skill index and QA expectations, not another core application.
 
-| Pack | Focus | Skills | Install |
+| **Pack** | **Focus** | **Skills** | **Install** |
 | :--- | :--- | ---: | :--- |
-
 | **[3D & Spatial](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/3d)** | Editable geometry, rigging, BlenderGIS, cinematic previs and 3D QA | **8** | `python3 scripts/packs.py install 3d` |
 | **[AI & Research](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/ai-research)** | Scientific methods, numerical validation, agent systems and model APIs | **10** | `python3 scripts/packs.py install ai-research` |
 | **[Backend & Data](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/backend-data)** | Service architecture, API delivery, databases and Stripe workflows | **4** | `python3 scripts/packs.py install backend-data` |
@@ -92,9 +103,8 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 
 The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools** and **60 optional specialists**.
 
-| Gate | Core role | Main responsibility |
+| **Gate** | **Core role** | **Primary responsibility** |
 | :--- | :--- | :--- |
-
 | **00** | [orchestrator-intake](skills/orchestrator-intake/SKILL.md) | Scope, routing, checkpoints and progress ownership |
 | **01** | [business-analyst](skills/business-analyst/SKILL.md) | Requirements, acceptance criteria and traceability |
 | **02** | [solution-architect](skills/solution-architect/SKILL.md) | System contracts, architecture and decisions |
@@ -110,7 +120,7 @@ The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools
 
 The system distinguishes **process completion** from **verified correctness**:
 
-| Work type | Evidence required before PASS |
+| **Work type** | **Evidence required before PASS** |
 | :--- | :--- |
 | **Coding / integration** | Actual commands, logs, reproducible tests, scoped code diff and integration evidence. |
 | **Web design / motion** | Live browser session, desktop and mobile screenshots, changed states, scroll checkpoints and visual review. |
@@ -129,6 +139,7 @@ python3 -m unittest discover -s scripts/tests -v
 python3 scripts/validate-repo.py
 python3 scripts/validate-skill-registry.py
 python3 scripts/validate-core-links.py
+python3 scripts/validate-readme-visuals.py
 ```
 
 The [CI workflow](.github/workflows/ci.yml) runs core tests on pushes. Extra runtime smoke jobs (web, video, film and others) have separate triggers/dependencies; skipped jobs must not be described as passed.
@@ -156,6 +167,7 @@ docs/                   Getting started and operating references
 - **[Master workflow](workflow/MASTER-WORKFLOW.md)** and **[role chain](workflow/ROLE-CHAIN.md)** — gate transitions and handoff evidence.
 - **[Deep-work protocol](workflow/DEEP-WORK-PROTOCOL.md)** — recoverable multi-step work and checkpoints.
 - **[UI screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md)** — required real web/mobile visual proof.
+- **[README visual standard](workflow/README-VISUAL-STANDARD.md)** — the 34-table GFM system and the arrow/callout rules across all 11 READMEs.
 - **[Video production contract](workflow/VIDEO-PRODUCTION-CONTRACT.md)** — story, casting, animatic, picture lock, audio/video QA.
 - **[Contribution guide](CONTRIBUTING.md)** and **[security policy](SECURITY.md)** — source integrity and responsible change management.
 

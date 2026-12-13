@@ -1,0 +1,307 @@
+{
+  "schema": "aco-readme-visuals/v1",
+  "review": "full-size frame and contact-sheet manually inspected; this is not user aesthetic approval",
+  "assets": {
+    "main": {
+      "sha256": "61e047e41efa35ede082c845c0d2db154fba2bed79d00155cf9287481ad727d6",
+      "arrows": [
+        {
+          "start": [
+            866,
+            186
+          ],
+          "tip": [
+            879,
+            186
+          ],
+          "head": 6,
+          "width": 2
+        },
+        {
+          "start": [
+            990,
+            186
+          ],
+          "tip": [
+            1003,
+            186
+          ],
+          "head": 6,
+          "width": 2
+        },
+        {
+          "start": [
+            1114,
+            186
+          ],
+          "tip": [
+            1127,
+            186
+          ],
+          "head": 6,
+          "width": 2
+        },
+        {
+          "start": [
+            1238,
+            186
+          ],
+          "tip": [
+            1251,
+            186
+          ],
+          "head": 6,
+          "width": 2
+        },
+        {
+          "start": [
+            1362,
+            186
+          ],
+          "tip": [
+            1375,
+            186
+          ],
+          "head": 6,
+          "width": 2
+        }
+      ],
+      "scope": "orchestrator stages; five task arrows"
+    },
+    "3d": {
+      "sha256": "acd8770873177b8949b88c3e3fe96c2d9ac101e1de5ce252bba1220d00027226",
+      "arrows": [],
+      "scope": "original Blender-rendered character, environment and terrain; static viewport, no arrows"
+    },
+    "ai-research": {
+      "sha256": "b5f48933c629d22a9b6ea3a936e7678a0d6cac0bf250def8914ea4a11cc97154",
+      "arrows": [],
+      "scope": "model comparison plot, not a process flow; no arrows"
+    },
+    "backend-data": {
+      "sha256": "1a6423cedb7c80b4c0fc514d571d97e6261e138a0fcaf94dafd300424781e8ae",
+      "arrows": [
+        {
+          "start": [
+            1323,
+            266
+          ],
+          "tip": [
+            1323,
+            312
+          ],
+          "head": 10,
+          "width": 3
+        }
+      ],
+      "scope": "FK reference from WORKOUT.athlete_id to ATHLETE.id"
+    },
+    "cloud": {
+      "sha256": "ae1a93738398748110da737ca975001c29f6f48ce4c2658ce06fa19179387b59",
+      "arrows": [
+        {
+          "start": [
+            933,
+            222
+          ],
+          "tip": [
+            981,
+            222
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1147,
+            222
+          ],
+          "tip": [
+            1176,
+            222
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1342,
+            222
+          ],
+          "tip": [
+            1374,
+            222
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1064,
+            278
+          ],
+          "tip": [
+            1064,
+            328
+          ],
+          "head": 10,
+          "width": 3
+        }
+      ],
+      "scope": "three request edges and one API to observability edge"
+    },
+    "design-media": {
+      "sha256": "bcc29c745e8c0b8a6b37a4f1f09be6cb8133994afa30ae48e540376362ccf970",
+      "arrows": [
+        {
+          "start": [
+            1005,
+            211
+          ],
+          "tip": [
+            1017,
+            211
+          ],
+          "head": 6,
+          "width": 2
+        },
+        {
+          "start": [
+            1263,
+            211
+          ],
+          "tip": [
+            1275,
+            211
+          ],
+          "head": 6,
+          "width": 2
+        },
+        {
+          "start": [
+            1389,
+            323
+          ],
+          "tip": [
+            1496,
+            323
+          ],
+          "head": 9,
+          "width": 2
+        }
+      ],
+      "scope": "two storyboard-order arrows and one forward-time arrow"
+    },
+    "dev": {
+      "sha256": "051bb3dbbc58ace4449d6fe010b98c4e7aa2d7c3d381698d26f5776199e12050",
+      "arrows": [
+        {
+          "start": [
+            1335,
+            233
+          ],
+          "tip": [
+            1283,
+            267
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1391,
+            233
+          ],
+          "tip": [
+            1433,
+            267
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1283,
+            320
+          ],
+          "tip": [
+            1340,
+            338
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1435,
+            320
+          ],
+          "tip": [
+            1383,
+            338
+          ],
+          "head": 9,
+          "width": 3
+        }
+      ],
+      "scope": "four directed dependency path edges, node-border clearances"
+    },
+    "hackathon": {
+      "sha256": "2a576f16d5165cc8b029906702e628bfd97302a5231a8c504969a1a7b01615df",
+      "arrows": [
+        {
+          "start": [
+            928,
+            160
+          ],
+          "tip": [
+            953,
+            160
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1111,
+            160
+          ],
+          "tip": [
+            1136,
+            160
+          ],
+          "head": 9,
+          "width": 3
+        },
+        {
+          "start": [
+            1294,
+            160
+          ],
+          "tip": [
+            1319,
+            160
+          ],
+          "head": 9,
+          "width": 3
+        }
+      ],
+      "scope": "three schedule progress arrows"
+    },
+    "mobile": {
+      "sha256": "8d4870182f42fef74ea7a376dab4174bc5e7d4bf369317450c771204f0501ed1",
+      "arrows": [],
+      "scope": "two native app mockup screens, no arrows"
+    },
+    "security": {
+      "sha256": "a8da175d37e6b59064b4f8d0efbd59b7350e396ce6186291ee957529d0fea5e8",
+      "arrows": [],
+      "scope": "findings and boundaries, no implied direction"
+    },
+    "web": {
+      "sha256": "cdc51c528a1a8f1a43764c97d60edab7be36989be5b8b447d04e214c24cc6311",
+      "arrows": [],
+      "scope": "responsive browser layouts, no fabricated navigation flow"
+    }
+  }
+}
