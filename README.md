@@ -17,7 +17,7 @@
 
 Research becomes useful when hypotheses, equations, experiments, assumptions and implementation are linked to verifiable sources and repeatable checks.
 
-| **Pillar** | **What it contributes** |
+| **Capability** | **Contribution** |
 | :--- | :--- |
 | **RESEARCH** | Retrieve and compare primary literature, methods and reference values. |
 | **IMPLEMENT** | Translate reviewed scientific methods and model interfaces into code. |
@@ -27,28 +27,28 @@ Research becomes useful when hypotheses, equations, experiments, assumptions and
 
 Start with a concrete task; select the narrowest skill that supplies the evidence.
 
-| Goal | Start here |
+| **Use case** | **Recommended skill** |
 | :--- | :--- |
-| Validate a research equation before production | [scientific-method-reviewer](skills-it/skills/scientific-method-reviewer/SKILL.md) |
-| Build agent behavior with resumable state | [agent-runtime-architecture](skills-it/skills/agent-runtime-architecture/SKILL.md) |
-| Test an LLM workflow with regression cases | [ai-agent-evaluation](skills-it/skills/ai-agent-evaluation/SKILL.md) |
+| **Validate a research equation before production** | [scientific-method-reviewer](skills-it/skills/scientific-method-reviewer/SKILL.md) |
+| **Build agent behavior with resumable state** | [agent-runtime-architecture](skills-it/skills/agent-runtime-architecture/SKILL.md) |
+| **Test an LLM workflow with regression cases** | [ai-agent-evaluation](skills-it/skills/ai-agent-evaluation/SKILL.md) |
 
 ## Skill atlas
 
 **10 source specialists**, with canonical owner/gate. Select only what the task needs.
 
-| Skill | Focus | Gate owner |
+| **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
-| [scientific-algorithm-engineer](skills-it/skills/scientific-algorithm-engineer/SKILL.md) | Source-backed equations translated into code | G5 · Build |
-| [scientific-literature-researcher](skills-it/skills/scientific-literature-researcher/SKILL.md) | Primary papers, datasets and implementation references | G1 · Requirements |
-| [scientific-method-reviewer](skills-it/skills/scientific-method-reviewer/SKILL.md) | Assumption, unit and model-method review | G2 · Architecture |
-| [scientific-model-validator](skills-it/skills/scientific-model-validator/SKILL.md) | Numerical invariants and independent reference checks | G7 · QA |
-| [academic-publication-standard](skills-it/skills/academic-publication-standard/SKILL.md) | Research writing, evidence and publication QA | G7 · QA |
-| [agent-runtime-architecture](skills-it/skills/agent-runtime-architecture/SKILL.md) | Resumable, observable and permission-bounded agent systems | G2 · Architecture |
-| [ai-agent-evaluation](skills-it/skills/ai-agent-evaluation/SKILL.md) | Golden cases, LLM/agent regression and quality metrics | G7 · QA |
-| [gemini-model-development](skills-it/skills/gemini-model-development/SKILL.md) | Gemini APIs, multimodal calls and SDK integration | G5 · Build |
-| [claude-model-development](skills-it/skills/claude-model-development/SKILL.md) | Claude API, agent SDK and tool-use integration | G5 · Build |
-| [openai-platform-development](skills-it/skills/openai-platform-development/SKILL.md) | OpenAI API, tools, agents and realtime workflows | G5 · Build |
+| **[scientific-algorithm-engineer](skills-it/skills/scientific-algorithm-engineer/SKILL.md)** | Source-backed equations translated into code | **G5** · Build |
+| **[scientific-literature-researcher](skills-it/skills/scientific-literature-researcher/SKILL.md)** | Primary papers, datasets and implementation references | **G1** · Requirements |
+| **[scientific-method-reviewer](skills-it/skills/scientific-method-reviewer/SKILL.md)** | Assumption, unit and model-method review | **G2** · Architecture |
+| **[scientific-model-validator](skills-it/skills/scientific-model-validator/SKILL.md)** | Numerical invariants and independent reference checks | **G7** · QA |
+| **[academic-publication-standard](skills-it/skills/academic-publication-standard/SKILL.md)** | Research writing, evidence and publication QA | **G7** · QA |
+| **[agent-runtime-architecture](skills-it/skills/agent-runtime-architecture/SKILL.md)** | Resumable, observable and permission-bounded agent systems | **G2** · Architecture |
+| **[ai-agent-evaluation](skills-it/skills/ai-agent-evaluation/SKILL.md)** | Golden cases, LLM/agent regression and quality metrics | **G7** · QA |
+| **[gemini-model-development](skills-it/skills/gemini-model-development/SKILL.md)** | Gemini APIs, multimodal calls and SDK integration | **G5** · Build |
+| **[claude-model-development](skills-it/skills/claude-model-development/SKILL.md)** | Claude API, agent SDK and tool-use integration | **G5** · Build |
+| **[openai-platform-development](skills-it/skills/openai-platform-development/SKILL.md)** | OpenAI API, tools, agents and realtime workflows | **G5** · Build |
 
 ## Workflow
 
@@ -56,9 +56,14 @@ The output of each stage must be inspectable before the next gate is marked comp
 
 ```mermaid
 flowchart LR
-    A["Source discovery"] --> B["Method review"]
-    B["Method review"] --> C["Implementation"]
-    C["Implementation"] --> D["Independent validation"]
+    A["Source discovery"]
+    B["Method review"]
+    C["Implementation"]
+    D["Independent validation"]
+
+    A --> B
+    B --> C
+    C --> D
 ```
 
 ## Install
