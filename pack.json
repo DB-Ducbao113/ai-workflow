@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-ai-research",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/ai-research",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
-  "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
+  "source_state": "published-verified-source",
+  "release_status": "PUBLISHED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -105,6 +105,33 @@
       "gate": "5",
       "requires": [],
       "trigger": "Implement production OpenAI API and Codex/ChatGPT application integrations, including Responses API, structured generation, tools/function calling, agents, realtime/media, retrieval, tracing and developer documentation. Use for GPT/OpenAI model-backed features, ChatGPT Apps, SDK upgrades and compatibility verification with version-checked official references."
+    },
+    {
+      "id": "retrieval-rag-engineer",
+      "path": "skills-it/skills/retrieval-rag-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Design retrieval-augmented generation with grounded citations, safe chunking and measurable search relevance."
+    },
+    {
+      "id": "llm-evaluation-engineer",
+      "path": "skills-it/skills/llm-evaluation-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Benchmark LLM and agent changes with frozen datasets, judge calibration and regression-resistant metrics."
+    },
+    {
+      "id": "ai-context-engineer",
+      "path": "skills-it/skills/ai-context-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "orchestrator-intake",
+      "gate": "0",
+      "requires": [],
+      "trigger": "Persist trustworthy agent task context, checkpoints and evidence across interruptions and multi-agent handoffs."
     }
   ],
   "files_sha256": {
@@ -121,9 +148,18 @@
     "skills-it/skills/academic-publication-standard/references/visuals-and-notation.md": "6846d5803c5d930c51c541b1e44c0c6a3759fab231b3d1e513fadefba860d8f4",
     "skills-it/skills/agent-runtime-architecture/SKILL.md": "6784c213bc0a4922d833e6903ea10b21d687232bd771ea81d8dcb7ea829ed82f",
     "skills-it/skills/ai-agent-evaluation/SKILL.md": "10eb4cffe63122903fff423a6dfafbdb0f45ed9f172bbfd0d08605bc40e7d939",
+    "skills-it/skills/ai-context-engineer/SKILL.md": "e6b8af515430518fd4ed4744b0172703a2ff51078fcf732d4aabc6d3abeb41f8",
+    "skills-it/skills/ai-context-engineer/references/SOURCE-LOCK.json": "a801b69689b195b3796590222682f0182d50bb8401706bea413a07a6b83f00d7",
+    "skills-it/skills/ai-context-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/claude-model-development/SKILL.md": "0c39305e5135e95571071a7a4f51b794e9b6babb56d5e29b9d99dc68b757153f",
     "skills-it/skills/gemini-model-development/SKILL.md": "971fc6cdbb8b5f479ad8c7f7f196c62465bcd5756c0727f7fc8ea1ee1d6008f3",
+    "skills-it/skills/llm-evaluation-engineer/SKILL.md": "8486baca71fa6512f40d158680ed0b04154ebc0d4b33ad91408ab9b3dbd96806",
+    "skills-it/skills/llm-evaluation-engineer/references/SOURCE-LOCK.json": "5e5477a4c094eaa32829e54d411eb9441e7fa36504319b9ac752194b5682faa6",
+    "skills-it/skills/llm-evaluation-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/openai-platform-development/SKILL.md": "04787665a57f86c90694fbbcd4238ce7276680d04cc1ad7974b9ace90050c505",
+    "skills-it/skills/retrieval-rag-engineer/SKILL.md": "bec743b2d6c581e03e59cfdd7db5b8ddd2114aa17afc3a20baf06e113d134812",
+    "skills-it/skills/retrieval-rag-engineer/references/SOURCE-LOCK.json": "c89a12d82f289770d6dccaf1edcc1b2372b84f86966bfe747856663025ef51de",
+    "skills-it/skills/retrieval-rag-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/scientific-algorithm-engineer/SKILL.md": "2640dfeafd7dc82896c898b74ade005e54dc603223e65ea2387efe8111eb6f03",
     "skills-it/skills/scientific-algorithm-engineer/evals/evals.json": "1da05ff2a7b90f73d308eace541ffb67407e9dde032cea6d98c9c89f96c99529",
     "skills-it/skills/scientific-literature-researcher/SKILL.md": "0b4a3756352817d5fd46debc19306a001777133f95349a44259565e99193f970",

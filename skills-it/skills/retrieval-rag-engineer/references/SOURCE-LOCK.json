@@ -1,0 +1,34 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "rag-implementation",
+      "path": "skills/rag-implementation/SKILL.md",
+      "sha256": "ff8a19b6f02506492bd84b0b0992021f66994de0b6e4d760d885dd42b2d30d61",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/rag-implementation/SKILL.md"
+    },
+    {
+      "skill": "embedding-strategies",
+      "path": "skills/embedding-strategies/SKILL.md",
+      "sha256": "64da8e2c4b40c12cad2382844d5c923616bd70f58d248edbc13281abf957f80c",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/embedding-strategies/SKILL.md"
+    },
+    {
+      "skill": "hybrid-search-implementation",
+      "path": "skills/hybrid-search-implementation/SKILL.md",
+      "sha256": "e90c9ecb4357b7ed4dc58d63abdf4827d58951a7fcfb32036f1432ac7ae9ebac",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/hybrid-search-implementation/SKILL.md"
+    },
+    {
+      "skill": "vector-index-tuning",
+      "path": "skills/vector-index-tuning/SKILL.md",
+      "sha256": "a262b53b1bee5ae90dc8783533a10caa38c7b97f9a211553c8c322bcc342c146",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/vector-index-tuning/SKILL.md"
+    }
+  ]
+}

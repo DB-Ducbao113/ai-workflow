@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "llm-evaluation",
+      "path": "skills/llm-evaluation/SKILL.md",
+      "sha256": "74ced9ad5a5fc91ea96927506e527c25afb40c3917f31690eebf91f847075603",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/llm-evaluation/SKILL.md"
+    },
+    {
+      "skill": "mlops-engineer",
+      "path": "skills/mlops-engineer/SKILL.md",
+      "sha256": "d1fee3dfa4cf3bf4f24abde770a537bff532896dfc1b1e51ac951eef5f59595f",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/mlops-engineer/SKILL.md"
+    },
+    {
+      "skill": "prompt-engineering-patterns",
+      "path": "skills/prompt-engineering-patterns/SKILL.md",
+      "sha256": "68c26f15ea3e7e5aea588fabb34094558e9f1eb1d6230687002b90c2d829cf88",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/prompt-engineering-patterns/SKILL.md"
+    }
+  ]
+}

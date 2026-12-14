@@ -4,7 +4,7 @@
 
   <p><strong>Turn papers, datasets and model APIs into traceable, testable engineering decisions.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/ai-research"><img src="https://img.shields.io/badge/BRANCH-packs%2Fai--research-34b583?style=flat-square" alt="Branch packs/ai-research" /></a> <img src="https://img.shields.io/badge/SKILLS-10-34b583?style=flat-square" alt="10 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/ai-research"><img src="https://img.shields.io/badge/BRANCH-packs%2Fai--research-34b583?style=flat-square" alt="Branch packs/ai-research" /></a> <img src="https://img.shields.io/badge/SKILLS-13-34b583?style=flat-square" alt="13 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**10 source specialists**, with canonical owner/gate. Select only what the task needs.
+**13 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -49,6 +49,9 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[gemini-model-development](skills-it/skills/gemini-model-development/SKILL.md)** | Gemini APIs, multimodal calls and SDK integration | **G5** · Build |
 | **[claude-model-development](skills-it/skills/claude-model-development/SKILL.md)** | Claude API, agent SDK and tool-use integration | **G5** · Build |
 | **[openai-platform-development](skills-it/skills/openai-platform-development/SKILL.md)** | OpenAI API, tools, agents and realtime workflows | **G5** · Build |
+| **[retrieval-rag-engineer](skills-it/skills/retrieval-rag-engineer/SKILL.md)** | Retrieval, hybrid search and grounded citation checks | **G2** · Architecture |
+| **[llm-evaluation-engineer](skills-it/skills/llm-evaluation-engineer/SKILL.md)** | Frozen datasets, grader calibration and LLM regression | **G7** · QA |
+| **[ai-context-engineer](skills-it/skills/ai-context-engineer/SKILL.md)** | Agent checkpoints, retrieval context and safe resumption | **G0** · Intake |
 
 ## Architecture
 
@@ -110,3 +113,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+### Reviewed specialist additions
+
+3 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "context-manager",
+      "path": "skills/context-manager/SKILL.md",
+      "sha256": "50e466bc38c71b46a580ad4dce2092c00580b99da04fec5b1f4078607304790e",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/context-manager/SKILL.md"
+    },
+    {
+      "skill": "context-management-context-restore",
+      "path": "skills/context-management-context-restore/SKILL.md",
+      "sha256": "4a6c90255fa267d09d66939cc4280bc6601b45f48ac0e32326f3ba7973d825f3",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/context-management-context-restore/SKILL.md"
+    },
+    {
+      "skill": "context-driven-development",
+      "path": "skills/context-driven-development/SKILL.md",
+      "sha256": "103071703ede1bc4890285307f2e6922a0373cf95d0a9ff4ab3d52ee8f74e5fa",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/context-driven-development/SKILL.md"
+    }
+  ]
+}
