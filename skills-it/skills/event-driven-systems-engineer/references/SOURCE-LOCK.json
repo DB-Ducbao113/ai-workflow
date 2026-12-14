@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "event-sourcing-architect",
+      "path": "skills/event-sourcing-architect/SKILL.md",
+      "sha256": "ab7000208dcc390cc859c9854eca0849ba64c25af5598364c86ee73d9cfa144b",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/event-sourcing-architect/SKILL.md"
+    },
+    {
+      "skill": "cqrs-implementation",
+      "path": "skills/cqrs-implementation/SKILL.md",
+      "sha256": "a33f450c58a6caf66b34acc6e1295b35be28f797d72e847b7f994c21cf2d70d0",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/cqrs-implementation/SKILL.md"
+    },
+    {
+      "skill": "saga-orchestration",
+      "path": "skills/saga-orchestration/SKILL.md",
+      "sha256": "dfe815160145fc4c049501e3a73f08acc93540ac6b8b932dd0d2c6da6df64e8c",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/saga-orchestration/SKILL.md"
+    }
+  ]
+}

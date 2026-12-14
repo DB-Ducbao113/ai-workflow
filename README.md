@@ -4,7 +4,7 @@
 
   <p><strong>Design dependable service boundaries and test the data lifecycle end to end.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/backend-data"><img src="https://img.shields.io/badge/BRANCH-packs%2Fbackend--data-22b8a5?style=flat-square" alt="Branch packs/backend-data" /></a> <img src="https://img.shields.io/badge/SKILLS-04-22b8a5?style=flat-square" alt="4 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/backend-data"><img src="https://img.shields.io/badge/BRANCH-packs%2Fbackend--data-22b8a5?style=flat-square" alt="Branch packs/backend-data" /></a> <img src="https://img.shields.io/badge/SKILLS-09-22b8a5?style=flat-square" alt="9 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**4 source specialists**, with canonical owner/gate. Select only what the task needs.
+**9 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -43,6 +43,11 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[backend-system-design](skills-it/skills/backend-system-design/SKILL.md)** | Service boundaries, traffic, transactions and contracts | **G2** · Architecture |
 | **[database-engineer](skills-it/skills/database-engineer/SKILL.md)** | Schema, migrations, query plans and recovery | **G5** · Build |
 | **[stripe-payments-integration](skills-it/skills/stripe-payments-integration/SKILL.md)** | Billing, payments, webhook and refund integration | **G6** · Integration |
+| **[api-contract-engineer](skills-it/skills/api-contract-engineer/SKILL.md)** | Versioned OpenAPI contracts and compatibility | **G2** · Architecture |
+| **[postgresql-performance-engineer](skills-it/skills/postgresql-performance-engineer/SKILL.md)** | Query plans, indexes, locks and regressions | **G5** · Build |
+| **[schema-migration-engineer](skills-it/skills/schema-migration-engineer/SKILL.md)** | Expand-contract data migrations and rollbacks | **G5** · Build |
+| **[event-driven-systems-engineer](skills-it/skills/event-driven-systems-engineer/SKILL.md)** | Outbox, CQRS, saga and replay-safe consumers | **G2** · Architecture |
+| **[data-pipeline-quality-engineer](skills-it/skills/data-pipeline-quality-engineer/SKILL.md)** | Data freshness, lineage and quality verification | **G7** · QA |
 
 ## Architecture
 
@@ -104,3 +109,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+### Reviewed specialist additions
+
+5 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

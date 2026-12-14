@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "api-design-principles",
+      "path": "skills/api-design-principles/SKILL.md",
+      "sha256": "89e858bdda432a6e058fe060b84eadb8b47821a0d137abddc5dd69ef1add8ba9",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/api-design-principles/SKILL.md"
+    },
+    {
+      "skill": "openapi-spec-generation",
+      "path": "skills/openapi-spec-generation/SKILL.md",
+      "sha256": "277a63c9921d11bdf379e2ad92295fe282090ec7cd577c8b2ecf5f49082572c0",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/openapi-spec-generation/SKILL.md"
+    },
+    {
+      "skill": "api-testing-observability-api-mock",
+      "path": "skills/api-testing-observability-api-mock/SKILL.md",
+      "sha256": "5686c10f634ccb765b663aac5594365b701a706d4b75b113342e93f95ef85da1",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/api-testing-observability-api-mock/SKILL.md"
+    }
+  ]
+}

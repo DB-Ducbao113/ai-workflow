@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "postgresql",
+      "path": "skills/postgresql/SKILL.md",
+      "sha256": "3130b98b0738935922429773decc6edcc26e5b318ce795c342a94f1ff29612d7",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/postgresql/SKILL.md"
+    },
+    {
+      "skill": "sql-optimization-patterns",
+      "path": "skills/sql-optimization-patterns/SKILL.md",
+      "sha256": "79c71f69ee0baff700dfa6a971038a477a2e03d4af205ce23c892d5ba3f09647",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/sql-optimization-patterns/SKILL.md"
+    },
+    {
+      "skill": "database-optimizer",
+      "path": "skills/database-optimizer/SKILL.md",
+      "sha256": "ba90e7774ed623584ca58a640600367c52c758fe6d9c15bdd06d47fd8d242ee0",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/database-optimizer/SKILL.md"
+    }
+  ]
+}

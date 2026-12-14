@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "database-migrations-sql-migrations",
+      "path": "skills/database-migrations-sql-migrations/SKILL.md",
+      "sha256": "e47893db4c3beff5a0c56b4fe29a27050545556569cafe99842bf6e7010b90e4",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/database-migrations-sql-migrations/SKILL.md"
+    },
+    {
+      "skill": "database-migrations-migration-observability",
+      "path": "skills/database-migrations-migration-observability/SKILL.md",
+      "sha256": "01c63b946b11be62191c2519289ad301b5de3383ebe35ce9faba7405dd9c0c24",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/database-migrations-migration-observability/SKILL.md"
+    },
+    {
+      "skill": "database-migration",
+      "path": "skills/database-migration/SKILL.md",
+      "sha256": "1b4208668eee8cae6c08bccbdffb9b0adcafdb5028e7f4a8c7af89074ac99cb0",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/database-migration/SKILL.md"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "data-quality-frameworks",
+      "path": "skills/data-quality-frameworks/SKILL.md",
+      "sha256": "7dedbf4170d78b55cd2dec3f71c4b76bf81e20ee14f2739aa7e557391c493f8f",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/data-quality-frameworks/SKILL.md"
+    },
+    {
+      "skill": "data-engineering-data-pipeline",
+      "path": "skills/data-engineering-data-pipeline/SKILL.md",
+      "sha256": "8dd73a278352cefb4219af29e16de416c449c72df4fb16c7ad832f1a573a6fef",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/data-engineering-data-pipeline/SKILL.md"
+    },
+    {
+      "skill": "dbt-transformation-patterns",
+      "path": "skills/dbt-transformation-patterns/SKILL.md",
+      "sha256": "7dbd5994774db8f6ea891c3abdc6dd5f84b95f34c55125a23184b810a81cd2e2",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/dbt-transformation-patterns/SKILL.md"
+    }
+  ]
+}

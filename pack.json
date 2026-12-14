@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-backend-data",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/backend-data",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
-  "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
+  "source_state": "published-verified-source",
+  "release_status": "PUBLISHED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -45,9 +45,57 @@
       "gate": "6",
       "requires": [],
       "trigger": "Integrate and verify Stripe APIs for payment flows, webhooks, subscriptions, billing, refunds and connected accounts. Use for authorized Stripe-backed product features, server-side payment state transitions, idempotent retries, billing portal and production checkout reconciliation under strict security, customer privacy and independent test gates."
+    },
+    {
+      "id": "api-contract-engineer",
+      "path": "skills-it/skills/api-contract-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Design and test versioned HTTP API contracts, OpenAPI schemas and consumer-compatible changes."
+    },
+    {
+      "id": "postgresql-performance-engineer",
+      "path": "skills-it/skills/postgresql-performance-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Diagnose PostgreSQL query plans, indexes, transaction contention and safe performance regressions."
+    },
+    {
+      "id": "schema-migration-engineer",
+      "path": "skills-it/skills/schema-migration-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Plan reversible SQL schema and data migrations with expand-contract rollout and data preservation."
+    },
+    {
+      "id": "event-driven-systems-engineer",
+      "path": "skills-it/skills/event-driven-systems-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Design asynchronous event boundaries, idempotent consumers, outboxes and failure-compensated workflows."
+    },
+    {
+      "id": "data-pipeline-quality-engineer",
+      "path": "skills-it/skills/data-pipeline-quality-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Build versioned ingestion and transformation checks for completeness, lineage and reproducible data quality."
     }
   ],
   "files_sha256": {
+    "skills-it/skills/api-contract-engineer/SKILL.md": "918b12098a5ad87ecfb572fafad6e9d897a4bef4387e4766364ca672a9f2984c",
+    "skills-it/skills/api-contract-engineer/references/SOURCE-LOCK.json": "53a924dae38b4c4d47b9d1e05934ed8e4ef0894bfb43c412a50bec287f4e934b",
+    "skills-it/skills/api-contract-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/backend-developer/SKILL.md": "231702680f76a645f8bbe5adb5c854560913395f20cab55b2371acc7b32c5927",
     "skills-it/skills/backend-developer/evals/evals.json": "bb98d5d9a6f03070621538433c99c5623ccddb449ce38c5fcfd522d5f8d2effd",
     "skills-it/skills/backend-system-design/SKILL.md": "c77fc7785a5032f4f94cba24ccbce757c147e93bd412d5098b1041838aaa3276",
@@ -58,7 +106,19 @@
     "skills-it/skills/backend-system-design/references/distribution-and-delivery.md": "538f5027e8a6c6557323f4fd64bca42d53ec41ffa80e624bd4d131976348f4dc",
     "skills-it/skills/backend-system-design/references/operating-and-verification.md": "2d39d2e2360ae235a77dd2e8775561c52cd02589423c90572ae8689fdf7bb15b",
     "skills-it/skills/backend-system-design/references/video-render-example.md": "aa5a2cd20b648be9dd2f049815aa843937e97906429af551c8bcf969fa381599",
+    "skills-it/skills/data-pipeline-quality-engineer/SKILL.md": "e28a69f3f33d6872ace0b89b1875ff51412602247555dd5180aa6a71fa0e2d04",
+    "skills-it/skills/data-pipeline-quality-engineer/references/SOURCE-LOCK.json": "bb1fc6c4bc1faa90e923c87bf3fb4128d90be15dea8fbe0e1c0c971b355cee7c",
+    "skills-it/skills/data-pipeline-quality-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/database-engineer/SKILL.md": "b5fb695336da3f2f31fe084a82f99edf64b2d6dc3fb2ae9d8aebac6f1659879d",
+    "skills-it/skills/event-driven-systems-engineer/SKILL.md": "99955f42109b1324b80e5da2aab07b8b8bc5ac8715d5e961472918a554a3b1d8",
+    "skills-it/skills/event-driven-systems-engineer/references/SOURCE-LOCK.json": "1cb766e9cac9eeb2c9b082c99cf35227020d751768add69ee688282a8fa8e8d0",
+    "skills-it/skills/event-driven-systems-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/postgresql-performance-engineer/SKILL.md": "4a9e045ea3867e73b6a175e2d0e598bf2af36bbfc08a6488f0276453fe7bfe49",
+    "skills-it/skills/postgresql-performance-engineer/references/SOURCE-LOCK.json": "e06e39b0845697a8bc691ec0e014a44d3895a47d93010dae8fbde6c944ce5a17",
+    "skills-it/skills/postgresql-performance-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/schema-migration-engineer/SKILL.md": "e0174ccaad637a5caa5e2cfc3b4a4558d131186e5c21fda421f57b38a113926c",
+    "skills-it/skills/schema-migration-engineer/references/SOURCE-LOCK.json": "c080b36b172ef9471c81a1acee120f14c44b90de396e3041496d88b95ac4b331",
+    "skills-it/skills/schema-migration-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/stripe-payments-integration/SKILL.md": "cbf4a8eb0d15b285090fbcb87172480b5a9c2d58beb4148ee3955c6a61065947"
   }
 }
