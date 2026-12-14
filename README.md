@@ -129,8 +129,6 @@ The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools
 
 The system distinguishes **process completion** from **verified correctness**:
 
-The [Motion Lab HTML demo and Chrome screenshots](examples/motion-lab/README.md) show real timeline, Flip card, scroll and reduced-motion behavior at desktop and mobile sizes.
-
 | **Work type** | **Evidence required before PASS** |
 | :--- | :--- |
 | **Coding / integration** | Actual commands, logs, reproducible tests, scoped code diff and integration evidence. |
