@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-web",
-  "pack_version": "0.6.0",
+  "pack_version": "0.7.0",
   "git_branch": "packs/web",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "published-verified-source",
@@ -203,6 +203,24 @@
         "ui-animation"
       ],
       "trigger": "Route UI, scroll, page, SVG and 3D motion to a single animation owner with QA and reduced-motion handling."
+    },
+    {
+      "id": "visual-regression-engineer",
+      "path": "skills-it/skills/visual-regression-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Verify visual changes using measured screenshot diffs, design tokens, responsive states and accessible interaction journeys."
+    },
+    {
+      "id": "web-design-system-engineer",
+      "path": "skills-it/skills/web-design-system-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Unify website visual language through tokens, component composition and documented state/motion behavior."
     }
   ],
   "files_sha256": {
@@ -309,9 +327,15 @@
     "skills-it/skills/ui-animation/scripts/extract_frames.py": "aca89bdc2e04193443dc26f582cb36fdfce23e4c49c0adfb15780cef12789309",
     "skills-it/skills/ui-animation/scripts/fit_curves.py": "126f944b640b395da13d20d2c2861c4fcc79254e0bce5201b2d545b7d02474f1",
     "skills-it/skills/ui-animation/scripts/track_motion.py": "a8b5c60c1da1cea05e6e21307021d6e9369e76388a50c16293ff18eebe35dda7",
+    "skills-it/skills/visual-regression-engineer/SKILL.md": "5b9da63fcfe304aa76d014feef47f32f6de9acc10b9b8afc0e0880257bffecba",
+    "skills-it/skills/visual-regression-engineer/references/SOURCE-LOCK.json": "8c988bee79f701914f9e9aa4b8503ce0e84937f4987fbf44c48660e01dbea8e5",
+    "skills-it/skills/visual-regression-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/web-accessibility-auditor/SKILL.md": "4bb64d93476337b5fcdc88a98b543748c5772e4a63537593f36e89a3f6b7d647",
     "skills-it/skills/web-accessibility-auditor/evals/evals.json": "37026bb1a8929a3892779ec16b235041108e00408fc11c4ab36efe2fcf4372cd",
     "skills-it/skills/web-accessibility-auditor/references/checklist.md": "55ec73848758e923111910740e2f0ab01bebbf61f2f56c96ebf66d0f8458f4b0",
+    "skills-it/skills/web-design-system-engineer/SKILL.md": "1df1169c795ecb88dfe7bc4d65d206e7407ad2ea4d1a01d56394167d2009c16b",
+    "skills-it/skills/web-design-system-engineer/references/SOURCE-LOCK.json": "aca81487f36c5461f631769de078dfc81fb2d3c1919d0460b8ffd452965d6805",
+    "skills-it/skills/web-design-system-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/web-incident-responder/SKILL.md": "e259fcaf096f40de2e24a25e867bb27a777b6d1a4d6e581e3b5a828e6527f7ce",
     "skills-it/skills/web-incident-responder/evals/evals.json": "da290eedcb59809f10296b2bab35152c704e774fcf8e5174696c9e6933f26d6e",
     "skills-it/skills/web-incident-responder/references/checklist.md": "31099a71ffaa44766e008c5370ead6eda406e87cb886290f749e833c8e9becf8",

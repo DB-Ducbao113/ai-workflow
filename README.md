@@ -4,7 +4,7 @@
 
   <p><strong>Make intentional interfaces that hold up across devices, motion and accessibility.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web"><img src="https://img.shields.io/badge/BRANCH-packs%2Fweb-39b9d9?style=flat-square" alt="Branch packs/web" /></a> <img src="https://img.shields.io/badge/SKILLS-21-39b9d9?style=flat-square" alt="21 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web"><img src="https://img.shields.io/badge/BRANCH-packs%2Fweb-39b9d9?style=flat-square" alt="Branch packs/web" /></a> <img src="https://img.shields.io/badge/SKILLS-23-39b9d9?style=flat-square" alt="23 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**21 source specialists**, with canonical owner/gate. Select only what the task needs.
+**23 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -60,6 +60,8 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[gsap-frameworks](skills-it/skills/gsap-frameworks/SKILL.md)** | Integration with frontend frameworks | **G3** · Design |
 | **[gsap-performance](skills-it/skills/gsap-performance/SKILL.md)** | Animation rendering and frame budgets | **G3** · Design |
 | **[gsap-utils](skills-it/skills/gsap-utils/SKILL.md)** | Reusable GSAP helpers | **G3** · Design |
+| **[visual-regression-engineer](skills-it/skills/visual-regression-engineer/SKILL.md)** | Responsive screenshot, visual and accessibility QA | **G7** · QA |
+| **[web-design-system-engineer](skills-it/skills/web-design-system-engineer/SKILL.md)** | Shared design tokens, component states and motion | **G3** · Design |
 
 ## Architecture
 
@@ -127,3 +129,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 Eight skills from the official [GreenSock skill sources](https://github.com/greensock/gsap-skills), [LottieFiles Motion Design](https://github.com/LottieFiles/motion-design-skill), [mblode UI Animation](https://github.com/mblode/agent-skills), and the AI Workflow motion-transition director are bundled as source-only specialists. Exact upstream Git commits and license copies are retained. The verified source manifest is pinned by the core pack catalog. GSAP JavaScript runtime uses GreenSock's separate [Standard License](https://gsap.com/standard-license/); these skill documents do not install its runtime.
 
 The local Chrome pilot covered timeline progression, Flip, ScrollTrigger, 500px mobile, reduced motion and page-end scroll completion. The runtime demo and browser profiles are maintained separately from this installable source pack. Independent-agent review remained unavailable in that pilot.
+
+### Reviewed specialist additions
+
+2 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "tailwind-design-system",
+      "path": "skills/tailwind-design-system/SKILL.md",
+      "sha256": "54a4d10e0e3b407f06f2f6aa24c626e1f2d1c89f9549707c96b4587c9ec5a972",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/tailwind-design-system/SKILL.md"
+    },
+    {
+      "skill": "react-state-management",
+      "path": "skills/react-state-management/SKILL.md",
+      "sha256": "797338f9f6e8b3ca67e82d3876be288cee0ddc223301073e8dbc7cf1cef0b18a",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/react-state-management/SKILL.md"
+    },
+    {
+      "skill": "frontend-mobile-development-component-scaffold",
+      "path": "skills/frontend-mobile-development-component-scaffold/SKILL.md",
+      "sha256": "f48aaed681e68d3e128ac179f933566b3e7f9800301dfe7c1ae55513ecefa8ea",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/frontend-mobile-development-component-scaffold/SKILL.md"
+    }
+  ]
+}

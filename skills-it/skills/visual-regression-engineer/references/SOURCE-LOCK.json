@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "ui-visual-validator",
+      "path": "skills/ui-visual-validator/SKILL.md",
+      "sha256": "50f4347926348d3d928b527bbfca7d76ea1872a0c2d4879db8bf105fda81e8aa",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/ui-visual-validator/SKILL.md"
+    },
+    {
+      "skill": "wcag-audit-patterns",
+      "path": "skills/wcag-audit-patterns/SKILL.md",
+      "sha256": "07b44ab36e7a67cd1d382664b0b35de50ea12d4b7516d9bc2a364e0cef92867b",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/wcag-audit-patterns/SKILL.md"
+    },
+    {
+      "skill": "screen-reader-testing",
+      "path": "skills/screen-reader-testing/SKILL.md",
+      "sha256": "117a785f8da734f3267e6d387d21027a8b0d1db772acafbf1bee6d6ca28c4477",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/screen-reader-testing/SKILL.md"
+    }
+  ]
+}
