@@ -104,13 +104,22 @@ def validate_markdown(text: str, name: str, manifest: dict | None = None) -> int
         if name == "main" and i == 2 and len(rows) != 10:
             raise ValueError("main canonical roles count mismatch")
         if name != "main" and i == 2:
-            ids = [s["id"] for s in manifest["skills"]]
-            if len(ids) != len(rows):
+            indexed = {s["id"]: s for s in manifest["skills"]}
+            if len(indexed) != len(rows):
                 raise ValueError(f"{name}: missing or excess specialist rows")
-            for skill, r in zip(ids, rows):
-                actual = f"**[{skill}](skills-it/skills/{skill}/SKILL.md)**"
-                if r[0] != actual or not re.fullmatch(r"\*\*G[0-9]+\*\* · [A-Za-z ]+", r[2]):
+            seen = set()
+            for r in rows:
+                link = re.fullmatch(r"\*\*\[([a-z0-9-]+)\]\(skills-it/skills/([a-z0-9-]+)/SKILL\.md\)\*\*", r[0])
+                if (not link or link.group(1) != link.group(2) or
+                        link.group(1) not in indexed or link.group(1) in seen):
                     raise ValueError(f"{name}: incorrect skill link/gate: {r}")
+                sid = link.group(1)
+                expected_gate = f"**G{indexed[sid]['gate']}**"
+                if not re.fullmatch(re.escape(expected_gate) + r" · [A-Za-z ]+", r[2]):
+                    raise ValueError(f"{name}: incorrect skill link/gate: {r}")
+                seen.add(sid)
+            if seen != set(indexed):
+                raise ValueError(f"{name}: missing specialist links")
     # GitHub renders Mermaid edges. Node declarations and edges stay separate.
     fence = chr(96) * 3
     fenced = re.findall(re.escape(fence) + r"mermaid\n(.*?)\n" + re.escape(fence), text, re.S)
@@ -247,10 +256,13 @@ def main() -> int:
             n_skills += len(meta["skills"])
         n_images = validate_assets()
         n_architecture = validate_architecture_assets()
-        if (n_tables, n_skills, n_images, n_architecture) != (34, 60, 11, 11):
+        expected_skills = sum(len(p["skills"]) for p in catalog["packs"])
+        if (n_tables, n_skills, n_images, n_architecture) != (34, expected_skills, 11, 11):
             raise ValueError("incomplete tables / skills / images / architecture coverage")
+        if f"SPECIALISTS-{expected_skills}-" not in (ROOT / "README.md").read_text():
+            raise ValueError("main README specialist count badge differs from catalog")
         print("README VISUALS: PASS — 34 tables, 11 directed diagrams, "
-              "60 skill links, 11 branded banners and 11 reviewed architecture dashboards")
+              f"{n_skills} skill links, 11 branded banners and 11 reviewed architecture dashboards")
     except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
         print("README VISUALS: FAIL —", exc, file=sys.stderr)
         return 1

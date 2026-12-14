@@ -127,8 +127,8 @@
     {
       "name": "web",
       "branch": "packs/web",
-      "commit": "f2049ae8d90414de15847fcb903c3ee86151f547",
-      "purpose": "Web UI, scroll-driven visual narratives and responsive screenshot QA",
+      "commit": "1a69796fb8301b4e371538f26ee8b5244bc35686",
+      "purpose": "Web UI, responsive browser QA, motion/transition choreography, GSAP and scroll-driven experiences",
       "skills": [
         "frontend-developer",
         "frontend-reconstruction-specialist",
@@ -139,7 +139,18 @@
         "web-test-automation-engineer",
         "stitch-design-integration",
         "docusaurus-documentation",
-        "scrolltide-ai-studio"
+        "scrolltide-ai-studio",
+        "gsap-core",
+        "gsap-frameworks",
+        "gsap-performance",
+        "gsap-plugins",
+        "gsap-react",
+        "gsap-scrolltrigger",
+        "gsap-timeline",
+        "gsap-utils",
+        "motion-design",
+        "ui-animation",
+        "motion-transition-director"
       ]
     }
   ]

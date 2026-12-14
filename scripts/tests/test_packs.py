@@ -20,6 +20,11 @@ SPEC.loader.exec_module(packs)
 
 
 class PackInstallTests(unittest.TestCase):
+    def expected_skill_count(self, *names):
+        catalog = json.loads(packs.CATALOG.read_text())
+        base = len(json.loads((SOURCE / "skills-index/SKILL-REGISTRY.json").read_text())["skills"])
+        return base + sum(len(next(p["skills"] for p in catalog["packs"] if p["name"] == name)) for name in names)
+
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix="aco-pack-install-")
         self.addCleanup(scratch.cleanup)
@@ -82,7 +87,7 @@ class PackInstallTests(unittest.TestCase):
     def test_scrolltide_web_pack_install_and_restricted_source_excluded(self):
         self.assertEqual(packs.install("web", offline=True), 0)
         current = json.loads(packs.REGISTRY.read_text())
-        self.assertEqual(len(current["skills"]), 29)
+        self.assertEqual(len(current["skills"]), self.expected_skill_count("web"))
         skill = next(x for x in current["skills"] if x["id"] == "scrolltide-ai-studio")
         self.assertEqual((skill["owner"], skill["gate"]), ("ui-ux-design", "3"))
         base = self.root / "skills-it/skills/scrolltide-ai-studio"
@@ -94,14 +99,14 @@ class PackInstallTests(unittest.TestCase):
         terms = (base / "references/upstream-LICENSE.txt").read_text()
         self.assertIn("may not resell, redistribute", terms)
         self.assertEqual(packs.install("web", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 29)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), self.expected_skill_count("web"))
 
     def test_web_and_3d_install_with_unique_ids(self):
         self.assertEqual(packs.install("web", offline=True), 0)
         self.assertEqual(packs.install("3d", offline=True), 0)
         current = json.loads(packs.REGISTRY.read_text())
         ids = [item["id"] for item in current["skills"]]
-        self.assertEqual(len(ids), 37)
+        self.assertEqual(len(ids), self.expected_skill_count("web", "3d"))
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_dev_pack_installs_archify_under_architect_gate(self):
