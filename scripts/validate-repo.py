@@ -12,14 +12,15 @@ Checks (all mechanical, all must pass):
   2. .claude-plugin/marketplace.json parses and its version equals the
      latest CHANGELOG.md entry version.
   3. workflow/gate-checklists.json parses and has an entry for every skill.
-  4. No Vietnamese text in canonical OS files or imported skill packages (the OS is
-     English-only; the single allowed exception is the quoted UI label in
-     chat/CHATGPT-SETUP.md).
+  4. No Vietnamese normative prose in canonical OS files or imported skill
+     packages. Historical user records, one quoted UI label, and three pinned
+     vi-VN audition data examples are scoped exceptions.
 
 Exit codes: 0 = valid · 1 = violations · 2 = usage error.
 Pure standard library; run by CI (.github/workflows/ci.yml) on every push.
 """
 import json
+import hashlib
 import os
 import re
 import sys
@@ -27,6 +28,21 @@ from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VN = re.compile(r"[\u0102\u0103\u0110\u0111\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]")
+
+# These exact source files contain vi-VN audition example data. Changes to
+# their contents invalidate this exemption; other skill files stay English-only.
+LOCALE_DATA_HASHES = {
+    "skills-it/skills/voice-casting-direction/SKILL.md":
+        "84f2f80778258067621b70fcd3978bc26a4fab9d4de12e80a75bd15e0b855072",
+    "skills-it/skills/voice-casting-direction/references/VOICE-AUDITION.md":
+        "1b1b7030bdee218443ba76e14e129d53d59c96c75ec21837c9fb460f2b3e810d",
+    "skills-it/skills/voice-casting-direction/scripts/voice_cast.py":
+        "53f89865f3332c3238bdac3179ff2d53563a72fd6fdbd1481fa7a1e81fe6d912",
+}
+
+
+def reviewed_locale_data(relative_path: str, contents: bytes) -> bool:
+    return hashlib.sha256(contents).hexdigest() == LOCALE_DATA_HASHES.get(relative_path)
 
 
 def frontmatter(text):
@@ -119,7 +135,10 @@ def main():
                     imported_skill = len(parts) >= 2 and parts[1] == "skills"
                     if not imported_skill:
                         continue
-                if VN.search(open(p, encoding="utf-8", errors="ignore").read()):
+                contents = Path(p).read_bytes()
+                if reviewed_locale_data(rel, contents):
+                    continue
+                if VN.search(contents.decode("utf-8", errors="ignore")):
                     problems.append(f"Vietnamese text found in {rel} (repo is English-only).")
     if not problems:
         oks.append("English policy satisfied for canonical OS and all imported skill packages.")

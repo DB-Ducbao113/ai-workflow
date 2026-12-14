@@ -5,7 +5,7 @@ from __future__ import annotations
 TEMPLATES={
  'main':('CORE OPERATING MODEL','#70DCFF','FROM A USER REQUEST TO VERIFIED DELIVERY',
   [('INTAKE & SPEC','Capture task scope','Constraints · acceptance'),('ORCHESTRATION','Assign gate owners','Dependencies · checkpoints'),('IMPLEMENTATION','Execute scoped work','Core roles + specialists'),('REVIEW & RELEASE','Validate actual evidence','User authority · rollback')],
-  [('GOVERNANCE','10 canonical roles','Review · security · scope'),('PLUG-IN LAYER','10 pinned source packs','71 specialist capabilities'),('EVIDENCE LAYER','Real tests and visual proof','PASS / BLOCKED / NOT_RUN')]),
+  [('GOVERNANCE','10 canonical roles','Review · security · scope'),('PLUG-IN LAYER','10 pinned source packs','99 specialist capabilities'),('EVIDENCE LAYER','Real tests and visual proof','PASS / BLOCKED / NOT_RUN')]),
  '3d':('3D / SPATIAL PIPELINE','#BFA7FF','GEOMETRY TO CAMERA-READY DELIVERY',
   [('INPUT REFERENCES','Scale + source assets','Geometry · GIS · topology'),('MODEL & MATERIAL','Build editable scene','Mesh · UV · textures'),('RIG & CAMERA','Compose physical motion','Skeleton · lenses · timing'),('RENDER & QA','Review actual frames','Animation · export · scale')],
   [('SCENE GRAPH','Meshes · cameras · lights','Editable Blender/GLB assets'),('PRODUCTION LAYER','Character · terrain · previs','Frame and shot continuity'),('EVIDENCE GATE','Render settings + captures','Geometry and motion review')]),

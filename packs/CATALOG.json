@@ -21,8 +21,8 @@
     {
       "name": "ai-research",
       "branch": "packs/ai-research",
-      "commit": "62b071118fd41e07a3f6accab96960cae1b5c644",
-      "purpose": "Scientific validation and AI engineering",
+      "commit": "13f419a508a8a00f14cff2f89260bd39a03473d7",
+      "purpose": "Scientific validation, RAG retrieval, LLM evaluation and trustworthy agent context",
       "skills": [
         "scientific-algorithm-engineer",
         "scientific-literature-researcher",
@@ -33,32 +33,47 @@
         "ai-agent-evaluation",
         "gemini-model-development",
         "claude-model-development",
-        "openai-platform-development"
+        "openai-platform-development",
+        "retrieval-rag-engineer",
+        "llm-evaluation-engineer",
+        "ai-context-engineer"
       ]
     },
     {
       "name": "backend-data",
       "branch": "packs/backend-data",
-      "commit": "fda85e2e4d08c81bf276c3231d8945b247721624",
-      "purpose": "Backend, APIs and data",
+      "commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "purpose": "Backend APIs, PostgreSQL, safe migrations, asynchronous events and data quality",
       "skills": [
         "backend-developer",
         "backend-system-design",
         "database-engineer",
-        "stripe-payments-integration"
+        "stripe-payments-integration",
+        "api-contract-engineer",
+        "postgresql-performance-engineer",
+        "schema-migration-engineer",
+        "event-driven-systems-engineer",
+        "data-pipeline-quality-engineer"
       ]
     },
     {
       "name": "cloud",
       "branch": "packs/cloud",
-      "commit": "ec2715f3f661fbe4af1dfde988875d29c2c5ea37",
-      "purpose": "Cloud platforms and SRE",
+      "commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "purpose": "Cloud platforms, network diagnostics, infrastructure as code, GitOps and SRE",
       "skills": [
         "google-cloud-engineering",
         "microsoft-azure-engineering",
         "aws-platform-engineering",
         "cloudflare-edge-engineering",
-        "site-reliability-engineer"
+        "site-reliability-engineer",
+        "network-diagnostics-engineer",
+        "infrastructure-as-code-engineer",
+        "kubernetes-platform-engineer",
+        "gitops-deployment-engineer",
+        "distributed-observability-engineer",
+        "incident-slo-engineer",
+        "cloud-cost-engineer"
       ]
     },
     {
@@ -80,13 +95,19 @@
     {
       "name": "dev",
       "branch": "packs/dev",
-      "commit": "3377c39617ac45a2e446257b84a7b4ea1b2f3b75",
-      "purpose": "Codebase mapping, architecture, disciplined coding, developer integrations",
+      "commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "purpose": "Codebase graphs, modular refactoring, automated testing, safe shell and CI/CD",
       "skills": [
         "graphify-codebase",
         "meta-developer-platform",
         "archify",
-        "karpathy-guidelines"
+        "karpathy-guidelines",
+        "repository-topology-engineer",
+        "clean-refactoring-engineer",
+        "automated-test-strategist",
+        "ci-pipeline-engineer",
+        "safe-shell-engineer",
+        "developer-experience-engineer"
       ]
     },
     {
@@ -101,8 +122,8 @@
     {
       "name": "mobile",
       "branch": "packs/mobile",
-      "commit": "4f68c3fc19406e72028f7b3534ab30d4f5e575e5",
-      "purpose": "Mobile, Flutter and iOS",
+      "commit": "52961a21994163ccbdbb96cb754b399de79d0f47",
+      "purpose": "Flutter, iOS, Android, native lifecycle QA, offline sync and release checks",
       "skills": [
         "flutter-developer",
         "ios-mobile-design",
@@ -110,25 +131,30 @@
         "mobile-incident-responder",
         "mobile-performance-engineer",
         "mobile-qa-engineer",
-        "mobile-test-automation-engineer"
+        "mobile-test-automation-engineer",
+        "mobile-release-quality-engineer"
       ]
     },
     {
       "name": "security",
       "branch": "packs/security",
-      "commit": "79995c81b70c7b00aa2d16313f6dac7b777c60dc",
-      "purpose": "Source and application security",
+      "commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "purpose": "Threat modeling, authentication, supply-chain defense and Kubernetes hardening",
       "skills": [
         "source-code-protection-specialist",
         "web-asset-security-specialist",
-        "enterprise-skill-security"
+        "enterprise-skill-security",
+        "threat-modeling-engineer",
+        "software-supply-chain-engineer",
+        "identity-secrets-engineer",
+        "container-platform-security-engineer"
       ]
     },
     {
       "name": "web",
       "branch": "packs/web",
-      "commit": "1a69796fb8301b4e371538f26ee8b5244bc35686",
-      "purpose": "Web UI, responsive browser QA, motion/transition choreography, GSAP and scroll-driven experiences",
+      "commit": "7e96933c8af2fc96b8f779ea8ca534eea621f0c0",
+      "purpose": "UI design systems, browser automation, motion, responsive and visual regression QA",
       "skills": [
         "frontend-developer",
         "frontend-reconstruction-specialist",
@@ -150,7 +176,9 @@
         "gsap-utils",
         "motion-design",
         "ui-animation",
-        "motion-transition-director"
+        "motion-transition-director",
+        "visual-regression-engineer",
+        "web-design-system-engineer"
       ]
     }
   ]

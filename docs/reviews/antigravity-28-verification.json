@@ -1,0 +1,352 @@
+{
+  "report_schema": "ai-workflow-antigravity-28-peer-reviewed/v1",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "scope": "28 rewritten specialist procedures based on pinned source references",
+  "source_document_independent_review": {
+    "reviewed": 28,
+    "pass": 28,
+    "fail": 0,
+    "original_substantive_findings": 55,
+    "resolved_findings": 55,
+    "upstream_pinned_references": 88,
+    "upstream_distinct_sources": 85,
+    "repaired_canonical_policy_links": 84
+  },
+  "local_functional_qa": {
+    "mechanism_smokes_pass": 28,
+    "assertions_pass": 190,
+    "real_chrome_skills_tested": 2,
+    "flutter_widget_tests_pass": 4,
+    "ios_simulator_fixture": "build/install/launch/screenshot PASS"
+  },
+  "full_live_provider_or_production_e2e": {
+    "pass": 0,
+    "blocked": 28,
+    "reason": "Provider-specific runtime, approved target environments and live release gates not validated for every specialist"
+  },
+  "core_roles_preserved": 10,
+  "tool_skills_preserved": 9,
+  "previous_specialists": 71,
+  "new_specialists": 28,
+  "total_specialists": 99,
+  "pack_commits": {
+    "ai-research": {
+      "branch": "packs/ai-research",
+      "commit": "13f419a508a8a00f14cff2f89260bd39a03473d7",
+      "added": 3
+    },
+    "backend-data": {
+      "branch": "packs/backend-data",
+      "commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "added": 5
+    },
+    "cloud": {
+      "branch": "packs/cloud",
+      "commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "added": 7
+    },
+    "dev": {
+      "branch": "packs/dev",
+      "commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "added": 6
+    },
+    "mobile": {
+      "branch": "packs/mobile",
+      "commit": "52961a21994163ccbdbb96cb754b399de79d0f47",
+      "added": 1
+    },
+    "security": {
+      "branch": "packs/security",
+      "commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "added": 4
+    },
+    "web": {
+      "branch": "packs/web",
+      "commit": "7e96933c8af2fc96b8f779ea8ca534eea621f0c0",
+      "added": 2
+    }
+  },
+  "skills": [
+    {
+      "id": "api-contract-engineer",
+      "pack": "backend-data",
+      "branch": "packs/backend-data",
+      "published_pack_commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "skill_sha256": "918b12098a5ad87ecfb572fafad6e9d897a4bef4387e4766364ca672a9f2984c",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "postgresql-performance-engineer",
+      "pack": "backend-data",
+      "branch": "packs/backend-data",
+      "published_pack_commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "skill_sha256": "4a9e045ea3867e73b6a175e2d0e598bf2af36bbfc08a6488f0276453fe7bfe49",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "schema-migration-engineer",
+      "pack": "backend-data",
+      "branch": "packs/backend-data",
+      "published_pack_commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "skill_sha256": "e0174ccaad637a5caa5e2cfc3b4a4558d131186e5c21fda421f57b38a113926c",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "event-driven-systems-engineer",
+      "pack": "backend-data",
+      "branch": "packs/backend-data",
+      "published_pack_commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "skill_sha256": "99955f42109b1324b80e5da2aab07b8b8bc5ac8715d5e961472918a554a3b1d8",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "data-pipeline-quality-engineer",
+      "pack": "backend-data",
+      "branch": "packs/backend-data",
+      "published_pack_commit": "146e1e5ed0e11245e095d724f791a74843f41dd9",
+      "skill_sha256": "e28a69f3f33d6872ace0b89b1875ff51412602247555dd5180aa6a71fa0e2d04",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 3,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "threat-modeling-engineer",
+      "pack": "security",
+      "branch": "packs/security",
+      "published_pack_commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "skill_sha256": "0ba68b4c84746625d17343b5a20490388d9c66fa704270ae55228e7669b4b3ad",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 1,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "software-supply-chain-engineer",
+      "pack": "security",
+      "branch": "packs/security",
+      "published_pack_commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "skill_sha256": "59c90e464a8ce1c7c1fadedceef6fa9a87c1b545e72336b409c16cfac2ac1294",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "identity-secrets-engineer",
+      "pack": "security",
+      "branch": "packs/security",
+      "published_pack_commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "skill_sha256": "4807af3bfb24c4a60f07751b969a202b0260613b277ffd8af288eb940b3b1363",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "container-platform-security-engineer",
+      "pack": "security",
+      "branch": "packs/security",
+      "published_pack_commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "skill_sha256": "47a7f5049b4e96fdfb85bac560346257e68aab19231726303b63b7c255a96cc6",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "repository-topology-engineer",
+      "pack": "dev",
+      "branch": "packs/dev",
+      "published_pack_commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "skill_sha256": "c53c3d31b99a15379e12e05d8acc387b87ad7e49f7d2f19d3861fcaa21206e36",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "clean-refactoring-engineer",
+      "pack": "dev",
+      "branch": "packs/dev",
+      "published_pack_commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "skill_sha256": "2530382f1319b18498e0bb863cadabfc22310489330d1b5ae7cd3898deefc923",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "automated-test-strategist",
+      "pack": "dev",
+      "branch": "packs/dev",
+      "published_pack_commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "skill_sha256": "6b4b63c5ee8449f57ce96dc3e42cc84c790980908780129a4fb3f991420ff56b",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 1,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "ci-pipeline-engineer",
+      "pack": "dev",
+      "branch": "packs/dev",
+      "published_pack_commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "skill_sha256": "6549891e2f65a642ae1d5246526235282db8c13b9b9cf3c07a14f8d126b84b9c",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "safe-shell-engineer",
+      "pack": "dev",
+      "branch": "packs/dev",
+      "published_pack_commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "skill_sha256": "65704657c8c953165417d564a813a0ab27ad9f35c7599f15ea7283760652bfe3",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "developer-experience-engineer",
+      "pack": "dev",
+      "branch": "packs/dev",
+      "published_pack_commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
+      "skill_sha256": "fc3718fc35e0ef423fcd5a05e6798484b8771fb900c3d365b58bccd621d398a7",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "retrieval-rag-engineer",
+      "pack": "ai-research",
+      "branch": "packs/ai-research",
+      "published_pack_commit": "13f419a508a8a00f14cff2f89260bd39a03473d7",
+      "skill_sha256": "bec743b2d6c581e03e59cfdd7db5b8ddd2114aa17afc3a20baf06e113d134812",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "llm-evaluation-engineer",
+      "pack": "ai-research",
+      "branch": "packs/ai-research",
+      "published_pack_commit": "13f419a508a8a00f14cff2f89260bd39a03473d7",
+      "skill_sha256": "8486baca71fa6512f40d158680ed0b04154ebc0d4b33ad91408ab9b3dbd96806",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 1,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "ai-context-engineer",
+      "pack": "ai-research",
+      "branch": "packs/ai-research",
+      "published_pack_commit": "13f419a508a8a00f14cff2f89260bd39a03473d7",
+      "skill_sha256": "e6b8af515430518fd4ed4744b0172703a2ff51078fcf732d4aabc6d3abeb41f8",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "visual-regression-engineer",
+      "pack": "web",
+      "branch": "packs/web",
+      "published_pack_commit": "7e96933c8af2fc96b8f779ea8ca534eea621f0c0",
+      "skill_sha256": "5b9da63fcfe304aa76d014feef47f32f6de9acc10b9b8afc0e0880257bffecba",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "web-design-system-engineer",
+      "pack": "web",
+      "branch": "packs/web",
+      "published_pack_commit": "7e96933c8af2fc96b8f779ea8ca534eea621f0c0",
+      "skill_sha256": "1df1169c795ecb88dfe7bc4d65d206e7407ad2ea4d1a01d56394167d2009c16b",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 3,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "mobile-release-quality-engineer",
+      "pack": "mobile",
+      "branch": "packs/mobile",
+      "published_pack_commit": "52961a21994163ccbdbb96cb754b399de79d0f47",
+      "skill_sha256": "6f31d8c8ed98a1aa089ca0a62efd27ad902269b51796b53469f9b155102db809",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "network-diagnostics-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "d0e600562f6960cffcbb1b5917259a3385e1e4a444f2e067a28e787c8e7434ad",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "infrastructure-as-code-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "bceba314a763aec54f24ed17c00a7b8386a1fe61752bcecd064d5fc5b8fc69ec",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "kubernetes-platform-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "87b415b41e9cf57d7b8b1e5285ad79de4976bea04db3f9c09952abb6b9736041",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "gitops-deployment-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "548f4e6d47d11b37073acc7c36563bbde41682d75ee3b4aa8bc26714b5fa75bf",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "distributed-observability-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "29fa88adf583ed3a389f6f561bc63f540bb25d603947289ccdac46090fe371f4",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "incident-slo-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "885793d573247f345b97819bda95fa877c14bfa58f148d28fec57a6c96950c0e",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    },
+    {
+      "id": "cloud-cost-engineer",
+      "pack": "cloud",
+      "branch": "packs/cloud",
+      "published_pack_commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "skill_sha256": "c10d7500a0bb3b89c21040abc543fbbffbaeaa41d99af6e569f7643c41e28730",
+      "independent_source_qa": "PASS",
+      "original_findings_resolved": 2,
+      "full_live_e2e": "BLOCKED"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
   <p><strong>A modular engineering workflow for agents that must finish, verify and explain their work.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-71-5dcba5?style=flat-square" alt="71 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-99-5dcba5?style=flat-square" alt="99 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
 
   <p><a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#specialist-packs">Specialist packs</a> · <a href="#core-roles">Core roles</a> · <a href="#proof--quality">Quality</a> · <a href="#documentation">Documentation</a></p>
 
@@ -88,15 +88,15 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 | **Pack** | **Focus** | **Skills** | **Install** |
 | :--- | :--- | ---: | :--- |
 | **[3D & Spatial](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/3d)** | Editable geometry, rigging, BlenderGIS, cinematic previs and 3D QA | **8** | `python3 scripts/packs.py install 3d` |
-| **[AI & Research](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/ai-research)** | Scientific methods, numerical validation, agent systems and model APIs | **10** | `python3 scripts/packs.py install ai-research` |
-| **[Backend & Data](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/backend-data)** | Service architecture, API delivery, databases and Stripe workflows | **4** | `python3 scripts/packs.py install backend-data` |
-| **[Cloud & Reliability](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/cloud)** | AWS, Azure, GCP, Cloudflare and SRE practices | **5** | `python3 scripts/packs.py install cloud` |
+| **[AI & Research](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/ai-research)** | Scientific methods, numerical validation, agent systems and model APIs | **13** | `python3 scripts/packs.py install ai-research` |
+| **[Backend & Data](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/backend-data)** | Service architecture, API delivery, databases and Stripe workflows | **9** | `python3 scripts/packs.py install backend-data` |
+| **[Cloud & Reliability](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/cloud)** | AWS, Azure, GCP, Cloudflare and SRE practices | **12** | `python3 scripts/packs.py install cloud` |
 | **[Design & Media](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/design-media)** | Direction, storyboard, fframes, voice casting, animatics and video QA | **8** | `python3 scripts/packs.py install design-media` |
-| **[Developer Tools](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev)** | Graphify, Archify, Karpathy-inspired practice and Meta APIs | **4** | `python3 scripts/packs.py install dev` |
+| **[Developer Tools](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev)** | Graphify, Archify, Karpathy-inspired practice and Meta APIs | **10** | `python3 scripts/packs.py install dev` |
 | **[Hackathon](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/hackathon)** | Focused 24-hour MVP delivery and demo readiness | **1** | `python3 scripts/packs.py install hackathon` |
-| **[Mobile](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile)** | Flutter, iOS design, simulator testing, accessibility and stability | **7** | `python3 scripts/packs.py install mobile` |
-| **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source protection, web assets and external skill/supply-chain review | **3** | `python3 scripts/packs.py install security` |
-| **[Web Experiences](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web)** | React, browser QA, Stitch, Scrolltide, motion and accessibility | **21** | `python3 scripts/packs.py install web` |
+| **[Mobile](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile)** | Flutter, iOS design, simulator testing, accessibility and stability | **8** | `python3 scripts/packs.py install mobile` |
+| **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source protection, web assets and external skill/supply-chain review | **7** | `python3 scripts/packs.py install security` |
+| **[Web Experiences](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web)** | React, browser QA, Stitch, Scrolltide, motion and accessibility | **23** | `python3 scripts/packs.py install web` |
 
 <details>
 <summary><strong>How specialist packaging is kept safe</strong></summary>
@@ -104,13 +104,14 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 - Pack metadata lives in [`packs/CATALOG.json`](packs/CATALOG.json), including exact SHA-1 Git commits and specialist ownership.
 - Each branch provides `pack.json`, `README.md`, and source skill files with SHA-256 checksums. External upstream software or licensed media is not silently bundled.
 - Changing a pack requires updating the pinned commit in the core catalog and rerunning the core validators. A branch may have source work newer than the version approved by the catalog.
+- The [28 reviewed Antigravity-informed specialists](docs/reviews/antigravity-28-integration.md) include independent source QA with 55 resolved findings. Production/provider end-to-end validation remains separately BLOCKED.
 - The installer rejects unsafe Git entries, unexpected files, duplicated skills, incorrect IDs and conflicting local content.
 
 </details>
 
 ## Core roles
 
-The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools** and **71 optional specialists**.
+The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools** and **99 optional specialists**.
 
 | **Gate** | **Core role** | **Primary responsibility** |
 | :--- | :--- | :--- |

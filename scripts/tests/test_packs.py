@@ -113,7 +113,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("dev", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         skills = {item["id"]: item for item in registry["skills"]}
-        self.assertEqual(len(skills), 23)
+        self.assertEqual(len(skills), self.expected_skill_count("dev"))
         self.assertEqual(skills["archify"]["owner"], "solution-architect")
         self.assertEqual(skills["archify"]["gate"], "2")
         self.assertTrue((self.root / "skills-it/skills/archify/SKILL.md").is_file())
@@ -122,7 +122,10 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(skills["karpathy-guidelines"]["gate"], "5")
         self.assertTrue((self.root / "skills-it/skills/karpathy-guidelines/references/upstream-SKILL.md").is_file())
         self.assertEqual(packs.install("dev", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 23)
+        self.assertEqual(
+            len(json.loads(packs.REGISTRY.read_text())["skills"]),
+            self.expected_skill_count("dev"),
+        )
 
     def test_design_media_pack_imports_fframes_with_source_attribution(self):
         self.assertEqual(packs.install("design-media", offline=True), 0)
@@ -152,7 +155,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         ids = [item["id"] for item in registry["skills"]]
-        self.assertEqual(len(ids), 31)
+        self.assertEqual(len(ids), self.expected_skill_count("dev", "design-media"))
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_voice_casting_requires_audio_review_rights_and_approval(self):
