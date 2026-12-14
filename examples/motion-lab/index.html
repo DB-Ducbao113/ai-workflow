@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Workflow — Motion and Transition Test</title>
+<style>
+:root{--ink:#283348;--blue:#5269d9;--coral:#ee9878;--green:#7bcbb9;--paper:#faf8f3}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px 28px;max-width:1180px;margin:auto}
+header strong{letter-spacing:.075em;font-size:14px}#flag{font-size:12px;border-radius:20px;background:#e3f4e9;color:#287054;padding:7px 12px}
+main{max-width:1160px;margin:auto;padding:45px 25px 85px}
+.intro{display:grid;grid-template-columns:1.3fr .7fr;min-height:255px;align-items:center;gap:20px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(37px,5.7vw,69px);line-height:1.07;letter-spacing:-.055em;margin:14px 0 18px}
+p{color:#69778f}.symbol{height:216px;position:relative;max-width:330px;width:100%;margin:auto}
+.circle{position:absolute;border-radius:50%}.one{left:15%;top:18%;width:41%;aspect-ratio:1;background:var(--blue)}.two{left:38%;top:0;width:51%;aspect-ratio:1;background:var(--green)}.three{left:10%;bottom:12%;width:30%;aspect-ratio:1;background:#f6c779}
+.bar{position:absolute;bottom:12%;left:18%;width:68%;height:52px;border-radius:22px;background:#5486d4;box-shadow:0 12px 22px #5676aa22}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 28px;align-items:center}
+button{padding:12px 16px;border:1px solid #dbe0ea;border-radius:12px;color:var(--ink);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid #dd866b;outline-offset:3px}button.primary{background:var(--blue);color:white;border-color:transparent}
+button:active{filter:brightness(.9)}#status{font-size:13px;color:#60718d}
+.surface{background:#f1f1f8;border:1px solid #e0e3ef;padding:20px;border-radius:26px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{border-radius:18px;background:white;box-shadow:0 8px 30px #1e334719;min-height:230px;padding:25px;border:1px solid #e4e7ed;position:relative}
+.card h2{font-size:27px;margin:18px 0 8px;line-height:1.15}.card small{font-size:12px;font-weight:800;letter-spacing:.08em;color:#6676b9}
+.card p{font-size:14px;margin:0}.card .icon{position:absolute;right:20px;top:20px;width:39px;height:39px;border-radius:50%;background:var(--coral)}
+#card-two .icon{background:var(--green)}#card-three .icon{background:#aea3ef}
+.grid.detail{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.detail #shared-card{grid-column:1/-1;min-height:300px;background:#e5e9ff}.grid.detail #shared-card h2{font-size:37px}
+.story{margin-top:110px;min-height:700px;background:#263650;color:#fff;border-radius:28px;padding:45px 30px}
+.story h2{font-size:clamp(31px,4vw,53px);letter-spacing:-.04em;max-width:690px;line-height:1.15}
+.story p{color:#c0c9d9;max-width:670px}
+.scroll-box{margin-top:140px;background:#4c6198;border-radius:25px;height:210px;display:flex;align-items:center;padding:40px;overflow:hidden;position:relative}
+#scroll-ball{width:94px;height:94px;border-radius:50%;background:#86dbbd;box-shadow:0 10px 0 #26365055}
+#scroll-percent{position:absolute;right:25px;bottom:20px;font-size:13px}
+.qa{margin-top:70px;background:#fff;padding:25px;border-radius:20px;border:1px solid #e1e4eb}
+#report{white-space:pre-wrap;overflow:auto;font:12px/1.6 ui-monospace,Menlo,monospace}
+footer{text-align:center;padding:35px 10px;color:#7b889b;font-size:13px}
+@media(max-width:700px){header{padding:15px}.actions button{font-size:12px;padding:10px 12px}main{padding:20px 12px 60px}
+.intro{display:flex;flex-direction:column-reverse;align-items:stretch}.symbol{height:150px;max-width:250px}
+h1{font-size:43px}.surface{padding:11px}.grid,.grid.detail{grid-template-columns:1fr}.card,.grid.detail #shared-card{grid-column:1;min-height:155px;padding:19px}.grid.detail #shared-card{min-height:252px}.card h2{font-size:23px;margin:8px 0}.story{margin-top:60px;min-height:610px;padding:27px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<script src="vendor/gsap.min.js"></script><script src="vendor/Flip.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+</head><body>
+<header><strong>AI WORKFLOW / MOTION LAB</strong><span id="flag">INTERACTIVE DEMO / GSAP 3.15.1</span></header>
+<main>
+<section class="intro"><div><div class="kicker" id="kicker">GATE 3 / INTERACTION TEST</div>
+<h1 id="title">Motion with purpose.</h1><p id="description">Live GSAP timelines, reversible layout transitions, responsive scroll and measurable intermediate states.</p></div>
+<div id="shape" class="symbol" aria-hidden="true"><div class="circle one"></div><div class="circle two"></div><div class="circle three"></div><div class="bar"></div></div></section>
+<div class="actions">
+<button class="primary" id="replay">Replay sequence</button><button id="toggle" aria-pressed="false">Open card detail</button><button id="reverse">Interrupt / reverse</button>
+<span role="status" id="status">Ready</span>
+</div>
+<div class="surface"><div class="grid" id="grid">
+<article class="card" id="shared-card"><small>01 / SHARED ELEMENT</small><i class="icon" aria-hidden="true"></i><h2>Layout continuity</h2><p>A real DOM element expands into its detail state and reverses without replacement.</p></article>
+<article class="card" id="card-two"><small>02 / MICRO-INTERACTION</small><i class="icon" aria-hidden="true"></i><h2>Fast feedback</h2><p>A keyboard-accessible button controls a visible state.</p></article>
+<article class="card" id="card-three"><small>03 / CHOREOGRAPHY</small><i class="icon" aria-hidden="true"></i><h2>Ordered timing</h2><p>One GSAP clock controls the entrance instead of competing tweens.</p></article>
+</div></div>
+<section id="story" class="story"><div class="kicker" style="color:#83dcca">GSAP SCROLLTRIGGER / LIVE</div>
+<h2>Scroll-linked, not scroll-hijacked.</h2><p>Scroll to move the green disc. Native keyboard, wheel and touch behavior stays intact.</p>
+<div class="scroll-box"><div id="scroll-ball"></div><span id="scroll-percent">0% scroll progress</span></div>
+</section>
+<section class="qa"><details><summary>Runtime QA / instrumented browser results</summary><pre id="report">Use ?qa=1 to run browser tests.</pre></details></section>
+</main>
+<footer>AI WORKFLOW / MOTION AND TRANSITION REFERENCE DEMO</footer>
+<script src="demo.js"></script></body></html>
