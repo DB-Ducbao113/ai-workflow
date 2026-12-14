@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "monorepo-architect",
+      "path": "skills/monorepo-architect/SKILL.md",
+      "sha256": "2e5c28263c91f35eef965f4a5631d64702dd09ee390a785f5d6ae30c967b8096",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/monorepo-architect/SKILL.md"
+    },
+    {
+      "skill": "monorepo-management",
+      "path": "skills/monorepo-management/SKILL.md",
+      "sha256": "2c335daab92cf5506daaf128b8ba5cb8d10b3debf013cc8fff179bc07544fb71",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/monorepo-management/SKILL.md"
+    },
+    {
+      "skill": "architecture-decision-records",
+      "path": "skills/architecture-decision-records/SKILL.md",
+      "sha256": "18eea04db3dfab91b8ccfa3107d3992f0f8d0e806844cc5fc2e9bbbf2954e5d9",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/architecture-decision-records/SKILL.md"
+    }
+  ]
+}

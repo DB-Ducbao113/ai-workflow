@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "dx-optimizer",
+      "path": "skills/dx-optimizer/SKILL.md",
+      "sha256": "74c5a161342e13ac8a5443b559ea8fec45568c5c3fd49fc7a0089aa4d18b81a0",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/dx-optimizer/SKILL.md"
+    },
+    {
+      "skill": "uv-package-manager",
+      "path": "skills/uv-package-manager/SKILL.md",
+      "sha256": "26a938281a55bd77e190d1baa8c6f7672611958816b5c43fde6e4b6d8c91d959",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/uv-package-manager/SKILL.md"
+    },
+    {
+      "skill": "dependency-upgrade",
+      "path": "skills/dependency-upgrade/SKILL.md",
+      "sha256": "af5ebfec4f72bf6234ac587804100de3386d06231e4556e2895e7dd11c8a1887",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/dependency-upgrade/SKILL.md"
+    }
+  ]
+}

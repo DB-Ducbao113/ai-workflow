@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "e2e-testing-patterns",
+      "path": "skills/e2e-testing-patterns/SKILL.md",
+      "sha256": "d810a122f4a8d68c83f20bd874ec1e74c8c1c839f8703013c59123ab375335a6",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/e2e-testing-patterns/SKILL.md"
+    },
+    {
+      "skill": "unit-testing-test-generate",
+      "path": "skills/unit-testing-test-generate/SKILL.md",
+      "sha256": "5ba6401961af7900be6a7a544fabd7e9b2820eb56f4dfaa3dc1e105d57f511de",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/unit-testing-test-generate/SKILL.md"
+    },
+    {
+      "skill": "tdd-workflows-tdd-cycle",
+      "path": "skills/tdd-workflows-tdd-cycle/SKILL.md",
+      "sha256": "edb28afa2eea7071eebb3ccb99703603cbde8bd8d7e44f8451ddb88728ce6c6d",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/tdd-workflows-tdd-cycle/SKILL.md"
+    }
+  ]
+}

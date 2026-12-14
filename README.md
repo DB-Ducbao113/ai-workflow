@@ -4,7 +4,7 @@
 
   <p><strong>Understand the codebase before editing; communicate architecture with evidence.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev"><img src="https://img.shields.io/badge/BRANCH-packs%2Fdev-7282d6?style=flat-square" alt="Branch packs/dev" /></a> <img src="https://img.shields.io/badge/SKILLS-04-7282d6?style=flat-square" alt="4 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev"><img src="https://img.shields.io/badge/BRANCH-packs%2Fdev-7282d6?style=flat-square" alt="Branch packs/dev" /></a> <img src="https://img.shields.io/badge/SKILLS-10-7282d6?style=flat-square" alt="10 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**4 source specialists**, with canonical owner/gate. Select only what the task needs.
+**10 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -43,6 +43,12 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[meta-developer-platform](skills-it/skills/meta-developer-platform/SKILL.md)** | Meta/WhatsApp/Instagram API integration | **G6** · Integration |
 | **[archify](skills-it/skills/archify/SKILL.md)** | Architecture, sequence and interactive diagram outputs | **G2** · Architecture |
 | **[karpathy-guidelines](skills-it/skills/karpathy-guidelines/SKILL.md)** | Minimal, evidence-led coding discipline | **G5** · Build |
+| **[repository-topology-engineer](skills-it/skills/repository-topology-engineer/SKILL.md)** | Dependency graphs, ownership and module boundaries | **G2** · Architecture |
+| **[clean-refactoring-engineer](skills-it/skills/clean-refactoring-engineer/SKILL.md)** | Clean code refactoring with behavior preservation | **G5** · Build |
+| **[automated-test-strategist](skills-it/skills/automated-test-strategist/SKILL.md)** | Unit, integration, contract and E2E evidence | **G7** · QA |
+| **[ci-pipeline-engineer](skills-it/skills/ci-pipeline-engineer/SKILL.md)** | GitHub/GitLab CI and controlled delivery gates | **G8** · Release |
+| **[safe-shell-engineer](skills-it/skills/safe-shell-engineer/SKILL.md)** | Portable scripts, ShellCheck and failure-safe execution | **G5** · Build |
+| **[developer-experience-engineer](skills-it/skills/developer-experience-engineer/SKILL.md)** | Reproducible tooling and developer onboarding | **G5** · Build |
 
 ## Architecture
 
@@ -104,3 +110,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+### Reviewed specialist additions
+
+6 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

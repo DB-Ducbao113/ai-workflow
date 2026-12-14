@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "bash-defensive-patterns",
+      "path": "skills/bash-defensive-patterns/SKILL.md",
+      "sha256": "bbe18fd4a2d13e5cea7f919d1b6acb883ebf0a18d7492d42f2e3a7bd6592edc1",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/bash-defensive-patterns/SKILL.md"
+    },
+    {
+      "skill": "shellcheck-configuration",
+      "path": "skills/shellcheck-configuration/SKILL.md",
+      "sha256": "adbf34c7bb36e1db8668c7a0d7e3be21d76ba17e345a8204f06047ed4b44a721",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/shellcheck-configuration/SKILL.md"
+    },
+    {
+      "skill": "bats-testing-patterns",
+      "path": "skills/bats-testing-patterns/SKILL.md",
+      "sha256": "e9033592fa427f736ac3a3b96b9bccc40045786ae5d9be4ef0f29f51d9c9ce42",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/bats-testing-patterns/SKILL.md"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "code-refactoring-refactor-clean",
+      "path": "skills/code-refactoring-refactor-clean/SKILL.md",
+      "sha256": "e778de4864ffc868ace45efe13fae0b70c5dec8fb4f0b8f2842a386e9663ee35",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/code-refactoring-refactor-clean/SKILL.md"
+    },
+    {
+      "skill": "codebase-cleanup-refactor-clean",
+      "path": "skills/codebase-cleanup-refactor-clean/SKILL.md",
+      "sha256": "dc69b58771d846d272e643ea9a75cf6e996462e9cd566ab797d5d3c2194465b4",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/codebase-cleanup-refactor-clean/SKILL.md"
+    },
+    {
+      "skill": "code-refactoring-context-restore",
+      "path": "skills/code-refactoring-context-restore/SKILL.md",
+      "sha256": "bbdb01267061f5be93a0ffeb9882eaaef4c7ac4389d3cf0cdc64e8d8a87d6c23",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/code-refactoring-context-restore/SKILL.md"
+    }
+  ]
+}

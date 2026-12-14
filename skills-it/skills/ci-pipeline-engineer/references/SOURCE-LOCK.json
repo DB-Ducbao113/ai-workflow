@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "github-actions-templates",
+      "path": "skills/github-actions-templates/SKILL.md",
+      "sha256": "bddbca0b97e68d26e6bc1d1346ae0493d24e2bc98799496b50dab859ee87d851",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/github-actions-templates/SKILL.md"
+    },
+    {
+      "skill": "gitlab-ci-patterns",
+      "path": "skills/gitlab-ci-patterns/SKILL.md",
+      "sha256": "1371143ec72257b64b314b873b472e968b3c1037f6565efaa3b712b497995d7d",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/gitlab-ci-patterns/SKILL.md"
+    },
+    {
+      "skill": "deployment-pipeline-design",
+      "path": "skills/deployment-pipeline-design/SKILL.md",
+      "sha256": "c233a355d91759b35912fd23363783e0071acf4c43a012f85d32ba4c95a09e7f",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/deployment-pipeline-design/SKILL.md"
+    }
+  ]
+}

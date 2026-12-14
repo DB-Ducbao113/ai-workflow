@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-dev",
-  "pack_version": "0.3.0",
+  "pack_version": "0.4.0",
   "git_branch": "packs/dev",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "maintained-pinned-specialist-pack",
-  "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
+  "source_state": "published-verified-source",
+  "release_status": "PUBLISHED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -45,17 +45,89 @@
       "gate": "5",
       "requires": [],
       "trigger": "Apply a lightweight, evidence-driven coding discipline inspired by Andrej Karpathy: examine assumptions, choose minimal solutions, edit surgically, and verify against explicit outcomes. Use for implementation, refactoring and code review where agent overengineering, scope drift or untested claims are risks, under the canonical Developer and independent QA gates."
+    },
+    {
+      "id": "repository-topology-engineer",
+      "path": "skills-it/skills/repository-topology-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Map repository ownership, dependency graph and modular boundaries before restructuring or splitting repos."
+    },
+    {
+      "id": "clean-refactoring-engineer",
+      "path": "skills-it/skills/clean-refactoring-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Refactor tangled code into cohesive modules while proving behavior, data and public interfaces are preserved."
+    },
+    {
+      "id": "automated-test-strategist",
+      "path": "skills-it/skills/automated-test-strategist/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Design risk-based unit, integration, contract and E2E coverage that verifies behavior instead of implementation details."
+    },
+    {
+      "id": "ci-pipeline-engineer",
+      "path": "skills-it/skills/ci-pipeline-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "release-devops",
+      "gate": "8",
+      "requires": [],
+      "trigger": "Build reproducible GitHub Actions or GitLab CI pipelines with least privilege, caches and release gates."
+    },
+    {
+      "id": "safe-shell-engineer",
+      "path": "skills-it/skills/safe-shell-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Write portable shell automation with safe quoting, error handling, dry runs and repeatable verification."
+    },
+    {
+      "id": "developer-experience-engineer",
+      "path": "skills-it/skills/developer-experience-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Reduce developer setup friction with deterministic tooling, version pinning and measurable feedback loops."
     }
   ],
   "files_sha256": {
     "skills-it/skills/archify/SKILL.md": "be97f1d8e0ea70ce3b1352289ece11e584747714e3c826fe8823acb9da75aed2",
     "skills-it/skills/archify/references/upstream.md": "428b4838e4eafe5b85f9370aae01a517ad6addc1a42286a8fdbbe80ce618d9fe",
     "skills-it/skills/archify/scripts/bootstrap_archify.py": "6658dbace34905a99bb1f3b34eff947b6b1a79f668c3d6c1740fe273133e0e43",
+    "skills-it/skills/automated-test-strategist/SKILL.md": "6b4b63c5ee8449f57ce96dc3e42cc84c790980908780129a4fb3f991420ff56b",
+    "skills-it/skills/automated-test-strategist/references/SOURCE-LOCK.json": "80ca12e456e6263db105c8276c2ff93b66d430b06b19db73c7aa7a4a9a0fadc8",
+    "skills-it/skills/automated-test-strategist/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/ci-pipeline-engineer/SKILL.md": "6549891e2f65a642ae1d5246526235282db8c13b9b9cf3c07a14f8d126b84b9c",
+    "skills-it/skills/ci-pipeline-engineer/references/SOURCE-LOCK.json": "28f6ee1892fd8516a31e525fb5ce619df468360953eb935316dd7d7e607eb88c",
+    "skills-it/skills/ci-pipeline-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/clean-refactoring-engineer/SKILL.md": "2530382f1319b18498e0bb863cadabfc22310489330d1b5ae7cd3898deefc923",
+    "skills-it/skills/clean-refactoring-engineer/references/SOURCE-LOCK.json": "b5e6ef5caaccafba9eca01a00cbe7d61e7121147bd53a1932d35cc4369f57a8e",
+    "skills-it/skills/clean-refactoring-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/developer-experience-engineer/SKILL.md": "fc3718fc35e0ef423fcd5a05e6798484b8771fb900c3d365b58bccd621d398a7",
+    "skills-it/skills/developer-experience-engineer/references/SOURCE-LOCK.json": "83f681f3c6d7d3d8bbcaa3cf1a7e90cba776ef7ea88172cf3b499fb382858c8d",
+    "skills-it/skills/developer-experience-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/graphify-codebase/SKILL.md": "89d908723a5e891f7a54f977aeaca519d7004f00df9b23f7d00019d07c1bea42",
     "skills-it/skills/karpathy-guidelines/SKILL.md": "d600ffcea1d0a73780bd441e9ed534240dbb0012ad7a9b45159cfa564c9d0dfd",
     "skills-it/skills/karpathy-guidelines/references/SOURCE.md": "004dc728769f9f2c99075a7516f005b70316eb1f3b4cafecdfcd962542a2dc32",
     "skills-it/skills/karpathy-guidelines/references/upstream-SKILL.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
-    "skills-it/skills/meta-developer-platform/SKILL.md": "ac714dbba5a2b646df3c83797b346224acc3a0f0e1ebe904f653b66645cd63cd"
+    "skills-it/skills/meta-developer-platform/SKILL.md": "ac714dbba5a2b646df3c83797b346224acc3a0f0e1ebe904f653b66645cd63cd",
+    "skills-it/skills/repository-topology-engineer/SKILL.md": "c53c3d31b99a15379e12e05d8acc387b87ad7e49f7d2f19d3861fcaa21206e36",
+    "skills-it/skills/repository-topology-engineer/references/SOURCE-LOCK.json": "fd867651683759fa6fa6451fffe2c190ebce8e5817b32f6d2792e82511307142",
+    "skills-it/skills/repository-topology-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/safe-shell-engineer/SKILL.md": "65704657c8c953165417d564a813a0ab27ad9f35c7599f15ea7283760652bfe3",
+    "skills-it/skills/safe-shell-engineer/references/SOURCE-LOCK.json": "1f99b8325ac88c0f310d01250001fe9a4e5f38cfda10e733936b02a2db2829ee",
+    "skills-it/skills/safe-shell-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525"
   },
   "upstream_sources": [
     {
