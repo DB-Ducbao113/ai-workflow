@@ -47,7 +47,7 @@ The installer pins a reviewed Git commit, checks every specialist file against S
 
 ## Architecture
 
-<p align="center"><img src="assets/readme/architecture/main.png" alt="AI Workflow architecture: intake and specification, orchestration, scoped implementation, independent review and controlled release; lower layers for governance, pinned specialist packs and evidence" width="100%" /></p>
+<p align="center"><picture><source media="(max-width: 780px)" srcset="assets/readme/architecture-mobile/main.png" /><img src="assets/readme/architecture/main.png" alt="AI Workflow architecture: intake and specification, orchestration, scoped implementation, independent review and controlled release; lower layers for governance, pinned specialist packs and evidence" width="100%" /></picture></p>
 
 **System view.** The image is a designed architecture schematic, not a runtime screenshot. The exact role ownership, loops and gates remain in the editable flow below.
 

@@ -27,11 +27,10 @@ HEADERS = {
         (["**Specialist**", "**Focus**", "**Primary gate**"], [":---", ":---", ":---"]),
     ],
 }
-IMAGE_ARROWS = {
-    "main": 5, "3d": 0, "ai-research": 0, "backend-data": 1,
-    "cloud": 4, "design-media": 3, "dev": 4, "hackathon": 3,
-    "mobile": 0, "security": 0, "web": 0,
-}
+IMAGE_NAMES = (
+    "main", "3d", "ai-research", "backend-data", "cloud",
+    "design-media", "dev", "hackathon", "mobile", "security", "web",
+)
 
 
 def row_cells(line: str) -> list[str]:
@@ -84,6 +83,9 @@ def validate_markdown(text: str, name: str, manifest: dict | None = None) -> int
         raise ValueError(f"{name}: old product brand remains in README")
     if name == "main":
         path = 'src="assets/readme/architecture/main.png"'
+        responsive = 'srcset="assets/readme/architecture-mobile/main.png"'
+        if responsive not in text:
+            raise ValueError("main: responsive V6 mobile architecture missing")
     else:
         path = ('src="https://raw.githubusercontent.com/DB-Ducbao113/'
                 f'ai-workflow/main/assets/readme/architecture/{name}.png"')
@@ -153,52 +155,70 @@ def source_at(commit: str, path: str) -> str:
     return p.stdout
 
 
+def image_digest(path: Path, dims: tuple[int, int]) -> str:
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError(f"invalid PNG: {path}")
+    if struct.unpack(">II", data[16:24]) != dims or data[25] != 2:
+        raise ValueError(f"wrong V6 image dimensions or RGB mode: {path}")
+    return hashlib.sha256(data).hexdigest()
+
+
+def optical_center(errors: list[float], limit: float) -> None:
+    if len(errors) != 2 or any(not isinstance(x, (int, float)) or abs(x) > limit for x in errors):
+        raise ValueError("V6 subject or stage glyph exceeds optical alignment tolerance")
+
+
 def validate_assets() -> int:
-    obj = json.loads((ROOT / "assets/readme/visual-audit.json").read_text())
-    if obj.get("schema") != "aco-readme-visuals/v1":
-        raise ValueError("visual audit schema missing")
-    images = obj["assets"]
-    if set(images) != set(IMAGE_ARROWS):
-        raise ValueError("not all eleven README artworks have review records")
-    hashes = set()
-    for name, expected in IMAGE_ARROWS.items():
-        path = ROOT / "assets/readme" / (name + ".png")
-        data = path.read_bytes()
-        if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
-            raise ValueError(f"{name}: invalid PNG file")
-        width, height = struct.unpack(">II", data[16:24])
-        if (width, height) != (1600, 540) or data[25] != 2:
-            raise ValueError(f"{name}: wrong 1600x540 RGB export specification")
-        digest = hashlib.sha256(data).hexdigest()
-        if digest in hashes or digest != images[name]["sha256"]:
-            raise ValueError(f"{name}: duplicate image or unreviewed binary change")
-        hashes.add(digest)
-        arrows = images[name]["arrows"]
-        if len(arrows) != expected:
-            raise ValueError(f"{name}: directed arrow inventory mismatch")
-        for e in arrows:
-            if set(e) != {"start", "tip", "head", "width"}:
-                raise ValueError(f"{name}: incomplete arrow geometry record")
-            x0, y0 = e["start"]
-            x1, y1 = e["tip"]
-            if not (0 < x0 < 1600 and 0 < x1 < 1600 and
-                    0 < y0 < 540 and 0 < y1 < 540):
-                raise ValueError(f"{name}: arrow geometry outside canvas")
-            if e["head"] not in (6, 9, 10) or e["width"] not in (2, 3):
-                raise ValueError(f"{name}: arrowhead/stroke style changed")
-            if ((x1-x0)**2+(y1-y0)**2)**0.5 < e["head"] + 2:
-                raise ValueError(f"{name}: arrow too short for the documented head")
-    return len(images)
+    audit = json.loads((ROOT / "assets/readme/visual-audit.json").read_text())
+    if audit.get("schema") != "ai-workflow-readme-v6/v1":
+        raise ValueError("V6 banner audit schema missing")
+    images = audit["assets"]
+    if set(images) != set(IMAGE_NAMES):
+        raise ValueError("not all eleven V6 banner artworks are audited")
+    seen = set()
+    for name, meta in images.items():
+        sha = image_digest(ROOT / "assets/readme" / (name + ".png"), (1600, 540))
+        if sha != meta.get("sha256") or sha in seen:
+            raise ValueError(f"{name}: unreviewed or duplicated V6 banner image")
+        if (meta.get("width"), meta.get("height")) != (1600, 540):
+            raise ValueError(f"{name}: banner metadata dimensions incorrect")
+        optical_center(meta["motif_optical_error"], 2)
+        seen.add(sha)
+    return len(seen)
+
+
+def verify_arrow(arrow: dict, cards: list, index: int, direction: str, dims: tuple[int, int]) -> None:
+    if (arrow.get("from"), arrow.get("to"), arrow.get("direction")) != (index, index + 1, direction):
+        raise ValueError("V6 arrow breaks the stage order or semantic direction")
+    if (arrow.get("stroke"), arrow.get("head")) not in {(13, 21), (9, 17)}:
+        raise ValueError("V6 arrow width or head does not match the reviewed system")
+    points = [arrow[k] for k in ("start", "c1", "c2", "tip")]
+    if any(len(x) != 2 or not (0 < x[0] < dims[0] and 0 < x[1] < dims[1]) for x in points):
+        raise ValueError("V6 arrow or control point extends beyond image")
+    a, b, c, d = points
+    for step in range(61):
+        t = step / 60
+        u = 1 - t
+        x = u**3*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t**3*d[0]
+        y = u**3*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t**3*d[1]
+        if any(rect[0]-5 <= x <= rect[2]+5 and rect[1]-5 <= y <= rect[3]+5 for rect in cards):
+            raise ValueError("V6 arrow collides with an architecture card")
+    if direction == "right" and d[0] <= a[0]:
+        raise ValueError("V6 right arrow points backwards")
+    if direction == "left" and d[0] >= a[0]:
+        raise ValueError("V6 left arrow points backwards")
+    if direction == "down" and d[1] <= a[1]:
+        raise ValueError("V6 down arrow points backwards")
 
 
 def validate_architecture_assets() -> int:
-    """Validate eleven source-backed architecture schematics without Pillow."""
+    """Validate V6 desktop and mobile schematics against source geometry and checksums."""
     audit = json.loads((ROOT / "assets/readme/architecture-audit.json").read_text())
-    if audit.get("schema") != "ai-workflow-architecture/v1":
+    if audit.get("schema") != "ai-workflow-architecture/v2":
         raise ValueError("architecture audit missing")
-    images = audit.get("images", {})
-    if set(images) != set(IMAGE_ARROWS):
-        raise ValueError("expected eleven architecture diagram images")
+    if set(audit.get("images", {})) != set(IMAGE_NAMES) or set(audit.get("mobile_images", {})) != set(IMAGE_NAMES):
+        raise ValueError("expected eleven V6 desktop and mobile architecture images")
     tree = ast.parse((ROOT / "scripts/render-readme-architecture.py").read_text())
     definitions = [node.value for node in tree.body
                    if isinstance(node, ast.Assign) and
@@ -206,29 +226,36 @@ def validate_architecture_assets() -> int:
     if len(definitions) != 1:
         raise ValueError("architecture templates not reproducibly declared")
     templates = ast.literal_eval(definitions[0])
-    if set(templates) != set(images):
+    if set(templates) != set(IMAGE_NAMES):
         raise ValueError("renderer and architecture inventory disagree")
     hashes = set()
-    for name, meta in images.items():
-        data = (ROOT / "assets/readme/architecture" / (name + ".png")).read_bytes()
-        if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
-            raise ValueError(f"{name}: invalid architecture PNG")
-        width, height = struct.unpack(">II", data[16:24])
-        if (width, height) != (1920, 960) or data[25] != 2:
-            raise ValueError(f"{name}: wrong architecture image dimensions/color")
-        digest = hashlib.sha256(data).hexdigest()
-        if digest != meta.get("sha256") or digest in hashes:
-            raise ValueError(f"{name}: unreviewed or duplicate architecture artwork")
-        hashes.add(digest)
-        title, accent, subtitle, stages, controls = templates[name]
-        if len(stages) != 4 or len(controls) != 3 or \
-                meta.get("stages") != 4 or meta.get("control_layers") != 3:
-            raise ValueError(f"{name}: architecture dashboard layout mismatch")
-        if not title or not accent or not subtitle or \
-                not all(all(isinstance(field, str) and field for field in item)
-                        for item in stages + controls):
-            raise ValueError(f"{name}: architecture content incomplete")
-    return len(images)
+    for mode, folder, dims, directions in (
+        ("images", "architecture", (1920, 960), ("right", "down", "left")),
+        ("mobile_images", "architecture-mobile", (900, 1920), ("down", "down", "down")),
+    ):
+        for name, meta in audit[mode].items():
+            sha = image_digest(ROOT / "assets/readme" / folder / (name + ".png"), dims)
+            if sha != meta.get("sha256") or sha in hashes:
+                raise ValueError(f"{name}: unreviewed or duplicated V6 {folder} artwork")
+            hashes.add(sha)
+            if ((meta.get("width"), meta.get("height")) != dims or
+                    (meta.get("stages"), meta.get("control_layers")) != (4, 3) or
+                    len(meta.get("stage_cards", [])) != 4 or
+                    len(meta.get("arrows", [])) != 3 or
+                    len(meta.get("stage_icon_errors", [])) != 4):
+                raise ValueError(f"{name}: V6 {folder} structural metadata mismatch")
+            title, accent, subtitle, stages, controls = templates[name]
+            if (not title or not accent or not subtitle or len(stages) != 4 or len(controls) != 3 or
+                    not all(all(isinstance(field, str) and field for field in row) for row in stages + controls)):
+                raise ValueError(f"{name}: architecture content incomplete")
+            for error in meta["stage_icon_errors"]:
+                optical_center(error, 1.5)
+            if mode == "images":
+                optical_center(meta["motif_optical_error"], 2)
+            cards = meta["stage_cards"]
+            for i, direction in enumerate(directions, 1):
+                verify_arrow(meta["arrows"][i-1], cards, i, direction, dims)
+    return len(audit["images"])
 
 
 def main() -> int:
@@ -262,7 +289,7 @@ def main() -> int:
         if f"SPECIALISTS-{expected_skills}-" not in (ROOT / "README.md").read_text():
             raise ValueError("main README specialist count badge differs from catalog")
         print("README VISUALS: PASS — 34 tables, 11 directed diagrams, "
-              f"{n_skills} skill links, 11 branded banners and 11 reviewed architecture dashboards")
+              f"{n_skills} skill links, 11 V6 banners, 11 desktop diagrams and 11 mobile diagrams")
     except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
         print("README VISUALS: FAIL —", exc, file=sys.stderr)
         return 1

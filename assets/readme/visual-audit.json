@@ -1,307 +1,116 @@
 {
-  "schema": "aco-readme-visuals/v1",
-  "review": "full-size frame and contact-sheet manually inspected; this is not user aesthetic approval",
+  "schema": "ai-workflow-readme-v6/v1",
+  "review": "V6 unified graphic system: foreground optical centers, 11 categories, authored source retained",
   "assets": {
     "main": {
-      "sha256": "5d84802e497787033bad0aebb9cb6ed2e1b23270db1bdef9f7f05a11660b1fed",
-      "arrows": [
-        {
-          "start": [
-            866,
-            186
-          ],
-          "tip": [
-            879,
-            186
-          ],
-          "head": 6,
-          "width": 2
-        },
-        {
-          "start": [
-            990,
-            186
-          ],
-          "tip": [
-            1003,
-            186
-          ],
-          "head": 6,
-          "width": 2
-        },
-        {
-          "start": [
-            1114,
-            186
-          ],
-          "tip": [
-            1127,
-            186
-          ],
-          "head": 6,
-          "width": 2
-        },
-        {
-          "start": [
-            1238,
-            186
-          ],
-          "tip": [
-            1251,
-            186
-          ],
-          "head": 6,
-          "width": 2
-        },
-        {
-          "start": [
-            1362,
-            186
-          ],
-          "tip": [
-            1375,
-            186
-          ],
-          "head": 6,
-          "width": 2
-        }
+      "sha256": "ee4959d4c5c1dad559d1844b43116c3726ecf829bc478c2fda37245310876d40",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        -0.45231875163949553,
+        -0.7339349841419107
       ],
-      "scope": "orchestrator stages; five task arrows"
+      "source": "V6 unified paper-layer layout"
     },
     "3d": {
-      "sha256": "abf2cf6435a0155b770cf10947264e40b2c2c3c87f1a08587512c1902183a158",
-      "arrows": [],
-      "scope": "original Blender-rendered character, environment and terrain; static viewport, no arrows"
+      "sha256": "51308a0650066ec9afae269000cfb9c0f18c9060559ae726054672672f2aafc5",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.0,
+        -0.3237791393598286
+      ],
+      "source": "V6 unified paper-layer layout"
     },
     "ai-research": {
-      "sha256": "68a3dbd64a10b70cac114045bdb54c2bc13830749f1b65cd12da18068273e3ec",
-      "arrows": [],
-      "scope": "model comparison plot, not a process flow; no arrows"
+      "sha256": "a6cb0609ff34c2941629ab993842bb2a4d93839e57cc8b46d2dd1639eb854495",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.3511043388352846,
+        -0.631751420533476
+      ],
+      "source": "V6 unified paper-layer layout"
     },
     "backend-data": {
-      "sha256": "6569781884b9b35e791d660129d07d22ce3c32f7fdd1da32cac96be145b254c4",
-      "arrows": [
-        {
-          "start": [
-            1323,
-            266
-          ],
-          "tip": [
-            1323,
-            312
-          ],
-          "head": 10,
-          "width": 3
-        }
+      "sha256": "614467349ee0ff7c2644a4e4ab263e756fea1ff9fcf50dd83e3d595550ee5add",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.0,
+        -0.639703833687804
       ],
-      "scope": "FK reference from WORKOUT.athlete_id to ATHLETE.id"
+      "source": "V6 unified paper-layer layout"
     },
     "cloud": {
-      "sha256": "b2a2137222cda6be977baad7de641fa03fff59d8f89d70dcb250a7b41cae2624",
-      "arrows": [
-        {
-          "start": [
-            933,
-            222
-          ],
-          "tip": [
-            981,
-            222
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1147,
-            222
-          ],
-          "tip": [
-            1176,
-            222
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1342,
-            222
-          ],
-          "tip": [
-            1374,
-            222
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1064,
-            278
-          ],
-          "tip": [
-            1064,
-            328
-          ],
-          "head": 10,
-          "width": 3
-        }
+      "sha256": "62017b6ddf0a6b68540eb6fc65bd74cc6a664caff9b6a5cfcb4235a3ee57d66d",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        -0.38270424946017556,
+        -0.15663845452792202
       ],
-      "scope": "three request edges and one API to observability edge"
+      "source": "V6 unified paper-layer layout"
     },
     "design-media": {
-      "sha256": "fe95f653b50ef606915f077cee054a7d987aef774085fd93917ae748ae9757a4",
-      "arrows": [
-        {
-          "start": [
-            1005,
-            211
-          ],
-          "tip": [
-            1017,
-            211
-          ],
-          "head": 6,
-          "width": 2
-        },
-        {
-          "start": [
-            1263,
-            211
-          ],
-          "tip": [
-            1275,
-            211
-          ],
-          "head": 6,
-          "width": 2
-        },
-        {
-          "start": [
-            1389,
-            323
-          ],
-          "tip": [
-            1496,
-            323
-          ],
-          "head": 9,
-          "width": 2
-        }
+      "sha256": "c561dc06160ee7ad0aeae710d106c2130b0165488f16fe72a1d27c54c9ed2603",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        -0.2530548228628504,
+        -0.27313906319653825
       ],
-      "scope": "two storyboard-order arrows and one forward-time arrow"
+      "source": "V6 unified paper-layer layout"
     },
     "dev": {
-      "sha256": "c746f3a29df8a4b711abf4d071e25cd86f799b275d6c0e875859df7c8ba0e230",
-      "arrows": [
-        {
-          "start": [
-            1335,
-            233
-          ],
-          "tip": [
-            1283,
-            267
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1391,
-            233
-          ],
-          "tip": [
-            1433,
-            267
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1283,
-            320
-          ],
-          "tip": [
-            1340,
-            338
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1435,
-            320
-          ],
-          "tip": [
-            1383,
-            338
-          ],
-          "head": 9,
-          "width": 3
-        }
+      "sha256": "c9b27776dabcf1c487c0709f3ef81b59144d84c1a7cd9ca12679d5522b7cd806",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.05030150052721183,
+        -0.2755248639369938
       ],
-      "scope": "four directed dependency path edges, node-border clearances"
+      "source": "V6 unified paper-layer layout"
     },
     "hackathon": {
-      "sha256": "4529b4820c8039d95453a3be25c6d0b23330b65f311ce450dd8b78f226791036",
-      "arrows": [
-        {
-          "start": [
-            928,
-            160
-          ],
-          "tip": [
-            953,
-            160
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1111,
-            160
-          ],
-          "tip": [
-            1136,
-            160
-          ],
-          "head": 9,
-          "width": 3
-        },
-        {
-          "start": [
-            1294,
-            160
-          ],
-          "tip": [
-            1319,
-            160
-          ],
-          "head": 9,
-          "width": 3
-        }
+      "sha256": "c035d1b59d5ae1d4436307d8246de1433a442cd49a900df5064363514f6e58b1",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.0,
+        -0.582096032931986
       ],
-      "scope": "three schedule progress arrows"
+      "source": "V6 unified paper-layer layout"
     },
     "mobile": {
-      "sha256": "afbf5b47c76092f2efdfb776a5d5357aebb7d0114aeac7b7902baae6365b26b1",
-      "arrows": [],
-      "scope": "two native app mockup screens, no arrows"
+      "sha256": "9ba5d6ae23b671925f173808c11d09b1e2bad4d7b732ea332f9cbb0716f81486",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        -0.4576303476180783,
+        -0.40785976582736794
+      ],
+      "source": "V6 unified paper-layer layout"
     },
     "security": {
-      "sha256": "d90fc97d8e21293404ec79630778d519f045de860f17eab2b3156bcfe48063fd",
-      "arrows": [],
-      "scope": "findings and boundaries, no implied direction"
+      "sha256": "949b75bdf7e3956f9cf0dd152545c776540da832d9235c396483d64cb5ca8b0f",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        -0.0036991109523114574,
+        -0.018933423008775208
+      ],
+      "source": "V6 unified paper-layer layout"
     },
     "web": {
-      "sha256": "ef19c33d8ad7f3a1ee2326fc0b28cc454967a983a2810f0682dc7308023d1b7e",
-      "arrows": [],
-      "scope": "responsive browser layouts, no fabricated navigation flow"
+      "sha256": "c71b294c385ea9953f4758b3707d0d6950f87f8a60ac81f5fd2827759ca2394a",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.0,
+        -0.878997742072329
+      ],
+      "source": "V6 unified paper-layer layout"
     }
   }
 }

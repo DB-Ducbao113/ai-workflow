@@ -22,6 +22,23 @@ class ReadmeVisualRegressionTests(unittest.TestCase):
     def test_main_all_four_tables_and_decision_edges(self):
         self.assertEqual(VISUAL.validate_markdown(self.core, "main"), 4)
 
+    def test_v6_mobile_source_is_required(self):
+        broken = self.core.replace(
+            'srcset="assets/readme/architecture-mobile/main.png"',
+            'srcset="assets/readme/architecture/main.png"', 1,
+        )
+        self.assertNotEqual(broken, self.core)
+        with self.assertRaisesRegex(ValueError, "responsive V6 mobile architecture"):
+            VISUAL.validate_markdown(broken, "main")
+
+    def test_backwards_bezier_arrow_rejected(self):
+        sample = {
+            "from": 1, "to": 2, "direction": "left", "stroke": 13, "head": 21,
+            "start": [30, 100], "c1": [60, 95], "c2": [75, 110], "tip": [90, 100],
+        }
+        with self.assertRaisesRegex(ValueError, "backwards"):
+            VISUAL.verify_arrow(sample, [], 1, "left", (200, 200))
+
     def test_missing_table_body_after_separator_is_rejected(self):
         broken = self.core.replace(
             "| :--- | :--- |\n| **PLAN**",
