@@ -4,7 +4,7 @@
 
   <p><strong>Make intentional interfaces that hold up across devices, motion and accessibility.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web"><img src="https://img.shields.io/badge/BRANCH-packs%2Fweb-39b9d9?style=flat-square" alt="Branch packs/web" /></a> <img src="https://img.shields.io/badge/SKILLS-10-39b9d9?style=flat-square" alt="10 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web"><img src="https://img.shields.io/badge/BRANCH-packs%2Fweb-39b9d9?style=flat-square" alt="Branch packs/web" /></a> <img src="https://img.shields.io/badge/SKILLS-21-39b9d9?style=flat-square" alt="21 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**10 source specialists**, with canonical owner/gate. Select only what the task needs.
+**21 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -49,6 +49,17 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[stitch-design-integration](skills-it/skills/stitch-design-integration/SKILL.md)** | Google Stitch screen workflows and design handoff | **G3** · Design |
 | **[docusaurus-documentation](skills-it/skills/docusaurus-documentation/SKILL.md)** | Docusaurus sites, docs structure and versioning | **G5** · Build |
 | **[scrolltide-ai-studio](skills-it/skills/scrolltide-ai-studio/SKILL.md)** | Scroll animation, parallax and SVG path storytelling | **G3** · Design |
+| **[motion-transition-director](skills-it/skills/motion-transition-director/SKILL.md)** | Choose motion engines, ownership and verification per interaction | **G3** · Design |
+| **[motion-design](skills-it/skills/motion-design/SKILL.md)** | LottieFiles motion direction, timing, easing and choreography | **G3** · Design |
+| **[ui-animation](skills-it/skills/ui-animation/SKILL.md)** | Interface state transitions, shared elements and accessible feedback | **G3** · Design |
+| **[gsap-core](skills-it/skills/gsap-core/SKILL.md)** | GSAP tweens and responsive matchMedia | **G3** · Design |
+| **[gsap-timeline](skills-it/skills/gsap-timeline/SKILL.md)** | Multistep sequences and interruption | **G3** · Design |
+| **[gsap-scrolltrigger](skills-it/skills/gsap-scrolltrigger/SKILL.md)** | Scroll-driven animation and lifecycle | **G3** · Design |
+| **[gsap-plugins](skills-it/skills/gsap-plugins/SKILL.md)** | Flip and other plugin use cases | **G3** · Design |
+| **[gsap-react](skills-it/skills/gsap-react/SKILL.md)** | React-specific animation lifecycle | **G3** · Design |
+| **[gsap-frameworks](skills-it/skills/gsap-frameworks/SKILL.md)** | Integration with frontend frameworks | **G3** · Design |
+| **[gsap-performance](skills-it/skills/gsap-performance/SKILL.md)** | Animation rendering and frame budgets | **G3** · Design |
+| **[gsap-utils](skills-it/skills/gsap-utils/SKILL.md)** | Reusable GSAP helpers | **G3** · Design |
 
 ## Architecture
 
@@ -110,3 +121,9 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+## Motion specialists
+
+Eight skills from the official [GreenSock skill sources](https://github.com/greensock/gsap-skills), [LottieFiles Motion Design](https://github.com/LottieFiles/motion-design-skill), [mblode UI Animation](https://github.com/mblode/agent-skills), and the AI Workflow motion-transition director are bundled as source-only specialists. Exact upstream Git commits and license copies are retained. The verified source manifest is pinned by the core pack catalog. GSAP JavaScript runtime uses GreenSock's separate [Standard License](https://gsap.com/standard-license/); these skill documents do not install its runtime.
+
+The local Chrome pilot covered timeline progression, Flip, ScrollTrigger, 500px mobile, reduced motion and page-end scroll completion. The runtime demo and browser profiles are maintained separately from this installable source pack. Independent-agent review remained unavailable in that pilot.

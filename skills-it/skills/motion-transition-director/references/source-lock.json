@@ -1,0 +1,63 @@
+{
+  "schema": "ai-workflow-motion-research/v1",
+  "review_date": "2026-12-14",
+  "scope": "pinned upstream sources and candidates; reviewed skills are packaged as source guidance",
+  "candidates": {
+    "gsap-official": {
+      "repo": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "repository_license": "MIT",
+      "may_vendor_with_license_review": true,
+      "installed": true
+    },
+    "motion-principles": {
+      "repo": "LottieFiles/motion-design-skill",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "repository_license": "MIT",
+      "may_vendor_with_license_review": true,
+      "installed": true
+    },
+    "ui-transition-recipes": {
+      "repo": "mblode/agent-skills",
+      "commit": "33b3d82cc63d8dc0dfc6d8abab83d22551b6854a",
+      "repository_license": "MIT",
+      "may_vendor_with_license_review": true,
+      "installed": true
+    },
+    "animejs-agent": {
+      "repo": "charlesdove977/animejs-claude-skill",
+      "commit": "a9b63ffd2873832e2cb41a1f3bdd12f6ad63966a",
+      "repository_license": "MIT",
+      "may_vendor_with_license_review": true,
+      "installed": false
+    },
+    "rive-animator": {
+      "repo": "obeskay/rive-animator-skill",
+      "commit": "28033b7e0bd79b887db8223bb4570ac53b36dc48",
+      "repository_license": "MIT",
+      "may_vendor_with_license_review": true,
+      "installed": false
+    },
+    "motion-adapter-audit": {
+      "repo": "ANVEAI/motion-pack",
+      "commit": "33f36b3f1a3c69a12352cf2a55e29b446cfeb991",
+      "repository_license": "MIT",
+      "may_vendor_with_license_review": true,
+      "installed": false
+    },
+    "react-motion-community": {
+      "repo": "Schoepplake/framer-motion-skill",
+      "commit": "1d984d5db13b3fe30edef3f3a5d88dba588a10b7",
+      "repository_license": null,
+      "may_vendor_with_license_review": false,
+      "installed": false
+    },
+    "motion-qa-catalog": {
+      "repo": "frankxai/awesome-motion-design-agent-skills",
+      "commit": "f34fb2581199634686df6df53e3093fc92f53b95",
+      "repository_license": "CC0-1.0",
+      "may_vendor_with_license_review": true,
+      "installed": false
+    }
+  }
+}
