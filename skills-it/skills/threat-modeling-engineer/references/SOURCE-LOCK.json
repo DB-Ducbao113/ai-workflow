@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "threat-modeling-expert",
+      "path": "skills/threat-modeling-expert/SKILL.md",
+      "sha256": "c732beeee29210cb51d6c668e3f8989cfc528287c316a5bd677b85320b98ee5e",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/threat-modeling-expert/SKILL.md"
+    },
+    {
+      "skill": "stride-analysis-patterns",
+      "path": "skills/stride-analysis-patterns/SKILL.md",
+      "sha256": "834c375e5005fdab8b672f5e7366238fece0ee286aaec913bcb16c564c83e679",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/stride-analysis-patterns/SKILL.md"
+    },
+    {
+      "skill": "attack-tree-construction",
+      "path": "skills/attack-tree-construction/SKILL.md",
+      "sha256": "3d394f1533016cdc724ce2bdfc7876bb3aeb0889f2025df2370bf64097e46099",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/attack-tree-construction/SKILL.md"
+    }
+  ]
+}

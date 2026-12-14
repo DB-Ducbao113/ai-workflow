@@ -4,7 +4,7 @@
 
   <p><strong>Protect source, review imported skills and test realistic defensive boundaries.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security"><img src="https://img.shields.io/badge/BRANCH-packs%2Fsecurity-da677f?style=flat-square" alt="Branch packs/security" /></a> <img src="https://img.shields.io/badge/SKILLS-03-da677f?style=flat-square" alt="3 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security"><img src="https://img.shields.io/badge/BRANCH-packs%2Fsecurity-da677f?style=flat-square" alt="Branch packs/security" /></a> <img src="https://img.shields.io/badge/SKILLS-07-da677f?style=flat-square" alt="7 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,13 +35,17 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**3 source specialists**, with canonical owner/gate. Select only what the task needs.
+**7 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
 | **[source-code-protection-specialist](skills-it/skills/source-code-protection-specialist/SKILL.md)** | Proprietary code, repo and CI protection | **G4** · Security |
 | **[web-asset-security-specialist](skills-it/skills/web-asset-security-specialist/SKILL.md)** | Frontend assets, sessions and CDN security | **G4** · Security |
 | **[enterprise-skill-security](skills-it/skills/enterprise-skill-security/SKILL.md)** | External skill, supply-chain and prompt-injection review | **G4** · Security |
+| **[threat-modeling-engineer](skills-it/skills/threat-modeling-engineer/SKILL.md)** | STRIDE, trust boundaries and mitigation evidence | **G4** · Security |
+| **[software-supply-chain-engineer](skills-it/skills/software-supply-chain-engineer/SKILL.md)** | Dependencies, SBOMs, SAST and provenance | **G4** · Security |
+| **[identity-secrets-engineer](skills-it/skills/identity-secrets-engineer/SKILL.md)** | Authentication, access control and secret rotation | **G4** · Security |
+| **[container-platform-security-engineer](skills-it/skills/container-platform-security-engineer/SKILL.md)** | RBAC, container hardening and policy controls | **G4** · Security |
 
 ## Architecture
 
@@ -103,3 +107,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+### Reviewed specialist additions
+
+4 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

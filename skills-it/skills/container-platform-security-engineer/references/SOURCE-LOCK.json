@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "k8s-security-policies",
+      "path": "skills/k8s-security-policies/SKILL.md",
+      "sha256": "9e68bfac8e9fe8ffa4a780165df6da113c24b2d5c36fa7447821c6b7b58ac1cf",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/k8s-security-policies/SKILL.md"
+    },
+    {
+      "skill": "service-mesh-expert",
+      "path": "skills/service-mesh-expert/SKILL.md",
+      "sha256": "c9c7cb3e99ebaa019b1fe7a0d9923c504f2fab6d9da267c988eb7b36684ba266",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/service-mesh-expert/SKILL.md"
+    },
+    {
+      "skill": "security-requirement-extraction",
+      "path": "skills/security-requirement-extraction/SKILL.md",
+      "sha256": "b45d3c0ba88ac2767f4a8a0676fa36cefa19156b4a0873aa3449fb9cf1e59260",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/security-requirement-extraction/SKILL.md"
+    }
+  ]
+}

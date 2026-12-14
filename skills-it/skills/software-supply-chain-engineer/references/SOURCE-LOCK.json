@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "security-scanning-security-dependencies",
+      "path": "skills/security-scanning-security-dependencies/SKILL.md",
+      "sha256": "c0ec51bf25bf453df39594495b3f133ffcdc986b75c7d9bee4217626024b3f92",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/security-scanning-security-dependencies/SKILL.md"
+    },
+    {
+      "skill": "security-scanning-security-sast",
+      "path": "skills/security-scanning-security-sast/SKILL.md",
+      "sha256": "19ce0511447e7c3c776ace64fb1ecb41e6a1464890f50b93775a08c0f7d1432c",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/security-scanning-security-sast/SKILL.md"
+    },
+    {
+      "skill": "dependency-management-deps-audit",
+      "path": "skills/dependency-management-deps-audit/SKILL.md",
+      "sha256": "514df90051179bb778e28884cb9c37488c901a7595ebfd6e64923ba74518f316",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/dependency-management-deps-audit/SKILL.md"
+    }
+  ]
+}

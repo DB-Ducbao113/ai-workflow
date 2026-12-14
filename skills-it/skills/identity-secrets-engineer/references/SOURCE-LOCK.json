@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "auth-implementation-patterns",
+      "path": "skills/auth-implementation-patterns/SKILL.md",
+      "sha256": "45497196cf1401af4834cbcedd9b6c1a44eccd0b9c62c00c28e4241fda985a4c",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/auth-implementation-patterns/SKILL.md"
+    },
+    {
+      "skill": "secrets-management",
+      "path": "skills/secrets-management/SKILL.md",
+      "sha256": "625efccdf864cd6630d8428d5537577b3ef987f0f8af3564253a0d08a6f9ce81",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/secrets-management/SKILL.md"
+    },
+    {
+      "skill": "mtls-configuration",
+      "path": "skills/mtls-configuration/SKILL.md",
+      "sha256": "d0a7feb66f55a771886a212b7b077859a98cd406963230d7790ca046a4d097ab",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/mtls-configuration/SKILL.md"
+    }
+  ]
+}
