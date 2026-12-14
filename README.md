@@ -4,7 +4,7 @@
 
   <p><strong>Ship responsive native-feeling screens and verify behavior on real simulators.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile"><img src="https://img.shields.io/badge/BRANCH-packs%2Fmobile-dc855e?style=flat-square" alt="Branch packs/mobile" /></a> <img src="https://img.shields.io/badge/SKILLS-07-dc855e?style=flat-square" alt="7 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile"><img src="https://img.shields.io/badge/BRANCH-packs%2Fmobile-dc855e?style=flat-square" alt="Branch packs/mobile" /></a> <img src="https://img.shields.io/badge/SKILLS-08-dc855e?style=flat-square" alt="8 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**7 source specialists**, with canonical owner/gate. Select only what the task needs.
+**8 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -46,6 +46,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[mobile-performance-engineer](skills-it/skills/mobile-performance-engineer/SKILL.md)** | Startup, memory, frame pacing, battery and thermals | **G7** · QA |
 | **[mobile-qa-engineer](skills-it/skills/mobile-qa-engineer/SKILL.md)** | Device lifecycle, permissions and end-to-end QA | **G7** · QA |
 | **[mobile-test-automation-engineer](skills-it/skills/mobile-test-automation-engineer/SKILL.md)** | Deterministic Android/iOS test harnesses | **G7** · QA |
+| **[mobile-release-quality-engineer](skills-it/skills/mobile-release-quality-engineer/SKILL.md)** | Mobile lifecycle, permissions, offline and release QA | **G7** · QA |
 
 ## Architecture
 
@@ -107,3 +108,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+### Reviewed specialist additions
+
+1 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

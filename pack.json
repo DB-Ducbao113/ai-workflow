@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-mobile",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/mobile",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
-  "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
+  "source_state": "published-verified-source",
+  "release_status": "PUBLISHED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -72,6 +72,15 @@
       "gate": "7",
       "requires": [],
       "trigger": "Build and maintain deterministic Android/iOS mobile test automation using the repository existing framework and CI. Use for harnesses, fixtures, device orchestration, traces and flaky-test diagnosis; mobile QA retains acceptance and coverage decisions."
+    },
+    {
+      "id": "mobile-release-quality-engineer",
+      "path": "skills-it/skills/mobile-release-quality-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Verify native and Flutter releases across permissions, lifecycle, device sizes, offline data and store delivery gates."
     }
   ],
   "files_sha256": {
@@ -158,6 +167,9 @@
     "skills-it/skills/mobile-performance-engineer/references/checklist.md": "2db042459d78859ef3e1ccb9961e18395bf32d668e371dfda42891fbc585d837",
     "skills-it/skills/mobile-qa-engineer/SKILL.md": "05529ff14b8bd96f4f80546e0f19273ec77f2f0eb6df31d3abb3630b8c057ac1",
     "skills-it/skills/mobile-qa-engineer/evals/evals.json": "d80cb3d5b2f7015382def479434ce221e72508b1f9019a12910c4c479b41f7d2",
+    "skills-it/skills/mobile-release-quality-engineer/SKILL.md": "6f31d8c8ed98a1aa089ca0a62efd27ad902269b51796b53469f9b155102db809",
+    "skills-it/skills/mobile-release-quality-engineer/references/SOURCE-LOCK.json": "a2ba9c46822fc4eb3f6d1968bcc334ab4a6ba2a8fcc07af9e32a52d81a8ab525",
+    "skills-it/skills/mobile-release-quality-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/mobile-test-automation-engineer/SKILL.md": "6b63f53c08e7bc30477d81da1919f583ef9d92c7423dd3e8b55f51815f6a5a7b",
     "skills-it/skills/mobile-test-automation-engineer/evals/evals.json": "eac9926a6b5bb277942c62acb2a09bcdfd7918823369e7b143dd72f6361b530c",
     "skills-it/skills/mobile-test-automation-engineer/references/checklist.md": "73d069b3eb5041a7527c5da01e13e12aa49aa3c6c34c8ba85f5d2b561998673e"

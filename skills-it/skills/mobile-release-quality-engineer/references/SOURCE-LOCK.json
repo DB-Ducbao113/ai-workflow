@@ -1,0 +1,34 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "flutter-expert",
+      "path": "skills/flutter-expert/SKILL.md",
+      "sha256": "d8605c127287e2c7ea34f042db898a72e9cae6577fb5ea26938338045e44d70e",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/flutter-expert/SKILL.md"
+    },
+    {
+      "skill": "ios-developer",
+      "path": "skills/ios-developer/SKILL.md",
+      "sha256": "c0ea4dd613038a5789d6cba0011655d4ff538eb1b23759eb793ea9b9f6f4b258",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/ios-developer/SKILL.md"
+    },
+    {
+      "skill": "mobile-security-coder",
+      "path": "skills/mobile-security-coder/SKILL.md",
+      "sha256": "0a4270c9b861c4f4527fe9af2cc50ebfc9c6d91eb8c5279cbbe1f4ac962735c6",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/mobile-security-coder/SKILL.md"
+    },
+    {
+      "skill": "react-native-architecture",
+      "path": "skills/react-native-architecture/SKILL.md",
+      "sha256": "e72edc275c885ef03f8b072373ec6bff5e01bf220cc696b399f2b260f8339ac0",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/react-native-architecture/SKILL.md"
+    }
+  ]
+}
