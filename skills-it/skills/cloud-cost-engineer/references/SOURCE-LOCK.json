@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "cost-optimization",
+      "path": "skills/cost-optimization/SKILL.md",
+      "sha256": "e535c24c12149ee1beed844b966c1f4c14615e22881c31825ef437b73d8ea6f5",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/cost-optimization/SKILL.md"
+    },
+    {
+      "skill": "database-cloud-optimization-cost-optimize",
+      "path": "skills/database-cloud-optimization-cost-optimize/SKILL.md",
+      "sha256": "9b1c417f8c35168df291d01e946c4c2841e7b4053468cef21f63b2784e87bf0d",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/database-cloud-optimization-cost-optimize/SKILL.md"
+    },
+    {
+      "skill": "hybrid-cloud-architect",
+      "path": "skills/hybrid-cloud-architect/SKILL.md",
+      "sha256": "ce0069c772ffbf343a54fbd7e6af26ec8182e9695e2b2142769601a8f99cf7ff",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/hybrid-cloud-architect/SKILL.md"
+    }
+  ]
+}

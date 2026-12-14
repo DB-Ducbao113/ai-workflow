@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "gitops-workflow",
+      "path": "skills/gitops-workflow/SKILL.md",
+      "sha256": "ec5e0e5dfb0a1824fd5b890f2819347609af27d06436543657b01ec1309e03f1",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/gitops-workflow/SKILL.md"
+    },
+    {
+      "skill": "deployment-validation-config-validate",
+      "path": "skills/deployment-validation-config-validate/SKILL.md",
+      "sha256": "28644c70c29709f6789e64bf80a27ffc6d89ae8e2a5571f521374594aaccb2ab",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/deployment-validation-config-validate/SKILL.md"
+    },
+    {
+      "skill": "helm-chart-scaffolding",
+      "path": "skills/helm-chart-scaffolding/SKILL.md",
+      "sha256": "74325cad3b1f763fbd93f3ac6c1526f1274aad1d54b9dfec85aa133f590f319b",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/helm-chart-scaffolding/SKILL.md"
+    }
+  ]
+}

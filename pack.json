@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-cloud",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/cloud",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
-  "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
+  "source_state": "published-verified-source",
+  "release_status": "PUBLISHED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -54,13 +54,97 @@
       "gate": "8",
       "requires": [],
       "trigger": "Design and verify production reliability practices: service level indicators and objectives, error budgets, observability, incident readiness, capacity, load, backups, disaster recovery and safe rollout. Use for running an operational service with reliability requirements; release-devops keeps Gate 8 authority and incident triage stays with the existing Orchestrator responders."
+    },
+    {
+      "id": "network-diagnostics-engineer",
+      "path": "skills-it/skills/network-diagnostics-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "integration-engineer",
+      "gate": "6",
+      "requires": [],
+      "trigger": "Trace DNS, Wi-Fi, routing, VPN, TLS and hybrid-cloud connectivity faults with layered evidence and reversible corrections."
+    },
+    {
+      "id": "infrastructure-as-code-engineer",
+      "path": "skills-it/skills/infrastructure-as-code-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "release-devops",
+      "gate": "8",
+      "requires": [],
+      "trigger": "Design and validate Terraform/OpenTofu modules, remote state, drift control and safe infrastructure plans."
+    },
+    {
+      "id": "kubernetes-platform-engineer",
+      "path": "skills-it/skills/kubernetes-platform-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Design Kubernetes namespaces, controllers, resource budgets, upgrades and multi-tenant platform boundaries."
+    },
+    {
+      "id": "gitops-deployment-engineer",
+      "path": "skills-it/skills/gitops-deployment-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "release-devops",
+      "gate": "8",
+      "requires": [],
+      "trigger": "Operate declarative Kubernetes releases with Argo CD or Flux, reconciliation, promotion and rollback evidence."
+    },
+    {
+      "id": "distributed-observability-engineer",
+      "path": "skills-it/skills/distributed-observability-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Design measurable logs, metrics and traces that diagnose cross-service latency and failure paths."
+    },
+    {
+      "id": "incident-slo-engineer",
+      "path": "skills-it/skills/incident-slo-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "release-devops",
+      "gate": "8",
+      "requires": [],
+      "trigger": "Define SLOs, error budgets, incident response and evidence-based postmortem recovery workflows."
+    },
+    {
+      "id": "cloud-cost-engineer",
+      "path": "skills-it/skills/cloud-cost-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Analyze cloud cost drivers and choose reversible savings without violating availability or security budgets."
     }
   ],
   "files_sha256": {
     "skills-it/skills/aws-platform-engineering/SKILL.md": "5d2317242fd82aa6551fe261ee9bbe0bc8f53daa608ce1bfc4e55cb28137f11f",
+    "skills-it/skills/cloud-cost-engineer/SKILL.md": "c10d7500a0bb3b89c21040abc543fbbffbaeaa41d99af6e569f7643c41e28730",
+    "skills-it/skills/cloud-cost-engineer/references/SOURCE-LOCK.json": "74455ef4ca73e3bdf277076ed76917dce76034a6656ecff13639c1022efcaf4f",
+    "skills-it/skills/cloud-cost-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/cloudflare-edge-engineering/SKILL.md": "224c4459a286a56b1270d51a3c457276c034ac1b615f51a6f1fe61bef585ffc3",
+    "skills-it/skills/distributed-observability-engineer/SKILL.md": "29fa88adf583ed3a389f6f561bc63f540bb25d603947289ccdac46090fe371f4",
+    "skills-it/skills/distributed-observability-engineer/references/SOURCE-LOCK.json": "a03c101b3167dbd8dfdf56d8942dcd3ef1d69c68f4cfbdf76b4f40e7f0792bbb",
+    "skills-it/skills/distributed-observability-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/gitops-deployment-engineer/SKILL.md": "548f4e6d47d11b37073acc7c36563bbde41682d75ee3b4aa8bc26714b5fa75bf",
+    "skills-it/skills/gitops-deployment-engineer/references/SOURCE-LOCK.json": "f31d821a5f510da60248f387a1f44c1cffbefaa5a30f6afef109218cac05abd5",
+    "skills-it/skills/gitops-deployment-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/google-cloud-engineering/SKILL.md": "c1fedfdc67b4e2bc9340df59db6047cee25d6ab4c1c38287eb1405c058282a59",
+    "skills-it/skills/incident-slo-engineer/SKILL.md": "885793d573247f345b97819bda95fa877c14bfa58f148d28fec57a6c96950c0e",
+    "skills-it/skills/incident-slo-engineer/references/SOURCE-LOCK.json": "9b349bbbbd798e0c6a9ee89a8c36f523c47965d42c465cacb5db8947cb049d03",
+    "skills-it/skills/incident-slo-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/infrastructure-as-code-engineer/SKILL.md": "bceba314a763aec54f24ed17c00a7b8386a1fe61752bcecd064d5fc5b8fc69ec",
+    "skills-it/skills/infrastructure-as-code-engineer/references/SOURCE-LOCK.json": "9b79ce29cb75df09bfdd267b8f1939199c542db2b22e35f80d8cf8f2e4b19a71",
+    "skills-it/skills/infrastructure-as-code-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/kubernetes-platform-engineer/SKILL.md": "87b415b41e9cf57d7b8b1e5285ad79de4976bea04db3f9c09952abb6b9736041",
+    "skills-it/skills/kubernetes-platform-engineer/references/SOURCE-LOCK.json": "820e9fcaefbdc7934a56700a620bfc5ba01a8a56e3ab437f4d06ef8be61d831c",
+    "skills-it/skills/kubernetes-platform-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/microsoft-azure-engineering/SKILL.md": "b928f5e36730d16664619a3bccb39b74fa95804343ee5a20d3e08fd85bc4ac5a",
+    "skills-it/skills/network-diagnostics-engineer/SKILL.md": "d0e600562f6960cffcbb1b5917259a3385e1e4a444f2e067a28e787c8e7434ad",
+    "skills-it/skills/network-diagnostics-engineer/references/SOURCE-LOCK.json": "2958c892a8dccd64fff48affc417e462ef6a87ef7df4a46405c59873f5b96d2e",
+    "skills-it/skills/network-diagnostics-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/site-reliability-engineer/SKILL.md": "5db2a0c61155c4c274fb236eca1501331c050f73e0c21d7b4993b2e8e0b43ad1"
   }
 }

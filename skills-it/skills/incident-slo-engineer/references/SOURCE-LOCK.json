@@ -1,0 +1,34 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "slo-implementation",
+      "path": "skills/slo-implementation/SKILL.md",
+      "sha256": "45cf95dbfda03ff37203f7c842024f8342d3ce3c841959436990d8fe1bee6e06",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/slo-implementation/SKILL.md"
+    },
+    {
+      "skill": "incident-response-incident-response",
+      "path": "skills/incident-response-incident-response/SKILL.md",
+      "sha256": "17b4d6c05ebfa3468811622318bcd06a91438a57baf2873d3e9160f873202b7b",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/incident-response-incident-response/SKILL.md"
+    },
+    {
+      "skill": "on-call-handoff-patterns",
+      "path": "skills/on-call-handoff-patterns/SKILL.md",
+      "sha256": "9d3082a5eeac0618658f497c0956fb7b52108e238e4e3f4442c4716a0b415ed8",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/on-call-handoff-patterns/SKILL.md"
+    },
+    {
+      "skill": "postmortem-writing",
+      "path": "skills/postmortem-writing/SKILL.md",
+      "sha256": "994d1c5213c6ab42355f244fa4e48e3d087e0a62a67650b10d0391efcbc81e18",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/postmortem-writing/SKILL.md"
+    }
+  ]
+}

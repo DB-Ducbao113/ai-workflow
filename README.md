@@ -4,7 +4,7 @@
 
   <p><strong>Deploy with least privilege, measure what matters, and plan for failure.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/cloud"><img src="https://img.shields.io/badge/BRANCH-packs%2Fcloud-628fe6?style=flat-square" alt="Branch packs/cloud" /></a> <img src="https://img.shields.io/badge/SKILLS-05-628fe6?style=flat-square" alt="5 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/cloud"><img src="https://img.shields.io/badge/BRANCH-packs%2Fcloud-628fe6?style=flat-square" alt="Branch packs/cloud" /></a> <img src="https://img.shields.io/badge/SKILLS-12-628fe6?style=flat-square" alt="12 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**5 source specialists**, with canonical owner/gate. Select only what the task needs.
+**12 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -44,6 +44,13 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[aws-platform-engineering](skills-it/skills/aws-platform-engineering/SKILL.md)** | AWS application services and security boundaries | **G5** · Build |
 | **[cloudflare-edge-engineering](skills-it/skills/cloudflare-edge-engineering/SKILL.md)** | Workers, Durable Objects, D1/R2 and edge APIs | **G5** · Build |
 | **[site-reliability-engineer](skills-it/skills/site-reliability-engineer/SKILL.md)** | SLOs, observability, incidents, capacity and rollback | **G8** · Release |
+| **[network-diagnostics-engineer](skills-it/skills/network-diagnostics-engineer/SKILL.md)** | DNS, DHCP, Wi-Fi, VPN and TLS fault isolation | **G6** · Integration |
+| **[infrastructure-as-code-engineer](skills-it/skills/infrastructure-as-code-engineer/SKILL.md)** | Terraform/OpenTofu state, drift and plans | **G8** · Release |
+| **[kubernetes-platform-engineer](skills-it/skills/kubernetes-platform-engineer/SKILL.md)** | Kubernetes workloads, multi-tenancy and capacity | **G2** · Architecture |
+| **[gitops-deployment-engineer](skills-it/skills/gitops-deployment-engineer/SKILL.md)** | Declarative reconciliation, promotion and rollback | **G8** · Release |
+| **[distributed-observability-engineer](skills-it/skills/distributed-observability-engineer/SKILL.md)** | Cross-service tracing, SLI metrics and alerting | **G7** · QA |
+| **[incident-slo-engineer](skills-it/skills/incident-slo-engineer/SKILL.md)** | SLOs, error budgets, recovery and postmortems | **G8** · Release |
+| **[cloud-cost-engineer](skills-it/skills/cloud-cost-engineer/SKILL.md)** | Cloud spend, demand and saving guardrails | **G2** · Architecture |
 
 ## Architecture
 
@@ -105,3 +112,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
 
 <p align="center"><sub>AI WORKFLOW · SOURCE-ONLY SPECIALIST PACK · EVIDENCE BEFORE PASS</sub></p>
+
+### Reviewed specialist additions
+
+7 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.

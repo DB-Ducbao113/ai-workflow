@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "terraform-specialist",
+      "path": "skills/terraform-specialist/SKILL.md",
+      "sha256": "0c503aad8135828911e107a0d63aed5c5ae0d5a3ec7259ce655f30d9ca2764f2",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/terraform-specialist/SKILL.md"
+    },
+    {
+      "skill": "terraform-module-library",
+      "path": "skills/terraform-module-library/SKILL.md",
+      "sha256": "9476c1f7c29ba69f9b296d964d4f28627fdfb48c3868e19312185598c50aed30",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/terraform-module-library/SKILL.md"
+    },
+    {
+      "skill": "dependency-management-deps-audit",
+      "path": "skills/dependency-management-deps-audit/SKILL.md",
+      "sha256": "514df90051179bb778e28884cb9c37488c901a7595ebfd6e64923ba74518f316",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/dependency-management-deps-audit/SKILL.md"
+    }
+  ]
+}

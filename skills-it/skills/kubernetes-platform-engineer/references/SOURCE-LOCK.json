@@ -1,0 +1,28 @@
+{
+  "provenance_schema": 1,
+  "adaptation": "Original procedure authored for AI Workflow, using upstream source topics as references; not verbatim re-hosted.",
+  "upstream_repository": "https://github.com/rmyndharis/antigravity-skills",
+  "upstream_commit": "d6dfedefb4b137ed2b06ac17dda7c22e66182ab7",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2024 Seth Hobson; Copyright (c) 2026 Yudhi Armyndharis",
+  "sources": [
+    {
+      "skill": "kubernetes-architect",
+      "path": "skills/kubernetes-architect/SKILL.md",
+      "sha256": "66461728576a03e7c1c88a6dc884c5869e99a861a4886763542a7c90e80ba10d",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/kubernetes-architect/SKILL.md"
+    },
+    {
+      "skill": "k8s-manifest-generator",
+      "path": "skills/k8s-manifest-generator/SKILL.md",
+      "sha256": "800b6f9e9f2696464b16b9c7b33e812701a806f93b39890a892878b73836a022",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/k8s-manifest-generator/SKILL.md"
+    },
+    {
+      "skill": "helm-chart-scaffolding",
+      "path": "skills/helm-chart-scaffolding/SKILL.md",
+      "sha256": "74325cad3b1f763fbd93f3ac6c1526f1274aad1d54b9dfec85aa133f590f319b",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/d6dfedefb4b137ed2b06ac17dda7c22e66182ab7/skills/helm-chart-scaffolding/SKILL.md"
+    }
+  ]
+}
