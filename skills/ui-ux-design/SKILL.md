@@ -51,7 +51,7 @@ Non-negotiable principles:
 | Input | Received from | If missing |
 |---|---|---|
 | Approved spec (scope, out of scope, success criteria) | Gate 0 — `00-spec-and-routing.md` | Stop; send back to the Orchestrator |
-| User stories + Acceptance Criteria | Gate 1 — `01-ba.md` | Stop; send back to the BA |
+| User stories + Acceptance Criteria | Gate 1 or approved condensed BA | Use the documented Gate 0 substitute when BA is skipped; return only genuinely missing acceptance criteria to the owner. |
 | FE architecture frame: layout system, shared components, what may / may not be broken | Gate 2 — `02-arch-fe.md` | **Conditional:** required when the Architect ran. When the Routing Decision skipped the Architect (prototype/demo, or FE-only with no structural change), the Gate 0 spec's UI sketch stands in as the frame — record the substitution at the top of `03-design.md` and proceed. Never deadlock a routed task over a skipped role's artifact; send back to the Architect only when the Architect ran and the file is missing |
 | Existing design system, brand, tokens, icon system | `constitution/PROJECT-PROFILE.md` + the project repo | Ask the user; never invent a new system |
 | Routing Decision confirming UI/UX is in scope for this task | Gate 0 | Do not expand the scope yourself |
@@ -65,8 +65,18 @@ Non-negotiable principles:
 in use. New design may only be created when the inventory has no equivalent.
 1.3. If the spec/BA is still ambiguous about a flow (missing steps, missing business states) → stop, write
 the questions down, and send them back to the BA/Orchestrator. Never invent a flow just to make it pretty.
+1.4. **Design IP gate (every preview):** read
+    [DESIGN-IP-PROTECTION.md](../../docs/DESIGN-IP-PROTECTION.md).
+    Classify the deliverable as private, shareable redacted or production;
+    identify its lawful project owner and protected source/assets. Every
+    demo/screenshot/prototype must show a readable owner-specific copyright
+    and no-unauthorized-copying watermark without impairing UX. Never
+    put internal source, private URLs or secrets into a shareable
+    client-facing artifact. A watermark is notice only; the security
+    engineer must review actual access and public-output contents.
 
 ### Step 2 — Research real products
+For an iPhone-specific design or research assignment, use the routed `ios-mobile-design` specialist's source catalogue, observed patterns, and iOS review checklist. Its output contributes to this gate; it does not replace the approved demo or the core design deliverable.
 2.1. Select ≥3 real, shipped products of the same product type or the same pattern (form, dashboard,
 onboarding…). Prefer products in production; concepts are only for learning a visual direction.
 2.2. For each product, capture/note: layout, information hierarchy, how it handles empty/error states,
@@ -81,6 +91,29 @@ the exact product type and the project's stack, and record the lookup results in
 3.2. If the `frontend-design` skill is available, use it to force a clear aesthetic commitment before drawing detail.
 3.3. Check whether the chosen direction conflicts with the project's brand/DS. On conflict → change the
 direction, not the brand.
+3.4. **Mandatory color-combination preflight:** read
+    [color-composition-playbook.md](references/color-composition-playbook.md)
+    and the matching role sets in
+    [color-palette-library.json](references/color-palette-library.json).
+    Select one coherent palette (or adapt the existing brand roles);
+    record background, foreground, tinted surface, primary/on-primary,
+    secondary accent/on-accent, chart and status **pairs**. Do not let the
+    generative tool choose arbitrary colors independently for each screen.
+    Run the deterministic script
+    `python3 skills/ui-ux-design/scripts/palette_system.py` to verify
+    the reference palette; any changed/project-specific token values
+    require a separate pairwise audit. The pastel treatment must not
+    displace readable text or make the primary action ambiguous.
+3.5. **Interactive color composition:** when the user requests detailed
+    palettes, draggable sliders, manual mixing, hue wheels or side-by-side
+    combinations, open the actual local
+    [Chroma Studio](color-studio/index.html) instead of presenting five
+    static HEX lists. Read its [offline instructions](color-studio/README.md).
+    Tune hue/saturation/brightness/pastel and harmony, inspect an actual
+    dashboard/UI kit/gradient preview, lock project-specific brand roles
+    and export the chosen 21-role CSS/JSON system. Treat contrast PASS
+    and visual approval as independent criteria. The studio does not
+    silently update hosted Stitch projects.
 
 ### Step 4 — Design the layout (before any detail)
 4.1. Sketch each screen's layout: content regions, hierarchy (what is seen first, what is secondary),
@@ -105,6 +138,11 @@ named following the project's conventions.
 must be compared (tables, prices).
 5.5. Color: no off-palette colors for functional UI; status colors (success/warning/error/info) follow the
 DS semantics exactly — never assign them new meanings.
+5.6. Inspect the role-pair color specimen from the
+    [composition playbook](references/color-composition-playbook.md)
+    and verify both numerical contrast and screenshot hierarchy.
+    An isolated swatch board or an AA token table alone is not proof
+    the rendered screen looks coherent or is accessible.
 
 ### Step 6 — Design all 5 states for every screen/component
 For each screen, describe or draw all five: **default, loading, empty, error, success**.
@@ -117,6 +155,13 @@ Detailed per-state specs: see `references/playbook.md`.
 ### Step 7 — Motion & responsive (if in scope)
 7.1. Motion serves only: signaling a state change, preserving spatial continuity between screens, or
 guiding attention. Keep durations short, easing natural, and respect `prefers-reduced-motion`.
+7.1a. For a stateful interface, write an explicit state-transition inventory
+     (tab navigation, filter/data change, selection, form feedback and
+     progressive disclosure). Each change either has a purposeful transition
+     with duration/easing or a documented reason to be immediate. Check
+     intermediate browser animation frames, rapid reversals and reduced
+     motion before reporting UX readiness. See
+     [the universal page UX gate](../../docs/UI-UX-EVERY-PAGE-GATE.md).
 7.2. Check performance against PROJECT-PROFILE: if the project targets weak devices, there must be a light
 option (reduced effects, optimized images, no heavy effects running continuously in the background).
 7.3. Responsive: define breakpoints per the DS; check content priority order on narrow screens — core
@@ -205,7 +250,7 @@ decisions need approval, and what is still [TBC].
   4. The 5-state notes for every screen/component.
   5. The self-audit results (heuristics + WCAG + anti-slop) and a list of anything not yet passing, with
      a plan to fix it.
-- An update to the task's `STATUS.md`: Gate 3 awaiting approval / submitted.
+- Submit Gate 3 evidence and the recorded design-direction decision to the Orchestrator for technical evaluation.
 
 Never submit "ideas in chat" instead of a file. The approver must be able to open the artifact without asking again.
 
@@ -223,6 +268,9 @@ Task: "Design the order list screen for an admin web app."
 
 ## 9. Gate Checklist
 
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
 - [ ] All inputs read (spec, BA, Architect frame, PROJECT-PROFILE) and constraints recorded at the top of the file
 - [ ] Research table has ≥3 real products, stating what was learned / not copied / why
 - [ ] Every major design decision has a basis (source, DS, or AC) — no decision justified only by "it looks nice"
@@ -238,7 +286,7 @@ Task: "Design the order list screen for an admin web app."
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
@@ -274,7 +322,7 @@ QA later uses your design as the visual reference when verifying the built UI.
 - `03-design.md` containing all 5 items listed in section 7 (research table, decisions with sources,
   viewable board/prototype, 5-state notes, self-audit results).
 - The board/prototype files themselves, in a form that opens immediately.
-- `STATUS.md` updated to show Gate 3 submitted.
+- Gate 3 submission sent to the Orchestrator.
 
 **(c) Your handoff checklist (complete before passing):**
 - [ ] Every screen in scope appears in the board/prototype AND in the 5-state notes

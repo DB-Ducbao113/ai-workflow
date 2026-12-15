@@ -253,11 +253,113 @@ def resolve(registry, requested):
     return sorted(sequence, key=lambda item: GATE_ORDER[item["gate"]])
 
 
+def verify_dispatch_plan(registry, plan):
+    """Validate a proposed one-skill/one-slot allocation, not host readiness."""
+    errors = []
+    by_id = {x["id"]: x for x in registry["skills"]}
+    prime = registry["orchestrator"]
+    if not isinstance(plan, dict):
+        return ["dispatch plan must be an object"]
+    selected = plan.get("selected")
+    assignments = plan.get("assignments")
+    substitutions = plan.get("substitutions")
+    if not isinstance(selected, list) or not all(isinstance(x, str) for x in selected):
+        return ["selected must be a list of canonical skill IDs"]
+    if not isinstance(assignments, list) or not all(isinstance(x, dict) for x in assignments):
+        return ["assignments must be a list of objects"]
+    if not isinstance(substitutions, dict):
+        return ["substitutions must be an object"]
+    chosen = set(selected)
+    if len(chosen) != len(selected):
+        errors.append("duplicate selected skill")
+    if prime in chosen:
+        errors.append("prime Orchestrator cannot have a worker slot")
+    for name in chosen - by_id.keys():
+        errors.append(f"unknown or retired selected skill: {name}")
+    required_fields = ("skill", "slot", "reason", "scope", "exclusions", "input", "output", "acceptance")
+    rows = {}
+    slots = set()
+    for row in assignments:
+        if set(row) != set(required_fields) | {"depends_on"}:
+            errors.append("assignment contains missing or unsupported fields")
+        if any(not isinstance(row.get(k), str) or not row[k].strip() for k in required_fields):
+            errors.append("assignment requires one skill, slot, reason, scope, input, output and acceptance")
+            continue
+        name, slot = row["skill"], row["slot"]
+        if name in rows:
+            errors.append(f"duplicate assignment for skill: {name}")
+        if slot in slots:
+            errors.append(f"duplicate worker slot: {slot}")
+        rows[name] = row
+        slots.add(slot)
+        deps = row.get("depends_on")
+        if not isinstance(deps, list) or not all(isinstance(d, str) for d in deps):
+            errors.append(f"invalid dependencies: {name}")
+        elif len(deps) != len(set(deps)) or set(deps) - chosen:
+            errors.append(f"duplicate or unselected dependency: {name}")
+    for name in sorted(chosen - rows.keys()):
+        errors.append(f"missing assignment: {name}")
+    for name in sorted(rows.keys() - chosen):
+        errors.append(f"unselected assignment: {name}")
+    needed = set()
+    for name in chosen & by_id.keys():
+        item = by_id[name]
+        owner = item["owner"]
+        if owner not in {prime, name} and owner not in chosen:
+            needed.add(owner)
+        for dep in item["requires"]:
+            if dep not in chosen:
+                needed.add(dep)
+            elif name in rows and isinstance(rows[name].get("depends_on"), list) and dep not in rows[name]["depends_on"]:
+                errors.append(f"missing declared dependency edge: {name} -> {dep}")
+    for name in sorted(needed - substitutions.keys()):
+        errors.append(f"missing owner or prerequisite disposition: {name}")
+    for name, evidence in substitutions.items():
+        if name not in needed or name in chosen:
+            errors.append(f"unnecessary or contradictory substitution: {name}")
+        if not isinstance(evidence, dict) or any(
+            not isinstance(evidence.get(k), str) or not evidence[k].strip()
+            for k in ("evidence", "reason")
+        ):
+            errors.append(f"substitution requires evidence and reason: {name}")
+    visiting, done = set(), set()
+    def visit(name):
+        if name in visiting:
+            errors.append(f"dispatch dependency cycle: {name}")
+            return
+        if name in done or name not in rows:
+            return
+        visiting.add(name)
+        deps = rows[name].get("depends_on")
+        if isinstance(deps, list):
+            for dep in deps:
+                if isinstance(dep, str):
+                    visit(dep)
+        visiting.remove(name)
+        done.add(name)
+    for name in rows:
+        visit(name)
+    return errors
+
+
+def verify_dispatch_target(plan, skill, slot):
+    """Check the exact proposed host dispatch against a validated plan."""
+    if any(row["skill"] == skill and row["slot"] == slot for row in plan["assignments"]):
+        return []
+    return [f"dispatch target is not selected for this slot: {skill} -> {slot}"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--resolve", nargs="+", metavar="SKILL_ID",
                         help="resolve selected IDs/aliases and prerequisite candidates")
+    parser.add_argument("--verify-dispatch-plan", type=Path, metavar="JSON",
+                        help="check a task-local selective worker allocation")
+    parser.add_argument("--dispatch-target", nargs=2, metavar=("SKILL_ID", "SLOT"),
+                        help="check a specific skill/slot pair against the plan")
     args = parser.parse_args()
+    if args.dispatch_target and not args.verify_dispatch_plan:
+        parser.error("--dispatch-target requires --verify-dispatch-plan")
     try:
         registry = json.loads((ROOT / "skills-index/SKILL-REGISTRY.json").read_text())
         marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
@@ -266,6 +368,12 @@ def main():
             for item in resolve(registry, args.resolve):
                 print(f"{item['gate']:>2} {item['id']} [{item['owner']}] {item['path']}")
             print("ROUTE CANDIDATES ONLY: apply routing, scope, evidence and gate checks.")
+        if not errors and args.verify_dispatch_plan:
+            plan = json.loads(args.verify_dispatch_plan.read_text(encoding="utf-8"))
+            errors.extend(verify_dispatch_plan(registry, plan))
+            if not errors and args.dispatch_target:
+                errors.extend(verify_dispatch_target(plan, *args.dispatch_target))
+            print("DISPATCH PLAN:", "FAIL" if errors else "PASS (structure only; verify actual readiness separately)")
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"REGISTRY: FAIL — {exc}")
         return 1

@@ -65,11 +65,13 @@ Non-negotiable principles:
 3.3. Produce the **module map**: New / Modified (what changes) / Do Not Touch (with the reason it is off-limits, if it is easily touched by mistake).
 3.4. Draw the data flow for 1–2 main flows (happy path) and 1 important error flow: who calls whom, with what data, synchronous or asynchronous, and where an error stops.
 
-### Step 4 — API Contract (contract-first)
+### Step 4 — Interface contract (contract-first, where applicable)
+
+For changed API, event, file or other inter-module boundaries, define the real contract. If no interface boundary is in scope, independently assess and record the conditional applicability in spec §11. Do not invent endpoints or consumer roles.
 4.1. List endpoints by US: every US gets at least the endpoints serving its AC, including error cases.
 4.2. Specify each endpoint completely: method + path, required auth, request (fields, types, required/optional, validation constraints), success response, and **error responses: HTTP status + a stable error code + message + when it occurs**. Detailed rules are in playbook Section 3.
 4.3. Settle the global conventions in the contract: the common error format, pagination, time format (store/transmit absolute UTC instants), idempotency for create/payment operations, and the versioning strategy.
-4.4. FE and BE review the contract together once (checklist in Section 9); only when both confirm is it locked. Changes to a locked contract follow the process in the hard-cases table.
+4.4. The actual producer and consumer owners independently review the contract where applicable; the Orchestrator records technical acceptance. Changes to a locked contract follow the process in the hard-cases table.
 
 ### Step 5 — Data model & migration
 5.1. Specify new/changed entities: fields, types, constraints (unique, not null, foreign keys), relationships, and indexes for the known main queries.
@@ -80,13 +82,14 @@ Non-negotiable principles:
 ### Step 6 — Major decisions & ADRs
 6.1. Identify the hard-to-reverse decisions in the design (choosing a service, the auth mechanism, the storage strategy, a new module boundary).
 6.2. For each such decision: write an ADR from the template — context, the decision, **at least one considered alternative with the reason it was rejected**, and the consequences (good/bad/to monitor).
-6.3. An ADR is in Proposed status when presented for approval; it moves to Accepted only when the gate approver agrees. Never edit an Accepted ADR — write a new one that supersedes it.
+6.3. An ADR is Proposed until independently reviewed and accepted by the Orchestrator within authorized scope. Ask the user only for a reserved significant architecture decision not already authorized. Never edit an Accepted ADR — write a new one that supersedes it.
 
 ### Step 7 — Compliance boundaries & packaging
 7.1. State for UI/UX: which layout frames/components/tokens must be used, which parts are creatively free, and which are forbidden to break.
 7.2. State for Dev: which modules may/may not be modified, that the contract is immutable, and which points require coming back to the Architect instead of deciding alone (schema changes, error-code changes, new dependencies).
+7.2a. Apply [the maintainability standard](../../workflow/MAINTAINABLE-CODE-STANDARD.md): name the authoritative owner, inward dependency direction, removable module boundaries and cross-feature contracts. Keep architectural and algorithm provenance in ADRs rather than implementation comments.
 7.3. State for Security: the surface to review (new endpoints, sensitive data flows, external integrations) so Gate 4 has its entry points.
-7.4. Self-check against the checklist in Section 9, update `STATUS.md`, and hand off per Section 11.
+7.4. Self-check against the checklist in Section 9, submit evidence to the Orchestrator, and hand off per Section 11.
 
 ### Handling hard cases
 
@@ -188,13 +191,16 @@ Feature: **adding online appointment booking to a SaaS website that manages a cl
 
 ## 9. Gate Checklist (Gate 2 — self-check before presenting for approval)
 
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
 - [ ] The real repo + relevant branches were surveyed; every current-state claim carries path evidence
 - [ ] C4 is at exactly the needed level (no changed container missing, no unused extra levels drawn)
 - [ ] The module map has all 3 categories: New / Modified / Do Not Touch
 - [ ] The data flows include an important error flow, not only the happy path
 - [ ] Contract: every endpoint has auth, validation, a success response **and** complete errors with stable error codes
 - [ ] The contract settles the conventions: common error format, pagination, UTC time, idempotency (where needed), versioning
-- [ ] Both FE and BE have reviewed and confirmed the contract
+- [ ] Actual producer and consumer owners have independently reviewed the applicable contract
 - [ ] The data model reconciles with the BA's state model; integrity constraints sit at the right layer
 - [ ] If there is a migration: expand/migrate/contract, backup, rollback, and volume estimates are all present
 - [ ] Every hard-to-reverse decision has an ADR (with a rejected alternative + reason)
@@ -203,7 +209,7 @@ Feature: **adding online appointment booking to a SaaS website that manages a cl
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define the test cases before working, run all of them, 100% PASS to proceed — any FAIL → stop the gate and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define the test cases before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|

@@ -3,6 +3,12 @@
 > Read when: the task creates, extends, or audits a design system, or a design decision needs a rule instead of an opinion.
 > Companion: `playbook.md` covers research, states, and audits; this file covers the system itself — tokens, type, space, components, theming, motion, and handoff.
 
+For concrete **pastel, complementary and warm/cool combinations**, use
+[color-composition-playbook.md](color-composition-playbook.md) and its
+[role-token palette library](color-palette-library.json). Selecting a
+palette is a visual-design decision; passing declared WCAG pairs is a
+separate objective constraint. Protect any existing brand palette.
+
 ## 1. Token Architecture — Three Layers, No Exceptions
 
 Design tokens are the single source of truth for visual decisions. Raw values (hex, px) may exist in exactly ONE layer.

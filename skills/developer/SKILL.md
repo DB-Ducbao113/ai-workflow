@@ -17,18 +17,27 @@ Non-negotiable principles:
 
 1. **Approved artifacts are the contract.** Spec/BA decide *what to build*, Architect/contract decide the
    *technical frame*, Design decides *what it looks like*, Security decides the *safety constraints*.
-   When they conflict → stop and ask; never pick a side yourself.
+   When they conflict → block affected implementation and return to the owning role via the Orchestrator; ask the user only for a reserved decision.
 2. **Read the surrounding code before writing new code.** The codebase's conventions (naming, folder
    structure, patterns, libraries) beat your habits.
 3. **Small, complete vertical slices.** Each slice = one whole behavior, with tests, running and verified —
    then move to the next slice. Never write half the FE and half the BE and hope they meet at the end.
 4. **Test first for important logic (TDD).** At minimum: business logic, calculations, authorization,
-   error handling. A bug fix always starts with a test that reproduces the bug.
+   error handling. A bug fix always starts from the independently accepted QA-REPRO baseline under the canonical bugfix reproduction law. Preserve the original failing evidence and rerun the same test on the fix.
 5. **Evidence over claims.** "Done" means: actually ran it, with the command + output/screenshot so others
    can re-check. If you could not run it, say so plainly — never guess the result.
 6. **Minimal changes, exactly in scope.** No opportunistic refactoring, no library upgrades outside the
    task, no edits to unrelated files. Want to do more → record it as a separate proposal.
+   Follow [the maintainability standard](../../workflow/MAINTAINABLE-CODE-STANDARD.md): clear ownership, narrow interfaces, stable callers, verified retirement, and brief keyword-focused comments.
 7. **Never review your own code.** You prepare for Code Review; someone else concludes.
+8. **No new page without UX readiness:** even an offline HTML prototype or
+   internal design tool follows
+   [the universal page UX gate](../../docs/UI-UX-EVERY-PAGE-GATE.md).
+   Preserve the page-level first-use flow, meaningful controls, semantic
+   colors, accessible keyboard interactions, complete applicable UI
+   states, responsive screenshots, startup recovery and independent visual
+   QA evidence. Do not treat a passing functional browser smoke as an
+   approved design. Submit the UI review record for QA verification.
 
 ## 2. When to Use / When NOT to Use
 
@@ -45,8 +54,7 @@ Non-negotiable principles:
   the API part) → return to that exact gate; never "code first, figure it out later".
 - The work is actually an undecided business/architecture/design decision → return it to the owning team.
 - Code review is needed → that is the `code-review` skill, and it must be someone other than the author.
-- The change only alters content/text/numbers without changing behavior → follow the fast lane in the
-  workflow, with QA still verifying against the source.
+- For a content/text/numbers change without behavior changes, use Developer in the reduced fast-lane route when editing code/configuration is required. Pure document/content editing uses an explicitly assigned maker and independent source QA, with no fictitious build or implementation gate.
 
 ## 3. Inputs
 
@@ -235,6 +243,9 @@ Story: "The user filters the invoice list by month."
 
 ## 9. Gate Checklist
 
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
 - [ ] All inputs read; every contradiction resolved in writing before coding
 - [ ] The baseline (build/tests before changes) was checked and its state recorded
 - [ ] Work was decomposed into dependency-ordered work units, executed in order, each with its own passing check; the unit list in `STATUS.md` is complete
@@ -252,13 +263,13 @@ Story: "The user filters the invoice list by month."
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
 | TC-05-01 | The baseline was checked and recorded before any change | Read the baseline entry in `05-dev-notes.md` and confirm it predates the first code change | Baseline build/test result recorded up front; any pre-existing failures named, not mixed with new ones |
 | TC-05-02 | Important logic was built test-first (TDD) | For a sampled slice, confirm the dev notes show the test failing (RED) before the implementation existed, then passing (GREEN) | RED run output followed by GREEN run output for the same test, recorded in the dev notes |
-| TC-05-03 | Every bug fix has a reproducing test | For each fixed bug, locate its reproducing test and run it against the fixed code | One reproducing test per bug, targeting the reported symptom, passing on the fix with run output recorded |
+| TC-05-03 | Every bug fix has original RED and fixed GREEN evidence | Match QA-REPRO original revision, environment, test ID and failing result to the same check on the fixed revision | QA-REPRO.md and original/final execution logs, with distinct build identities |
 | TC-05-04 | The implementation conforms to the API contract | Diff the implemented endpoints, field names/types, and error codes against `02-api-contract.md`, point by point | Contract conformance check in the dev notes: everything matches; deviations are none, or each carries the Architect's approval |
 | TC-05-05 | Every applicable SEC-REQ is implemented as specified | For each SEC-REQ, run or inspect its stated verification (e.g. the server-side ownership check behind an endpoint) | Per-SEC-REQ verification method + result recorded in the dev notes |
 | TC-05-06 | Build, full test suite, and lint actually ran | Read the raw output pasted in `05-dev-notes.md`; spot re-run the recorded commands and compare | Raw command output in the dev notes (not a summary) with all-green results, reproducible via the listed re-run commands |
@@ -288,7 +299,7 @@ yourself. After approval, Integration (Gate 6) receives the work together with y
 - The code + tests in the project repo (in the branch/state named in the dev notes).
 - `05-dev-notes.md` with all 6 contents listed in section 7 (AC→code/test mapping, raw command output,
   behavior evidence, deviation list, re-run commands, known leftovers/risks).
-- `STATUS.md` updated.
+- Status evidence submitted to the Orchestrator.
 
 **(c) Your handoff checklist (complete before passing):**
 - [ ] Every AC is mapped to code + test in the dev notes, with an honest status
@@ -324,3 +335,7 @@ yourself. After approval, Integration (Gate 6) receives the work together with y
 - `references/engineering-craft.md` — read when structuring, debugging, or refactoring inside Gate 5: code structure and dependency direction, error-handling and validation layering, the dev-side testing pyramid, the safe refactoring protocol, the 6-step debugging method with a worked example, performance hygiene, and git discipline.
 - `templates/API-CONTRACT.template.md`, `templates/SECURITY.template.md` — the frames of the inputs you must obey.
 - `workflow/MASTER-WORKFLOW.md` — Gate 5's position and the common gate rules.
+
+## Test/build artifact ownership
+
+Build/test commands must direct disposable logs, screenshots, result JSON, QA fixtures, benchmark traces and extraction outputs into the assigned `tasks/<task-id>/_qa/` or a fresh external directory pre-registered under `scripts/task-artifact-cleanup.py`. Keep actual source, committed regression tests, reusable goldens, and user-approved deliverables in the designated project/final destination, not a disposable QA folder. Report any unregistered paths to the Orchestrator before handoff. Never run broad `git clean`, `rm -rf` or delete prior QA evidence during an active gate; post-acceptance cleanup happens only at a verified transition to a different task.

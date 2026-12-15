@@ -110,7 +110,7 @@ Rules: a decision that later changes is **superseded**, not edited — add a new
 
 ## 8. "Just make it good" — operationalizing vague quality words
 
-Quality adjectives are placeholders for criteria the user has not articulated yet. Never let one into a spec untranslated. Use this table to convert, then confirm the numbers with the user (propose the default, let them correct it):
+Quality adjectives are placeholders for criteria the user has not articulated yet. Never let one into a spec untranslated. Use this table to convert, then record supported delegated technical defaults; ask the user only for material reserved targets:
 
 | User says | Ask / propose | Measurable translation (examples) |
 |---|---|---|
@@ -130,7 +130,7 @@ If the user cannot or will not quantify a quality word after one attempt with a 
 
 After the second clarification round, some dimensions stay vague. Do not pretend otherwise — quantify and price the residue:
 1. Re-score the 8 ambiguity dimensions. For each dimension still at Vague (1) or Unknown (2), write: what is unknown, the `[ASSUMPTION]` you are forced to make, and its **blast radius** — what gets reworked if the assumption is wrong (one screen? the data model? the whole flow?).
-2. Classify each remaining assumption: **cheap to reverse** (proceed, note it), **costly to reverse** (proceed only with the user's explicit acceptance of the rework risk), **blocking** (the work cannot responsibly start — say so, name the one question that unblocks it, and stop).
+2. Classify each remaining assumption: **cheap to reverse** (proceed, note it), **costly to reverse** (proceed only with the user's explicit acceptance of the rework risk), **blocking** (dependent work cannot start; actually ask the question that unblocks it, record WAITING_USER, and continue independent work).
 3. State the summary in the spec and in STATUS.md: "Residual ambiguity: 2 assumptions — 1 cheap, 1 costly (accepted by user on <date>), 0 blocking."
 4. Set a **revisit trigger** for each costly assumption: the earliest moment reality will test it (first prototype review, first real data, contract signing) — and which gate owns re-checking it.
 

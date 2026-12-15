@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "project": "Agent Company OS / Chroma Studio",
+  "date": "2026-12-10",
+  "source": "skills/ui-ux-design/color-studio",
+  "spec": "docs/ui-qa/2026-12-10-chroma-studio-pixel-fix-spec.md",
+  "issue_register": "docs/ui-qa/BUG_REGISTER.md",
+  "verification_state": "READY_FOR_QA",
+  "measurements_are_targets_not_baseline": true,
+  "units": "CSS px at 100% browser zoom",
+  "layout_tolerance_px": 1,
+  "text_tolerance_px": 2,
+  "viewports": [320, 390, 1440],
+  "test_themes": [
+    "sage-blush",
+    "lavender-apricot",
+    "dark-orchid",
+    "custom"
+  ],
+  "bugs": [
+    {
+      "id": "CS-UI-001",
+      "status": "READY_FOR_QA",
+      "priority": "P1",
+      "component": "chart-period",
+      "selectors": [".chart-period", ".ui-chevron", ".preview-card-heading"],
+      "currently_static": false,
+      "target": {
+        "element": "button or explicitly noninteractive text without a chevron",
+        "control_width_min_px": 112,
+        "control_height_min_px": 44,
+        "border_radius_px": 10,
+        "font_size_px": 11,
+        "line_height_px": 16,
+        "horizontal_padding_px": 12,
+        "label_icon_gap_min_px": 10,
+        "icon_width_px": 16,
+        "icon_height_px": 16,
+        "icon_stroke_px": 1.8,
+        "icon_path": "M5 7.5 L10 12.5 L15 7.5",
+        "mobile_max_width_for_stack_px": 390,
+        "mobile_row_gap_px": 8,
+        "focus_ring_px": 2,
+        "focus_offset_px": 2
+      },
+      "must_verify": [
+        "No text glyph used as arrow",
+        "Chevron center aligned within 1 CSS px",
+        "Period selection behaves or the false affordance is removed",
+        "No title/period overlap at 320px"
+      ]
+    },
+    {
+      "id": "CS-UI-002",
+      "status": "READY_FOR_QA",
+      "priority": "P1",
+      "component": "chart-bars-and-legend",
+      "selectors": [
+        ".chart-bars",
+        ".bar-cell",
+        ".bar-running",
+        ".bar-cycling",
+        ".bar-walking",
+        ".chart-legend",
+        ".chart-y",
+        ".chart-lines"
+      ],
+      "target": {
+        "plot_height_px": 140,
+        "bar_max_width_desktop_px": 22,
+        "bar_max_width_tablet_px": 20,
+        "bar_max_width_mobile_px": 18,
+        "bar_max_width_compact_px": 16,
+        "bar_top_radius_desktop_px": 6,
+        "bar_bottom_radius_px": 2,
+        "minimum_visible_bar_height_px": 4,
+        "hide_top_marker_below_height_px": 22,
+        "category_patterns": {
+          "running": "solid with no top marker",
+          "cycling": "solid plus two centered horizontal 8x2px top dashes",
+          "walking": "solid plus one centered 4x4px top dot"
+        },
+        "full_height_patterns_forbidden": true,
+        "grid_dash_px": 4,
+        "grid_gap_px": 6,
+        "grid_stroke_px": 1,
+        "label_font_px": 10,
+        "label_line_height_px": 14,
+        "baseline_to_label_gap_px": 8,
+        "legend_marker_px": 10,
+        "legend_label_gap_px": 6,
+        "bar_bottom_alignment_max_error_px": 1
+      },
+      "must_verify": [
+        "No repeating-linear-gradient or radial-gradient fill on chart data columns",
+        "Running/Cycling/Walking legend marker matches chart marker",
+        "No x-axis label clipping or overlap at 320px",
+        "Values remain proportional and use one chart scale",
+        "No visual or keyboard selection is fabricated if the chart is static"
+      ]
+    },
+    {
+      "id": "CS-UI-003",
+      "status": "READY_FOR_QA",
+      "priority": "P2",
+      "component": "preset-select",
+      "selectors": ["#preset-select", ".field-select", ".preset-select-wrap", ".ui-chevron"],
+      "target": {
+        "height_px": 44,
+        "width": "100% of content column",
+        "border_width_px": 1,
+        "radius_px": 12,
+        "font_px": 12,
+        "line_height_px": 18,
+        "font_weight": 650,
+        "padding_left_px": 14,
+        "padding_right_px": 42,
+        "chevron_inset_right_px": 14,
+        "chevron_box_px": 16,
+        "native_arrow_hidden": true,
+        "overlay_icon_pointer_events": "none",
+        "focus_ring_px": 2,
+        "focus_offset_px": 2
+      },
+      "must_verify": [
+        "Exactly one arrow on Chrome and Safari",
+        "Select opens and changes options with mouse and keyboard",
+        "No text/icon collision with Sage & Blush · Light",
+        "No native arrow restored after dark/theme change"
+      ]
+    },
+    {
+      "id": "CS-UI-004",
+      "status": "READY_FOR_QA",
+      "priority": "P1",
+      "component": "studio-motion",
+      "selectors": [
+        ".preview-switch",
+        ".preview-view",
+        ".live-preview",
+        ".chart-bars",
+        ".advanced-controls",
+        ".advanced-inner",
+        ".preset-strip",
+        ".token-item",
+        ".hero-gradient"
+      ],
+      "target": {
+        "tab_indicator_ms": 260,
+        "panel_entrance_ms": 300,
+        "panel_height_ms": 380,
+        "palette_color_ms": 340,
+        "gradient_color_ms": 430,
+        "chart_height_ms": 540,
+        "accordion_height_ms": 340,
+        "pointer_scrub": "immediate",
+        "reduced_motion": "disable cosmetic CSS and WAAPI transitions"
+      },
+      "must_verify": [
+        "At least one in-flight transition frame is observable for tab, swatch, gradient and bar",
+        "Rapid tab and advanced-panel toggles do not leave stale or clipped content",
+        "Selected chart values preserve original proportions after animations end",
+        "prefers-reduced-motion toggles modes without any cosmetic animations",
+        "Visible content remains usable when the local bundle fails to initialize"
+      ]
+    }
+  ],
+  "qa_suite": {
+    "visual": [
+      "full-page 1440px, 390px, 320px at 100% zoom",
+      "same screenshots for Sage & Blush light and Dark Orchid dark",
+      "both chevrons visually compared at matching scale",
+      "Running/Cycling/Walking bars and legend crops",
+      "200% browser zoom with reflow"
+    ],
+    "functional": [
+      "keyboard period and preset selection",
+      "mouse pointer and focus-visible",
+      "prefers-reduced-motion",
+      "tab, chart, swatch, gradient and accordion animation frames",
+      "rapid interruption and reversal of animated components",
+      "all 18 palette contrast pairs",
+      "pre-existing color wheel, mixer, lock and JSON/CSS export"
+    ],
+    "status": "AWAITING_INDEPENDENT_VISUAL_REVIEW"
+  }
+}

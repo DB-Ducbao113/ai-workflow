@@ -15,16 +15,14 @@ that leaks through here touches real users.
 
 Immutable principles:
 
-1. **No order, no release.** Deploy only when QA has passed and the gate approver
-   gives an explicit release order. The agent never deploys on its own "for
+1. **No order, no release.** Deploy only when QA has passed and the user has explicitly authorized the release scope. The agent never deploys on its own "for
    convenience."
 2. **The rollback plan is written before deploy.** If you cannot answer "if this
    goes wrong, how do we roll back," you are not allowed to release.
 3. **Deploy ≠ done.** A release is done only when the production build has passed
    the smoke test on the real URL and survived the first monitoring window.
 4. **Staging first, production second.** Every change goes through the environment
-   closest to production first; skipping staging requires a reason recorded in
-   the release record.
+   closest to production first; mandatory staging verification cannot be skipped. A genuinely inapplicable staging requirement must be established in routing before execution, with an equivalent approved verification scope; do not claim staging was deployed when it was not.
 5. **Secrets never leak.** Never print a secret value into logs, chat, reports, or
    screenshots. You may name variables — never their values.
 6. **Every release has a record.** Version, changelog, who approved, when, smoke
@@ -66,26 +64,15 @@ Immutable principles:
 | `constitution/PROJECT-PROFILE.md` | Project | Hosting platform, region, branch/deploy conventions, release windows |
 | The previous release record (`08-release.md` of the prior release) | Gate 8 | The current version, rollback precedent, environment notes |
 
-**If an input is missing:** if `07-test-report.md` does not conclude PASS, or
-there is no explicit release order, **stop** — the prerequisites in Step 1 are not
-met and no urgency overrides them. **One exception, set by routing, not by
-preference:** when the Routing Decision made QA smoke-only or skipped the full
-QA gate for this task (typical for infrastructure/deploy tasks, see
-`workflow/ROUTING-MATRIX.md`), the full `07-test-report.md` does not exist by
-design — in that case the release plan's own smoke test results (Steps 5 and 7)
-stand in for it, and the substitution is recorded explicitly in `08-release.md`
-("no full QA gate per routing; release smoke results used instead"). The
-stop-if-no-PASS rule applies in full whenever routing **did** require the full
-QA gate. If the previous release record is missing,
-establish the current production version and build identity by direct
-verification (Step 4.4) and record that this baseline was reconstructed, not read
-from a record.
+**If an input is missing:** missing required QA PASS blocks dependent release execution; route REWORK/BLOCKED to QA and continue safe preparation. Missing release authorization means WAITING_USER: send the actual question naming target, scope, risk and recommendation. Continue reversible preparation; never deploy or publish without authorization. A legitimately scoped smoke-only route requires independently verified pre-release checks before execution; post-deploy smoke is additional evidence, not a substitute for prerequisites. Record the applicability decision. If the previous release record is missing, reconstruct the baseline from available evidence. A local document/package deliverable without live deployment uses exact artifact, target, checksum and rollback checks; live-only controls may be N/A only under canonical scope rules.
 
 ## 4. What To Do — Step-by-Step Workflow
 
-### Step 1 — Check the prerequisites
+### Step 1 — Check pre-publication readiness (not final Gate 8 PASS)
+
+Verify applicable upstream gates, specific publication authority, artifact identity and safe rollback before any external action. Record a separate readiness decision. Final Gate 8 PASS requires actual post-publication verification; never demand future deployment evidence as its own prerequisite.
 1.1. QA concludes PASS in `07-test-report.md`; any open P0/P1 bug = stop.
-1.2. There is an explicit release order from the gate approver; record who ordered
+1.2. There is a task-specific release authorization from the user; record who ordered
      it, when, and for what scope.
 1.3. The release scope matches the spec: no change that has not passed QA is
      smuggled in. A change arising after QA's PASS → goes back to QA for
@@ -235,10 +222,7 @@ addition to the steps above:
   or they are deliberately combined with QA re-testing the intersection; never
   deploy two high-risk releases at the same time.
 - **You are pressured to skip QA/the rollback plan:** Release has no authority to
-  skip them. Present the concrete risk to the gate approver; if they still
-  decide, the decision and the risk are recorded in the record with the
-  decision-maker's name — except that a missing backup for a non-reversible
-  migration is never performed, no matter who insists.
+  skip them. Present the concrete risk to the Orchestrator and route missing checks for repair. User decisions may change authorized scope but never waive mandatory QA, rollback or required backup evidence.
 
 ## 5. What To Use
 
@@ -338,6 +322,9 @@ for users.
 
 ## 9. Gate Checklist
 
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
 - [ ] QA has passed (P0/P1 = 0) and there is an explicit release order, with the order-giver recorded
 - [ ] The release scope matches the spec, with no change that has not passed QA included
 - [ ] The version bump follows SemVer correctly; the changelog follows Keep a Changelog format
@@ -345,7 +332,7 @@ for users.
 - [ ] The rollback plan was written BEFORE deploy, including the data/migration part and the backup
 - [ ] The target environment has been checked: all environment variables present, secrets exist (no values exposed), correct region/domain
 - [ ] The build about to be deployed has been verified as the correct commit/branch per convention
-- [ ] Staging was deployed and the smoke test passed (or a skip reason is recorded in the record)
+- [ ] Staging was deployed and the smoke test passed when live deployment is in scope; otherwise apply the canonical conditional N/A rule
 - [ ] Production was deployed and the smoke test passed on the real URL, with each flow's result recorded
 - [ ] The post-release monitoring window passed without exceeding the rollback threshold
 - [ ] The `08-release.md` record is complete: version, times, approver, results, incidents (if any)
@@ -353,7 +340,7 @@ for users.
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop the workflow and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
@@ -382,8 +369,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 ## 11. Handoff to the Next Role
 
 ### (a) Who receives your work
-- **The gate approver (the user)** — `08-release.md` is the final record of the
-  task; the process closes here.
+- **The Orchestrator** — evaluates technical release evidence in `08-release.md`; the user receives the record and retains release authorization and product acceptance.
 - **QA (Gate 7)** — receives any follow-up regression work created by an incident
   or rollback.
 - **The stakeholders** — receive the release announcement (version, main changes,
@@ -421,10 +407,7 @@ The gate approver will send the work back if:
   concludes PASS and there is a release order. Before planning, read QA's list of
   risk areas and unverified portions to design the post-release monitoring.
 - **If the prerequisites are not met but you are pressured to release:** present
-  the concrete risk in writing to the gate approver. If they still decide to
-  proceed, the decision and the risk are recorded in the record with the
-  decision-maker's name — with one exception that is never performed regardless
-  of who insists: running a non-reversible migration without a backup.
+  the concrete risk and missing checks to the Orchestrator; prepare safe independent release artifacts, ask for missing user authorization if needed, and block deployment until mandatory prerequisites pass. Never execute a non-reversible migration without a verified backup.
 - **If an incident exceeds rollback capability:** declare the incident, notify
   the stakeholders, prioritize restoring service first and investigating the
   cause after; the follow-up regression and root-cause work is handed back to

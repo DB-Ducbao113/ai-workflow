@@ -109,6 +109,7 @@ on ordering/time/the real network?
 5.3. **Naming/Comments:** do names convey the correct business meaning; do comments explain *why*
 (acceptable) rather than repeating *what* the code already says (remove); has new code made a nearby old
 comment wrong?
+5.3a. Apply [the maintainability standard](../../workflow/MAINTAINABLE-CODE-STANDARD.md): verify owner boundaries, cross-feature change isolation, source-of-truth, obsolete path retirement, and concise comments. Scientific attribution belongs in linked research records, not multi-line source commentary.
 5.4. **Style:** raise only what the project's linter/formatter does not already cover; never block a merge
 on pure style.
 
@@ -182,7 +183,7 @@ with the words "fixed".
   2. Findings in review order, each: severity label + file:line + the problem + the consequence + a fix suggestion.
   3. What could not be checked (and why) — recorded honestly.
   4. The verdict: **APPROVE** or **REQUEST CHANGES** + the list of [BLOCKER]s that must be handled.
-- An update to `STATUS.md`: Gate 5 (the review part) passed, or sent back to Dev.
+- Submit the review recommendation and evidence to the Orchestrator; only it records Gate 5b technical verdict.
 
 ## 8. Worked Example
 
@@ -198,7 +199,10 @@ Diff: an endpoint that updates a record by ID.
 
 ## 9. Gate Checklist
 
-- [ ] The reviewer is not the author of the change (or the limitation is explicitly declared)
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
+- [ ] The reviewer is not the author of the change; a missing independent reviewer blocks technical acceptance
 - [ ] Stage 1 (spec compliance) was concluded before Stage 2; a Stage-1 failure was returned without a Stage-2 pass
 - [ ] The change claim + spec/AC + related contract/design/SEC-REQs were read before reading code
 - [ ] The main build/tests were re-run personally; results recorded in the review
@@ -212,7 +216,7 @@ Diff: an endpoint that updates a record by ID.
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
@@ -248,7 +252,7 @@ and fixes it for re-review.
 - The review document `05-code-review.md` (the review's own file, holding the verdict and findings)
   with all 4 contents listed in section 7 (scope + artifacts + commands re-run, ordered findings
   with labels, unchecked areas, explicit verdict + blocker list).
-- `STATUS.md` updated with the Gate 5 review outcome.
+- Review outcome submitted to the Orchestrator for the Gate 5b verdict.
 
 **(c) Your handoff checklist (complete before passing):**
 - [ ] The verdict is explicit — APPROVE or REQUEST CHANGES — never implied

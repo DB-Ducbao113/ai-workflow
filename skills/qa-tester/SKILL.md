@@ -33,12 +33,11 @@ Immutable principles:
 ## 2. When to Use / When NOT to Use
 
 ### Use when
-- There is a spec/BA with approved AC and an integrated build that has passed
-  Gate 6 (or a runnable build for early testing).
+- There is a spec/BA with approved AC and the actual routed artifact/build; where Gate 6 is required, its current PASS is a prerequisite for final integrated QA. Early reproduction and test design do not claim integrated QA PASS.
 - Test cases must be designed for a new feature, or coverage added for an area
   that just changed.
 - A bug needs independent reproduction before Dev fixes it, and regression after
-  the fix.
+  the fix. Use the separate QA-REPRO work unit defined in MASTER-WORKFLOW.md; do not claim final Gate 7 PASS at the reproduction stage.
 - The mandatory security test list handed over by Security at Gate 4 must be run.
 - A formal quality conclusion is needed before any release (Gate 8).
 
@@ -68,9 +67,7 @@ Immutable principles:
 **If an input is missing:** if there are no approved AC, stop and return the work
 to BA/Orchestrator — do not write tests against invented standards. If
 `06-integration.md` is missing or its conclusion is not PASS, you may still test
-early, but the report must state clearly that the results are preliminary. If the
-mandatory security test list is missing, request it from Security before concluding
-the gate; never conclude PASS with the security group silently absent.
+early, but the report must state clearly that the results are preliminary. If Security is routed and the mandatory security test list is missing, request it before concluding; never silently omit a required group. If Gate 6 or Security is legitimately skipped, use the documented routing substitution. For document/research QA, check the actual artifacts and relevant specialist requirements, not fabricated UI/runtime checks.
 
 ## 4. What To Do — Step-by-Step Workflow
 
@@ -98,8 +95,7 @@ the gate; never conclude PASS with the security group silently absent.
      is never cut when time runs short.
 
 ### Step 3 — Prepare the environment and data
-3.1. Use exactly the environment Integration passed; record the build, environment,
-     and device/browser.
+3.1. Use the exact approved final artifact/build. If Integration is required, use its passed environment/build; if not, record the routed verification target and the reason Integration is not applicable.
 3.2. Prepare accounts for each role/permission to be tested; data in the different
      lifecycle states.
 3.3. If the environment still contains mocks (per `06-integration.md`): record
@@ -156,9 +152,7 @@ the gate; never conclude PASS with the security group silently absent.
   approved AC wins. If the AC is genuinely wrong → BA amends the AC in writing
   first, and QA tests against the new AC; never test against a verbal promise.
 - **Time is short and you are pressured to cut tests:** cut by risk — keep the
-  backbone flows, the high-risk AC, and the mandatory security tests intact; cut
-  low-risk parts and **state clearly what was cut** in the report so the gate
-  approver signs for that risk. Never cut silently.
+  backbone flows, the high-risk AC, and the mandatory security tests intact; defer only genuinely optional work. Any mandatory unexecuted check remains BLOCKED. A documented scope change requires re-routing and re-verification, not risk signoff replacing PASS.
 - **A bug "cannot be reproduced" on Dev's machine:** QA provides more detailed
   environment/data/evidence; if it still does not reproduce, record the status
   "not reproducible — monitoring" with the observation conditions; do not close
@@ -263,14 +257,26 @@ regression over the checkout group → pass → conclusion PASS.
 
 ## 9. Gate Checklist
 
-> **Zero-fail rule (Test-Case Gate law):** this gate's verdict is PASS only at 100% test-case PASS. Any FAIL → STOP the workflow, issue a Failure Report (`templates/FAILURE-REPORT.template.md`) to the user immediately, route the fix to the owning role, then re-run the failed case AND the full suite. Never carry a failing case forward as a "known issue".
+**Universal page UX coverage requirement:** For every new or modified
+user-facing page, including local HTML demos, apply
+[the page UX gate](../../docs/UI-UX-EVERY-PAGE-GATE.md) and run
+`python3 scripts/verify-page-ux.py <task>/UX_REVIEW.json`. The canonical
+QA required checklist below remains authoritative, while the approved
+task scope adds first-use, functional affordance, focus, real
+viewport evidence, recoverable startup failures and independent visual
+review coverage. Missing evidence is BLOCKED, never a functional-test PASS.
+
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
+> **Zero-fail rule (Test-Case Gate law):** this gate's verdict is PASS only at 100% test-case PASS. Any FAIL → block dependent progression and coordinate REWORK, issue a Failure Report (`templates/FAILURE-REPORT.template.md`) to the user immediately, route the fix to the owning role, then re-run the failed case AND the full suite. Never carry a failing case forward as a "known issue".
 
 - [ ] Every AC has at least one test case in the traceability matrix
 - [ ] High-risk AC (money, data, permissions) also have boundary and error cases
 - [ ] Test cases carry concrete data and verifiable expected results
-- [ ] Testing ran on the build that passed Integration, with the environment/build/device recorded
+- [ ] Testing ran on the actual final artifact/build and, when routed, the build that passed Integration; record environment and applicable devices
 - [ ] All 5 UI states were checked on the main screens (if there is a UI)
-- [ ] The mandatory security test list from Gate 4 was run in full, with results recorded separately
+- [ ] The applicable mandatory security test list from Gate 4 was run in full, including the Security post-implementation contribution, with results recorded separately
 - [ ] Every bug has reproduction steps, severity, evidence, and a link to its AC/test case
 - [ ] Open P0 bugs = 0 and open P1 bugs = 0 at the time of the conclusion
 - [ ] Fixed bugs were all re-verified with their reproducing case; regression around the fixed areas has run
@@ -280,15 +286,15 @@ regression over the checkout group → pass → conclusion PASS.
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop the workflow and issue a Failure Report. They are the gate's own quality checks on the testing work itself, complementing (not duplicating) the functional test cases QA designs for the product.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK. They are the gate's own quality checks on the testing work itself, complementing (not duplicating) the functional test cases QA designs for the product.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
 | TC-07-01 | Traceability is complete: every acceptance criterion maps to at least one executed test case | Cross-check the traceability matrix against the full AC list from the BA artifact, both directions | Matrix with 0 unmapped AC and 0 orphan test cases |
 | TC-07-02 | Every high-risk AC (money, data, permissions) has boundary and error cases, not only happy-path cases | Inspect the case set for each high-risk AC and confirm boundary-value and failure-mode cases exist | Matrix rows for high-risk AC showing boundary + error case IDs |
 | TC-07-03 | Test cases are executable as written: concrete input data and a verifiable expected result for each | Pick a sample of cases and execute them literally, exactly as documented, without improvisation | Sampling note in the report confirming the sampled cases ran as written |
-| TC-07-04 | Testing ran on the exact build that passed Integration, with environment/build/device recorded | Compare the build identifier in the test report header with the Integration gate's passed build | Report header naming the build, environment, and device/browser matrix used |
-| TC-07-05 | The mandatory security test list handed over from Gate 4 was executed in full, with results recorded separately | Reconcile the Gate 4 security list item by item against the executed results section | Security results section with a PASS/FAIL entry for every handed-over item |
+| TC-07-04 | Testing ran on the exact routed artifact/build; where required, the build that passed Integration | Compare final artifact identity and any required Integration record | Report header naming artifact/build, environment and applicable test targets |
+| TC-07-05 | The applicable mandatory security test list handed over from Gate 4 was executed in full, with results recorded separately | Reconcile the Gate 4 security list item by item against the executed results section | Security results section with a PASS/FAIL entry for every handed-over item |
 | TC-07-06 | Every bug report is complete: reproduction steps, severity, evidence, and a link to its AC/test case | Audit each open and closed bug in the register for the four required fields | Bug register with no field gaps across all entries |
 | TC-07-07 | Open P0 bugs = 0 and open P1 bugs = 0 at the moment of the gate conclusion | Query the bug register filtered by severity P0/P1 and status open, at conclusion time | Register query result/screenshot showing 0 open P0 and 0 open P1 |
 | TC-07-08 | Every fixed bug was re-verified with its reproducing case, regression around the fixed areas has run, and anything not verified is honestly listed with reasons | Check re-test results for each fixed bug, the regression run record, and the report's "not verified" section | Re-verification results per fixed bug, regression run log, and a completed "not verified" section |
@@ -372,3 +378,7 @@ data, or evidence — treat that as a failed handoff and complete the record.
 ## Unified role integration
 
 Use independent expected results, existing runners and fixtures. Report unit, integration, native browser, visual/motion, simulator, device and user-acceptance evidence separately; a test double never proves real browser/device behavior. Scope the pass rate to executed checks and list flaky, untested and blocked coverage.
+
+## Disposable evidence retention and cleanup handoff
+
+During testing, output logs, screenshots, videos, perf traces, test-result JSON, fixture binaries, and temporary proof **only** inside the Orchestrator-assigned, registered QA scope: `tasks/<task-id>/_qa/` or an approved empty registered QA-only external directory. Do not scatter QA artifacts in source, final deliverables, other task folders, or system user directories. A reusable regression test or golden asset must be integrated into the project test tree before accepting the gate; it is not ephemeral evidence. In the Gate 7 handoff, enumerate every produced QA scope and any unmanaged output. Preserve raw evidence through technical verification, user acceptance and the next-task transition. Only the prime may run the scoped cleanup described in `workflow/ARTIFACT-LIFECYCLE.md`; QA may never delete evidence to conceal failures.

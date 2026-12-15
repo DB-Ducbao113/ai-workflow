@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Chroma Studio — Phối màu tương tác</title>
+  <meta name="description" content="Phối màu bằng vòng màu, thanh kéo, hòa sắc và pha trộn hai màu. Xem trực tiếp giao diện và độ tương phản.">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <aside class="ip-preview-watermark" aria-label="Thông báo bản quyền, không sao chép trái phép, tuân thủ giấy phép repository" data-ip-watermark="© 2026 CHROMA STUDIO · DESIGN PREVIEW · KHÔNG SAO CHÉP TRÁI PHÉP">
+    © 2026 CHROMA STUDIO · DESIGN PREVIEW · KHÔNG SAO CHÉP TRÁI PHÉP
+  </aside>
+  <a class="skip-link" href="#preview-panel">Bỏ qua điều khiển, đến bản xem trước</a>
+  <noscript><div class="app-error" role="alert"><strong>Không thể mở Chroma Studio khi JavaScript bị tắt.</strong><p>Bật JavaScript trong trình duyệt rồi tải lại trang. Các mẫu thiết kế bên dưới vẫn có thể xem ở chế độ tĩnh.</p></div></noscript>
+  <div id="boot-error" class="app-error" role="alert" hidden>
+    <strong>Không thể tải công cụ phối màu.</strong>
+    <p id="boot-error-detail">Một thành phần giao diện không khởi tạo được. Kiểm tra các file nằm cùng thư mục với index.html.</p>
+    <button id="boot-retry" type="button" class="button secondary">Tải lại trang</button>
+  </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Chroma Studio">
+        <div class="brand-symbol" aria-hidden="true"><span></span></div>
+        <div><strong>chroma<span class="brand-dot">.</span></strong><small>COLOR SYSTEM STUDIO</small></div>
+      </div>
+      <div class="topbar-center"><span class="topbar-status-dot"></span> Interactive design workspace <span class="topbar-divider"></span> <span id="sync-status">Đã đồng bộ preset</span></div>
+      <div class="top-actions">
+        <button id="undo-btn" class="button ghost compact" type="button" disabled title="Hoàn tác thay đổi vừa thực hiện">Hoàn tác</button>
+        <button id="reset-btn" class="button ghost compact" type="button" title="Khôi phục preset">Đặt lại</button>
+        <button id="copy-css-btn" class="button secondary compact" type="button">Sao chép CSS</button>
+        <button id="export-json-btn" class="button primary compact" type="button">Xuất JSON <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <div class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DESIGN INTELLIGENCE / COLOR LAB</div>
+        <h1>Thiết kế màu sắc.<br><em>Nhìn thấy ngay kết quả.</em></h1>
+        <p>Chọn bảng màu để bắt đầu, điều chỉnh theo ý muốn rồi xem thử trên giao diện thật. Không cần kết nối mạng hay tạo tài khoản.</p>
+      </div>
+      <div class="intro-metrics" aria-label="Thông tin bảng màu">
+        <div><strong id="role-count">21</strong><span>semantic tokens</span></div>
+        <div class="metric-rule"></div>
+        <div><strong id="contrast-percent">18/18</strong><span>contrast checks</span></div>
+        <div class="metric-rule"></div>
+        <div><strong id="current-mode">Split</strong><span>harmony mode</span></div>
+      </div>
+    </div>
+
+    <nav class="ux-flow" aria-label="Ba bước phối màu">
+      <a class="ux-step" href="#palette-start"><span class="ux-step-num">01</span><span><strong>Chọn bảng màu</strong><small>Bắt đầu từ mẫu có sẵn</small></span></a>
+      <a id="step-tune" class="ux-step" href="#advanced-controls"><span class="ux-step-num">02</span><span><strong>Phối và điều chỉnh</strong><small>Kéo vòng sắc, pha hai màu</small></span></a>
+      <a class="ux-step" href="#preview-panel"><span class="ux-step-num">03</span><span><strong>Kiểm tra và xuất</strong><small>Xem thử trước khi dùng</small></span></a>
+    </nav>
+
+    <main class="workbench">
+      <aside id="palette-start" class="panel controls-panel" aria-labelledby="controls-title">
+        <div class="panel-heading"><span class="panel-index">01 / CONTROL</span><h2 id="controls-title">Bộ điều khiển</h2><p>Điều chỉnh trực tiếp bằng kéo và chọn.</p></div>
+        <div class="control-block">
+          <div class="field-head"><label for="preset-select">Bảng màu khởi đầu</label><span class="field-note">5 PRESETS</span></div>
+          <div class="preset-select-wrap">
+            <select id="preset-select" class="field-select" aria-label="Chọn bộ màu có sẵn"></select>
+            <svg class="ui-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 L10 12.5 L15 7.5"></path></svg>
+          </div>
+          <div id="preset-strip" class="preset-strip" aria-label="Các màu nổi bật của preset"></div>
+          <div class="toggle-heading"><span>Chế độ xem thử</span><div class="segment" role="group" aria-label="Chọn giao diện sáng hoặc tối"><button type="button" id="theme-light" class="active" aria-pressed="true">Sáng</button><button type="button" id="theme-dark" aria-pressed="false">Tối</button></div></div>
+        </div>
+
+        <details id="advanced-controls" class="advanced-controls" open>
+          <summary>Điều chỉnh nâng cao <span>Vòng sắc, hòa sắc và thanh kéo</span></summary>
+        <div class="advanced-inner">
+        <div class="control-block wheel-block">
+          <div class="field-head"><label for="wheel">Vòng sắc</label><span class="field-note">DRAG / ARROWS</span></div>
+          <div class="wheel-holder">
+            <div id="wheel" class="color-wheel" role="slider" tabindex="0" aria-label="Chọn sắc độ trên vòng màu" aria-valuemin="0" aria-valuemax="359" aria-valuenow="260">
+              <div class="wheel-center"><span>BASE COLOR</span><strong id="wheel-color-value">#59449B</strong><i id="wheel-preview" class="wheel-color-disc" aria-hidden="true"></i></div>
+              <div id="wheel-handle" class="wheel-handle" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="harmony-description">Hòa sắc <span id="harmony-name">Split complementary</span></div>
+          <div id="harmony-preview" class="harmony-preview" aria-label="Các sắc kết hợp"></div>
+          <div class="harmony-grid" role="group" aria-label="Kiểu phối màu">
+            <button type="button" data-harmony="analogous">Tương đồng</button>
+            <button type="button" data-harmony="complementary">Đối diện</button>
+            <button type="button" data-harmony="split" class="active">Đối diện tách</button>
+            <button type="button" data-harmony="triadic">Tam giác</button>
+            <button type="button" data-harmony="tetradic">Tứ giác</button>
+            <button type="button" data-harmony="monochromatic">Đơn sắc</button>
+          </div>
+        </div>
+
+        <div class="control-block" id="slider-controls">
+          <div class="field-head"><span class="field-label">Thông số phối màu</span><span class="field-note">LIVE UPDATE</span></div>
+          <div class="slider-field"><div class="slider-top"><label for="hue-slider">Hue / Sắc độ</label><output id="hue-value" for="hue-slider">260°</output></div><input id="hue-slider" type="range" min="0" max="359" step="1" value="260" class="rainbow-slider"></div>
+          <div class="slider-field"><div class="slider-top"><label for="saturation-slider">Saturation / Độ bão hòa</label><output id="saturation-value" for="saturation-slider">65%</output></div><input id="saturation-slider" type="range" min="12" max="100" step="1" value="65"></div>
+          <div class="slider-field"><div class="slider-top"><label for="brightness-slider">Độ sáng màu chính</label><output id="brightness-value" for="brightness-slider">42%</output></div><input id="brightness-slider" type="range" min="16" max="75" step="1" value="42"></div>
+          <div class="slider-field"><div class="slider-top"><label for="pastel-slider">Độ mềm pastel</label><output id="pastel-value" for="pastel-slider">80%</output></div><input id="pastel-slider" type="range" min="0" max="100" step="1" value="80"></div>
+          <p class="helper">Thanh kéo thay đổi toàn bộ phối màu. Màu đã khóa giữ nguyên khi kéo.</p>
+        </div>
+        </div>
+        </details>
+      </aside>
+
+      <section class="preview-column" aria-label="Không gian xem thử">
+        <div id="preview-panel" class="panel preview-panel" tabindex="-1">
+          <div class="preview-toolbar">
+            <div><span class="panel-index">02 / LIVE CANVAS</span><h2>Xem trực tiếp</h2><p class="preview-subtitle">Đây là giao diện mẫu. Mọi màu bạn chỉnh được cập nhật ngay.</p></div>
+            <div class="preview-switch" role="tablist" aria-label="Chọn mẫu xem trước">
+              <button type="button" role="tab" id="tab-dashboard" aria-selected="true" class="active" data-view="dashboard">Dashboard</button>
+              <button type="button" role="tab" id="tab-components" aria-selected="false" data-view="components">UI Kit</button>
+              <button type="button" role="tab" id="tab-gradient" aria-selected="false" data-view="gradient">Gradient</button>
+            </div>
+          </div>
+          <div id="live-preview" class="live-preview" aria-live="off">
+            <div id="dashboard-view" class="preview-view" role="tabpanel" aria-labelledby="tab-dashboard">
+              <div class="preview-site-header"><div class="site-logo"><span class="logo-mark"></span><strong>pacelog</strong><span class="demo-pill">DEMO</span></div><div class="site-nav"><span class="site-nav-current">Overview</span><span>Workouts</span><span>Analytics</span></div><span class="avatar" aria-label="Tài khoản mẫu">JD</span></div>
+              <div class="site-body">
+                <div class="site-intro"><div><span class="site-overline">SYNTHETIC DEMO · NOT REAL DATA</span><h3>Activity Overview</h3><p>Every milestone, beautifully in motion.</p></div><button id="demo-workout" class="site-primary" type="button">Start workout <span aria-hidden="true">↗</span></button></div>
+                <p id="demo-feedback" class="demo-feedback" role="status" aria-live="polite" hidden>Đây là nút mẫu: chưa có buổi tập nào được tạo.</p>
+                <div class="stat-grid">
+                  <div class="stat-card"><span>Distance covered</span><strong>42.6 <small>km</small></strong><span class="stat-note">↑ 12.8% this week</span></div>
+                  <div class="stat-card"><span>Active time</span><strong>4h 18m</strong><span class="stat-note">Weekly activity</span></div>
+                  <div class="stat-card"><span>Total sessions</span><strong>06</strong><span class="stat-note">Across all sports</span></div>
+                </div>
+                <div class="data-grid">
+                  <div class="chart-card"><div class="preview-card-heading chart-heading"><div><span class="small-label">WEEKLY ACTIVITY</span><h4>Find your rhythm</h4></div><div class="period-select-wrap"><label class="sr-only" for="chart-period-select">Khoảng thời gian của biểu đồ mẫu</label><select id="chart-period-select" class="chart-period" aria-describedby="chart-data-summary"><option value="current">This week</option><option value="previous">Last week</option></select><svg class="ui-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 L10 12.5 L15 7.5"></path></svg></div></div><div class="chart-area">
+                    <div class="chart-y"><span>12 km</span><span>8 km</span><span>4 km</span><span>0</span></div>
+                    <div class="chart-plot"><div class="chart-lines"><i></i><i></i><i></i><i></i></div><div class="chart-bars" role="img" aria-label="Minh họa hoạt động của bảy ngày. Dữ liệu tổng hợp, không phải buổi tập thật." aria-describedby="chart-data-summary"><div class="bar-cell"><i style="--bar-size:52%" class="bar-running"></i><span>M</span></div><div class="bar-cell"><i style="--bar-size:8%" class="bar-muted"></i><span>T</span></div><div class="bar-cell"><i style="--bar-size:80%" class="bar-running"></i><span>W</span></div><div class="bar-cell"><i style="--bar-size:94%" class="bar-cycling"></i><span>T</span></div><div class="bar-cell"><i style="--bar-size:39%" class="bar-walking"></i><span>F</span></div><div class="bar-cell"><i style="--bar-size:61%" class="bar-running"></i><span>S</span></div><div class="bar-cell"><i style="--bar-size:31%" class="bar-walking"></i><span>S</span></div></div></div>
+                  </div><div class="chart-legend"><span><i class="legend-run"></i>Running</span><span><i class="legend-cycle"></i>Cycling</span><span><i class="legend-walk"></i>Walking</span></div>
+                  <p id="chart-data-summary" class="chart-data-summary">Dữ liệu minh họa trong tuần hiện tại. Biểu đồ này không kết nối dữ liệu thực.</p></div>
+                  <div class="goal-card"><span class="small-label">YOUR WEEKLY GOAL</span><div class="goal-number"><strong>85%</strong><span>of your target</span></div><div class="progress-track"><div></div></div><div class="goal-accent"><span>ALMOST THERE</span><p>Just 7.4 km to go. Keep your momentum.</p></div></div>
+                </div>
+                <div class="workout-card"><div class="preview-card-heading"><div><span class="small-label">ACTIVITY LOG</span><h4>Recent workouts</h4></div><span class="subtle-link">Sample entries</span></div><div class="workout-row"><span class="workout-icon">R</span><span><strong>Morning run</strong><small>Thu, Dec 09 · 7:15 AM</small></span><span class="workout-distance">8.4 km</span></div><div class="workout-row"><span class="workout-icon alt">C</span><span><strong>Evening cycle</strong><small>Wed, Dec 08 · 6:10 PM</small></span><span class="workout-distance">22.6 km</span></div></div>
+              </div>
+            </div>
+            <div id="components-view" class="preview-view" role="tabpanel" aria-labelledby="tab-components" hidden>
+              <div class="kit-header"><span class="site-overline">COMPONENT SHOWCASE</span><h3>A living interface system.</h3><p>Tokens được hiển thị đúng vai trò trên từng trạng thái UI.</p></div>
+              <div class="kit-grid"><div class="kit-card"><span class="small-label">BUTTON STYLE SAMPLES · NOT INTERACTIVE</span><div class="kit-buttons"><span class="site-primary">Primary action</span><span class="kit-secondary">Secondary</span><span class="kit-outline">Outline</span></div></div>
+                <div class="kit-card"><span class="small-label">STATUS & BADGES</span><div class="kit-tags"><span class="status-badge mint">In progress</span><span class="status-badge apricot">Featured</span><span class="status-badge success">Success</span><span class="status-badge error">Error</span></div></div>
+                <div class="kit-card"><span class="small-label">TEXT HIERARCHY</span><h3 class="kit-title">A clear visual hierarchy.</h3><p class="kit-body">Supporting information remains readable across tinted surfaces and high-contrast controls.</p><small>Caption · Secondary token</small></div>
+                <div class="kit-card soft-card"><span class="small-label">SOFT SURFACE</span><h4>A subtle canvas</h4><p class="kit-body">Pastel accents should support clarity, not overpower it.</p><div class="progress-track"><div style="width:68%"></div></div></div></div>
+            </div>
+            <div id="gradient-view" class="preview-view" role="tabpanel" aria-labelledby="tab-gradient" hidden>
+              <div class="kit-header"><span class="site-overline">GRADIENT COMPOSITION</span><h3>Colors in dialogue.</h3><p>Xem cách màu chính hòa cùng màu nhấn và các tone trung gian.</p></div><div id="hero-gradient" class="hero-gradient"><span>01 — COLOR RELATIONSHIP</span><strong>Harmony<br>in motion.</strong><span class="gradient-caption">Từ hai sắc riêng biệt đến một hệ thống.</span></div><div id="gradient-cards" class="gradient-cards"></div>
+            </div>
+          </div>
+          <div class="canvas-footer"><span><span class="online-dot"></span> Live color mapping</span><span>100% LOCAL · KHÔNG GỬI DỮ LIỆU</span></div>
+        </div>
+
+        <div class="panel mixer-panel">
+          <div class="mixer-head"><div><span class="panel-index">03 / COLOR MIXER</span><h2>Pha hai màu</h2><p>Thử tỷ lệ hòa trộn và xem dải chuyển sắc theo OKLab hoặc sRGB.</p></div><div id="mixed-chip" class="mixed-chip"><i></i><span>#B8A5CC</span></div></div>
+          <div class="mix-picks">
+            <label>Màu A<select id="mix-a"></select></label><div class="mix-separator" aria-hidden="true">×</div><label>Màu B<select id="mix-b"></select></label>
+          </div>
+          <div id="mix-track" class="mix-track"><div id="mix-cursor" class="mix-cursor" aria-hidden="true"></div></div>
+          <div class="slider-top"><label for="mix-slider">Tỷ lệ pha A → B</label><output id="mix-value" for="mix-slider">50%</output></div>
+          <input id="mix-slider" type="range" min="0" max="100" step="1" value="50">
+          <div class="mixer-bottom"><div class="method-buttons" role="group" aria-label="Phương pháp pha màu"><button type="button" data-method="oklab" class="active">OKLab</button><button type="button" data-method="srgb">sRGB</button></div><div class="mix-actions"><button type="button" id="mix-accent" class="button subtle">Áp dụng Accent 1</button><button type="button" id="mix-accent-alt" class="button subtle">Áp dụng Accent 2</button></div></div>
+        </div>
+      </section>
+
+      <aside class="panel inspector-panel" aria-labelledby="inspector-title">
+        <div class="panel-heading inspector-header"><span class="panel-index">04 / COLOR INSPECTOR</span><h2 id="inspector-title">Bảng màu chi tiết</h2><p>Chỉnh từng token, cố định màu và kiểm tra độ tương phản.</p></div>
+        <div class="inspector-section">
+          <div class="field-head"><span class="field-label">Màu đang chọn</span><span class="field-note" id="selected-kind">ACTION</span></div>
+          <div id="selected-swatch" class="selected-swatch"><div><span id="selected-role-name">Primary action</span><strong id="selected-hex-label">#59449B</strong></div><input id="selected-color-native" type="color" value="#59449B" aria-label="Mở hộp chọn màu cho token"></div>
+          <div class="manual-edit"><label for="selected-hex-input">HEX</label><input id="selected-hex-input" inputmode="text" maxlength="7" spellcheck="false" value="#59449B" aria-label="Nhập mã màu HEX cho token"><button id="apply-hex" class="button compact secondary" type="button">Áp dụng</button><button id="lock-selected" class="lock-button" type="button" aria-pressed="false" title="Khóa màu hiện tại">Khóa</button></div>
+          <p class="helper" id="selected-help">Chọn bất kỳ token phía dưới để chỉnh riêng.</p><p id="hex-error" class="field-error" role="alert" hidden></p>
+          <div class="field-head tone-header"><span class="field-label">Dải sắc độ</span><span class="field-note">10 LEVELS</span></div>
+          <div id="tone-ramp" class="tone-ramp" aria-label="Dải sắc độ của màu đang chọn"></div>
+        </div>
+        <div class="inspector-section token-section"><div class="field-head"><span class="field-label">Semantic tokens</span><span id="token-total" class="field-note">21 COLORS</span></div><div id="token-list" class="token-list"></div></div>
+        <div class="inspector-section audit-section"><div class="audit-head"><div><span class="field-label">WCAG 2.2 AA</span><p>Kiểm tra 18 cặp màu chức năng</p></div><span id="audit-badge" class="audit-badge good">18 / 18</span></div><div class="audit-bar"><div id="audit-progress"></div></div><div id="contrast-list" class="contrast-list" aria-live="polite"></div><button id="auto-repair" class="button secondary audit-repair" type="button">Tự sửa cặp không đạt</button><p class="helper">Đây là phép đo trên màu đặc (opaque), chưa thay thế kiểm thử giao diện render, ảnh nền hoặc hiệu ứng trong suốt.</p></div>
+      </aside>
+    </main>
+
+    <footer class="app-footer"><div>CHROMA STUDIO <span>·</span> AGENT COMPANY OS / UI-UX DESIGN</div><div>Color decisions first. Better interfaces follow.</div></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    window.addEventListener("error", function (event) {
+      var banner = document.getElementById("boot-error");
+      var text = document.getElementById("boot-error-detail");
+      if (!banner || !text) return;
+      banner.hidden = false;
+      document.body.classList.add("boot-failed");
+      var shell = document.querySelector(".app-shell");
+      if (shell) shell.inert = true;
+      text.textContent = "Không tải được thành phần " +
+        ((event && event.filename) ? event.filename.split("/").pop() : "JavaScript") +
+        ". Giữ nguyên index.html, studio.css, studio.js, presets.js và color-engine.js trong cùng thư mục, rồi tải lại.";
+    }, true);
+    document.getElementById("boot-retry").addEventListener("click", function () {
+      window.location.reload();
+    });
+  </script>
+  <script src="presets.js"></script>
+  <script src="color-engine.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

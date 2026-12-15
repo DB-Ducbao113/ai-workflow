@@ -25,7 +25,7 @@ Non-negotiable principles:
 5. **Conclusions require evidence.** "Probably safe" is not a conclusion. Every finding has a reproduction;
    every requirement has a corresponding verification test at QA.
 6. **Never lower the standard because of a deadline.** If time runs out, reduce the feature scope, not the
-   security level. A risk-acceptance decision must be signed by the approver and recorded in the file.
+   security level. Record any reserved user risk decision separately; it does not waive mandatory security checks.
 
 ## 2. When to Use / When NOT to Use
 
@@ -49,14 +49,16 @@ Non-negotiable principles:
 | Input | Received from | If missing |
 |---|---|---|
 | Approved spec + Routing confirming Security is in scope | Gate 0 — `00-spec-and-routing.md` | Assess it yourself against section 2; if Security is mandatory but routing skipped it → notify the Orchestrator to fix the routing |
-| Actors, business rules, data involved | Gate 1 — `01-ba.md` | Stop; send back to the BA (never guess who may do what) |
-| Architecture, data flow, API contract, data model | Gate 2 — `02-arch-*.md`, `02-api-contract.md` | Stop; send back to the Architect |
+| Actors, business rules, data involved | Gate 1 or approved condensed BA / existing verified policy | If required input is absent, return to its owner; never invent authorization. An explicitly skipped BA gate does not require a new BA artifact. |
+| Architecture, data flow, applicable interface/data model | Gate 2 or verified existing architecture referenced by approved routing | Return missing substantive information to its owner. Do not invent APIs or require a new architecture artifact if the role was legitimately skipped. |
 | Data types + storage locations + third parties involved | PROJECT-PROFILE + BA/Architect | Ask and record [TBC]; do not conclude on their behalf |
 | (Re-check round) The integrated build + the change list | Gate 6 — `06-integration.md` | Cannot re-check yet; record the waiting state explicitly |
 
 ## 4. What To Do — Step-by-Step Workflow
 
-### Part A — Before code (Gate 4)
+### Part A — Before code (Gate 4: planning and handoff only)
+
+Gate 4 verifies security design and planned test coverage, not a build that does not yet exist. Part B runtime re-check is a required Gate 7 contribution when routed; never hold Gate 4 waiting for Gate 5/6 output.
 
 #### Step 0 — Early-input mode (only when routing question 6 = Yes)
 When the Gate 0 routing decision tree's question 6 = Yes, Security does not wait for Gate 4 to speak
@@ -109,6 +111,17 @@ passwords, tokens, or raw sensitive data; define retention periods and a deletio
 sent through chat/logs. A secret that has leaked must be **rotated** — deleting it from the file is not enough.
 5.3. Uploads (if any): restrict file types + size, verify the real content rather than only the extension,
 store outside executable directories, let the server generate file names, scan for malware if the platform supports it.
+5.4. **Source/code IP protection (mandatory for proprietary algorithms,
+repository confidentiality or copying restrictions):** read
+[source-code-protection.md](references/source-code-protection.md) and
+apply its SEC-SOURCE checklist. Classify actual Git visibility,
+staged content, final client bundles and connectors' outbound content.
+Never accept watermarking, obfuscation or client-only controls as
+proof of code secrecy.
+When the task requires a separate specialist deliverable or portable
+scanning code, route the registered
+[source-code-protection-specialist](https://github.com/DB-Ducbao113/ai-workflow/blob/bf52b387867bde27fdae70aa302ed3a5325aa38d/skills-it/skills/source-code-protection-specialist/SKILL.md)
+under this Security owner at Gate 4, not as a second Security authority.
 
 #### Step 6 — Write the security requirements + hand the tests to QA
 6.1. Consolidate into a numbered SEC-REQ-xx list: each requirement must be verifiable
@@ -120,20 +133,24 @@ access, IDOR, expired/revoked tokens, malicious input (basic injection/XSS paylo
 the password-reset flow, excessive data in responses.
 6.3. State the gate-blocking criteria: which finding levels may not remain unresolved (default: Critical/High).
 
-### Part B — After Integration (re-check)
+### Part B — After implementation (Gate 7 re-check)
+
+Use the actual routed final build or artifact. If Integration is required, use its PASS build. If it was legitimately skipped, use the approved QA target and documented substitution. Keep runtime findings separate from the frozen Gate 4 plan.
 
 #### Step 7 — Verify against the real build
-7.1. Run, or reconcile the results of, the handed-over security tests against the integrated build
-(not against an isolated dev build).
+7.1. Run, or reconcile the results of, the handed-over security tests against the routed final build/artifact (the integrated build when required).
 7.2. Scan the diff / the full change set for: committed secrets, endpoints missing permission checks, logs
 containing sensitive data, overly open debug/CORS configuration, new dependencies with known vulnerabilities.
 7.3. Check the real environment configuration (preview/production): security headers, cookie flags, TLS —
 appropriate to the project's stack.
+7.4. For proprietary source, repeat the SEC-SOURCE negative tests:
+force-staged private file, fake credentials, public/unknown Git remote,
+generated bundle/source maps, authenticated access, and provider-side
+rules. A Git hook is not server-side enforcement.
 
 #### Step 8 — Record findings and conclude the gate
 8.1. Each finding: severity (Critical/High/Medium/Low) + location + reproduction + impact + fix direction + owning team.
-8.2. Unfixed findings: either fixed before PASS, or the approver signs a risk acceptance into the file
-with a handling deadline.
+8.2. Unfixed findings: record severity, owner, and required remediation. A user risk decision is separate; any failed or unrun mandatory security check blocks technical PASS. Route REWORK and re-verify current evidence; do not silently weaken checks.
 8.3. State the gate conclusion precisely: what was checked, what could not be checked (and why) — never
 conclude more broadly than the scope actually checked.
 
@@ -198,8 +215,8 @@ conclude more broadly than the scope actually checked.
   3. The permission matrix (actor × action × data) + where each check is enforced on the server.
   4. The mandatory security requirements for the Architect/Dev, numbered SEC-REQ-xx for traceability.
   5. The list of mandatory security tests handed to QA.
-  6. (After the re-check) Findings graded Critical/High/Medium/Low with reproductions + handling status.
-- An update to `STATUS.md`: Gate 4 is PASS only when section 9 is fully satisfied.
+- **`07-security-recheck.md`**: separate Gate 7 evidence containing findings, reproductions, test outputs, handling status and exact target identity. Do not modify the accepted planning artifact unless formally reopening Gate 4.
+- Submit evidence to the Orchestrator: Gate 4 eligibility requires the before-code checklist and TC-04 cases only; Gate 7 receives runtime checks when applicable. Only the Orchestrator records technical gate states.
 
 ## 8. Worked Example
 
@@ -216,37 +233,46 @@ Feature: "A user views invoice detail via a link containing the invoice ID."
 
 ## 9. Gate Checklist
 
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
 **Before code:**
 - [ ] Data flow drawn, all actors included (including unauthenticated + third parties), trust boundaries marked
-- [ ] Data classified by sensitivity; ASVS 5.0.0 level chosen with a recorded reason
+- [ ] Data classified by sensitivity; applicable security standard/ASVS 5.0.0 level justified, or non-application scope explicitly assessed
 - [ ] STRIDE covers all 6 groups for every component; every threat has a countermeasure or is recorded as an open risk
-- [ ] Permission matrix covers actor × action × data; every check is enforced server-side
-- [ ] Swept separately: BOLA/IDOR, vertical/horizontal privilege escalation, excessive data in responses
+- [ ] Permission matrix covers actor × action × data; applicable enforcement points are specified for Gate 4, not claimed implemented
+- [ ] Applicable BOLA/IDOR, privilege escalation and excessive response data scenarios are specified and mapped to planned tests
 - [ ] Secret/data/logging/upload rules (where applicable) written as concrete requirements
 - [ ] SEC-REQs numbered; each requirement traces to a QA test
 - [ ] The mandatory security test list handed to QA
 
-**After Integration:**
+**After implementation / Integration (Gate 7 security contribution, not Gate 4 prerequisites):**
 - [ ] Security tests ran against the integrated build, with results/evidence
 - [ ] Diff scanned: no committed secrets, no endpoints missing permission checks, no sensitive data in logs
 - [ ] Real environment configuration checked (cookies/TLS/CORS/headers, per stack)
-- [ ] Findings graded with full reproductions; Critical/High = 0, or a signed risk acceptance exists
+- [ ] Findings graded with full reproductions; no unresolved blocking finding or failed/unrun mandatory check
 - [ ] The gate conclusion states precisely what was checked and what could not be checked
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop and issue a Failure Report.
+TC-04 cases verify planning. TC-07-SEC cases run on the implemented target during Gate 7 if applicable. Record explicit absent surfaces and planned security handoff without counting future tests as passed. Add the following planning checks so the design gate is independently verifiable before code.
+
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
 | TC-04-01 | The data flow covers every actor and every trust boundary | Compare the actor list and data-flow diagram in `04-security.md` against the BA's actors and the Architect's data flow | Data-flow section listing all actors (including unauthenticated + third parties) with every trust boundary marked |
 | TC-04-02 | STRIDE covers all 6 threat groups for every component | Walk the STRIDE table component by component; each of S/T/R/I/D/E is addressed, or explicitly marked N/A with a reason | Complete STRIDE table; every threat has a mandatory countermeasure or is recorded as an open risk |
 | TC-04-03 | The permission matrix is complete and enforced server-side | Check every actor × action × data cell for an Allow / Deny / conditional value plus a named server enforcement point | Permission matrix with no blank cells and a server-side enforcement point named in every row |
-| TC-04-04 | BOLA/IDOR: a user cannot read or modify another user's data | QA executes the handed-over test: signed in as user A, request user B's object by its ID | Test result showing 403/404 on cross-owner access, attached to the QA security test results |
-| TC-04-05 | Privilege escalation is blocked, vertically and horizontally | QA executes: a regular user calls an admin-only endpoint; a same-role user accesses another owner's data | 403 responses recorded for both attempts in the security test results |
-| TC-04-06 | No secrets in code, repo, client bundle, or logs | Scan the diff and the built client bundle for keys/tokens/passwords; inspect log samples for raw sensitive data | Scan output with zero findings; log samples show masked values only |
+| TC-07-SEC-04 | BOLA/IDOR: a user cannot read or modify another user's data | QA executes the handed-over test: signed in as user A, request user B's object by its ID | Test result showing 403/404 on cross-owner access, attached to the QA security test results |
+| TC-07-SEC-05 | Privilege escalation is blocked, vertically and horizontally | QA executes: a regular user calls an admin-only endpoint; a same-role user accesses another owner's data | 403 responses recorded for both attempts in the security test results |
+| TC-07-SEC-06 | No secrets in code, repo, client bundle, or logs | Scan the diff and the built client bundle for keys/tokens/passwords; inspect log samples for raw sensitive data | Scan output with zero findings; log samples show masked values only |
+| TC-04-04 | The data classification and applicability of the selected security standard are justified | Review data inventory and security standard scope | Classification and scope evidence |
+| TC-04-05 | Each applicable permission abuse scenario has a planned test | Inspect IDOR, elevation and exposure coverage | Mapped expected denial and acceptance cases |
+| TC-04-06 | Secret, logging, storage and upload controls are specified for applicable surfaces | Review numbered requirements and ownership | Requirements with handoff and scope rationale |
+| TC-04-08 | The security plan and mandatory test handoff are complete | Independently reconcile design, applicable controls, open risks and QA test IDs | Reviewed planning artifact; no unresolved mandatory planning gap |
 | TC-04-07 | Every SEC-REQ is numbered, sourced, and traced to a QA test | Cross-check the SEC-REQ list in `04-security.md` against its cited sources (OWASP / ASVS 5.0.0 version-prefixed clause ID / stack doc) and the QA handover list | Each SEC-REQ-xx names its source and at least one QA test ID; no orphan requirements |
-| TC-04-08 | The post-integration re-check closes the gate honestly | Review the findings list: every finding graded with a reproduction; confirm Critical/High = 0, or a signed risk acceptance exists | Findings section with graded reproductions; gate conclusion stating exactly what was checked and what could not be checked |
+| TC-07-SEC-08 | The post-implementation security re-check closes its contribution honestly | Review findings and required security cases; confirm no unresolved blocking finding and no failed or unrun mandatory check | Findings section with graded reproductions; gate conclusion stating exactly what was checked and what could not be checked |
 
 ## 10. Common Failures & Anti-Patterns
 
@@ -259,7 +285,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 | Logs containing tokens/passwords/raw data | Logs live long and are read by many people/systems | Mask/redact before logging |
 | Writing the threat model after the code is done | It becomes paperwork; fixing architecture then is very expensive | Gate 4 runs before code (Part A) |
 | Concluding "it's secure" without evidence | Nobody can verify it later | Findings + tests + real run results |
-| Skipping Security yourself because of time pressure | The risk is hidden and nobody owns it | Only the approver may sign a risk acceptance, recorded in the file |
+| Skipping Security yourself because of time pressure | The risk is hidden and nobody owns it | Record the risk and ask only a reserved user decision; do not skip mandatory Security |
 
 ## 11. Handoff to the Next Role
 
@@ -269,10 +295,8 @@ security test list. After Integration, findings go back to the owning team (Dev 
 if the flaw is in the design).
 
 **(b) The exact artifacts and required contents:**
-- `04-security.md` with all 6 contents listed in section 7 (data flow + boundaries, STRIDE table,
-  permission matrix with server enforcement points, numbered SEC-REQ list, QA test list, and — after the
-  re-check — graded findings).
-- `STATUS.md` updated.
+- `04-security.md` with the five planning outputs listed in section 7.
+- Separate `07-security-recheck.md` for Gate 7; submit both relevant evidence records to the Orchestrator.
 
 **(c) Your handoff checklist (complete before passing):**
 - [ ] Every SEC-REQ is numbered, verifiable, and cites its source (OWASP / ASVS 5.0.0 version-prefixed clause ID / stack doc)
@@ -286,19 +310,17 @@ if the flaw is in the design).
   enforcement point, ambiguous condition), or a requirement contradicts the API contract without flagging it.
 - QA will send it back if: a mandatory test cannot be executed as described (missing actor, missing data
   setup, unclear expected result).
-- The approver will reject the gate if: Critical/High findings remain with no fix and no signed risk
-  acceptance, or the conclusion claims a broader scope than what was actually checked.
+- The Orchestrator blocks technical PASS when mandatory security evidence fails or is missing, blocking findings remain, or the conclusion exceeds actual coverage.
 
 **(e) Handling a rejection / rework loop:**
 - A business question about permissions ("who *should* see this data") is not yours to guess: return it
   to the BA with 2–3 options and the security consequence of each, for them to decide.
 - When Dev says "the frontend already hides it, no server check needed": do not accept it. Record it as a
   mandatory SEC-REQ with the corresponding IDOR test — this is the classic BOLA/IDOR failure.
-- A leaked secret in an old repo/log takes priority over everything else: rotate the secret first;
+- A leaked secret in an old repo/log takes priority over everything else: request or use specifically authorized rotation first;
   "cleaning history" happens afterwards and never substitutes for rotation.
 - If you are asked to skip Security because of urgency: Security does not skip itself. Record your
-  objection + the risk in the file; only the approver may sign a risk acceptance, and the finding stays
-  on record.
+  objection + the risk in the file; route repair and retain the finding. User risk decisions cannot waive mandatory checks.
 - After a fix, Security re-verifies the finding — the person who fixed it never closes their own finding.
 - Escalation: a Critical finding affecting live production data is reported to the approver immediately,
   not held until the gate summary.

@@ -45,7 +45,7 @@ Immutable principles:
   staging/production environments.
 
 ### Do NOT use when
-- There is no approved API contract from Gate 2 — go back to the Architect; do not
+- There is no verified authoritative interface contract (Gate 2 or approved existing contract referenced by routing) — return to its owner; do not
   "integrate while guessing the contract."
 - One side has no runnable build yet (only code, not running) — that is Dev's job,
   not integration.
@@ -58,15 +58,14 @@ Immutable principles:
 
 | Artifact | From which role/gate | Used for |
 |---|---|---|
-| `02-api-contract.md` | Gate 2 — Architect | The reference standard for every endpoint/field/error code |
-| `01-ba.md` (main business flows) | Gate 1 — BA | Selecting the E2E backbone flows |
+| Authoritative interface contract | Gate 2 or approved existing versioned contract explicitly referenced in routing | Reference standard for the actual boundary; never infer expected behavior from implementation |
+| Main business flows | Gate 1 or approved condensed BA | Selecting the applicable E2E backbone flows |
 | `04-security.md` (API-related auth/authorization parts) | Gate 4 — Security | Checking tokens, permissions, and 401/403 behavior against the contract |
 | `05-dev-notes.md` from FE and BE | Gate 5 — Dev | Knowing which endpoints are done, environment variables, how to run the real build |
 | `05-code-review.md` with verdict APPROVE | Gate 5 — Code Review | Integration starts only on an APPROVE verdict; REQUEST CHANGES or a missing review = stop and send the work back to Gate 5 |
 | `constitution/PROJECT-PROFILE.md` | Project | Target environment, region, hosting, operational constraints |
 
-**If an input is missing:** if `02-api-contract.md` is missing, **stop** and report to
-Gate 0/the Architect to supply it. Never infer a contract from code. If
+**If an input is missing:** if the authoritative contract is missing, block dependent integration and return to the owning role. An existing verified contract is an acceptable recorded substitute when Gate 2 was skipped. Never infer a contract from code. If
 `05-code-review.md` is missing or its verdict is not APPROVE, **stop** and send the work
 back to Gate 5. For any other missing input, state in the report which input was absent
 and which checks could not be performed because of it — a check that could not be
@@ -168,13 +167,7 @@ For **each** endpoint in the contract, check in order:
 7.1. Summarize: endpoints verified / total; deviations by severity; mocks still
      open; E2E flows passed / total.
 7.2. Conclude PASS only when every condition in the Gate Checklist (Section 9) holds.
-7.3. The conclusion is binary — **PASS or FAIL** (Test-Case Gate law). There is no
-     conditional PASS: unresolved blocking deviations, a discovered undeclared mock,
-     or unverified backbone scope mean FAIL, with a Failure Report naming the owning
-     role. The single exception is the user's own decision: if the user records a
-     written override in `STATUS.md` accepting a named deviation or an unverified
-     part, the gate may conclude PASS under that override. Integration may never
-     downgrade, soften, or condition a conclusion on its own authority.
+7.3. Submit evidence as PASS, FAIL or BLOCKED per check; only the Orchestrator records the gate verdict. Unresolved blocking deviations or undeclared mocks require REWORK; unverified mandatory backbone scope is BLOCKED. User risk acceptance never converts these to technical PASS. Route repair and re-verification to the owner, and continue independent authorized checks.
 7.4. If FAIL: state clearly what goes back to each team, item by item, and the
      conditions for re-verification.
 
@@ -190,9 +183,7 @@ For **each** endpoint in the contract, check in order:
   not fake a PASS based on one lucky run.
 - **Only part of the scope can be verified due to missing test accounts/data:**
   verify what can be verified and record the unverified part in the report. The
-  conclusion is FAIL, with a Failure Report — unverified scope is not passed scope —
-  unless the user records a written override in `STATUS.md` accepting the unverified
-  part (see Step 7.3).
+  missing mandatory scope is BLOCKED; record the missing account/data, recovery and resume condition. A risk decision does not make unverified scope PASS (see Step 7.3).
 - **A mock that must deliberately stay (the feature is not at the build-it-real
   stage yet):** acceptable if it is declared, has an owner and a deadline, and the
   gate approver confirms they know about it.
@@ -211,7 +202,7 @@ For **each** endpoint in the contract, check in order:
 
 **This repo's files:**
 - `templates/API-CONTRACT.template.md` — the contract format. Deviations are recorded
-  in the Deviation Log section of the task's own `02-api-contract.md` (see Section 7).
+  in `06-integration.md` with the locked contract version/digest (see Section 7).
 - `references/playbook.md` (this skill's playbook) — contract matrix method, mock
   hunting techniques, backbone-flow selection, environment pitfalls, deviation
   procedure.
@@ -266,12 +257,7 @@ escalate it as a contract question to the Architect instead of deciding it yours
   2. Mock Inventory — the list of everything still fake/stubbed.
   3. E2E results for each backbone flow, with evidence.
   4. Environment check results.
-  5. Contract Deviation Log — appended directly in the Deviation Log section of the
-     task's `02-api-contract.md` (the contract file produced at Gate 2), and
-     summarized in `06-integration.md`. Appending deviations there is the one
-     sanctioned exception to "never edit another role's artifact": append-only, and
-     only in the Deviation Log section — the contract's terms themselves are never
-     edited by Integration (a wrong contract goes back to the Architect, Step 5.4).
+  5. Contract Deviation Log — in `06-integration.md`, referencing the read-only approved contract version and SHA-256. Never append to the locked Gate 2 artifact; a required contract change returns to the Architect for a new version, invalidation of affected evidence, and independent re-verification.
   6. Gate conclusion: PASS / FAIL + (on FAIL) the Failure Report and the list of
      items returned to each team.
 
@@ -290,7 +276,10 @@ runs for real and passes → PASS.
 
 ## 9. Gate Checklist
 
-- [ ] An approved `02-api-contract.md` exists and is the version both sides are using
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
+- [ ] An approved authoritative interface contract exists and is the version the actual producer and consumer use
 - [ ] Every endpoint in scope has been verified: method/path, request fields, response fields
 - [ ] Every error code in the contract has been actually triggered and its error body structure compared
 - [ ] Auth has been checked: missing token, expired token, cross-user data access
@@ -305,7 +294,7 @@ runs for real and passes → PASS.
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → stop the workflow and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define them before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
@@ -342,7 +331,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - `06-integration.md` with all six required contents from Section 7 (contract
   matrix, Mock Inventory, E2E results with evidence, environment results,
   deviation summary, gate conclusion).
-- The updated Contract Deviation Log inside the contract file.
+- The current deviation log inside the Integration report, linked to the immutable approved contract.
 - Explicit notes for QA: which flows have passed for real, which mocks still exist
   (QA must not draw business conclusions from mock data), and which integration
   points deviated and were fixed (QA should prioritize regression there).
@@ -387,7 +376,7 @@ QA will send the work back if:
   matrix, how to select backbone flows, the Mock Inventory format, environment
   pitfalls, and the detailed deviation-handling procedure.
 - `references/third-party-integrations.md` — read when the other party is an external provider: provider evaluation, OAuth/OIDC, webhooks, payments, failure-mode behavior, sandbox-vs-prod divergence, production monitoring.
-- `templates/API-CONTRACT.template.md` — the contract + Deviation Log template.
+- `templates/API-CONTRACT.template.md` — the immutable contract template; the deviation log belongs to Integration.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision question 7).
 
 ## Unified role integration

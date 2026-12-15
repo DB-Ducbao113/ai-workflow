@@ -42,7 +42,7 @@ Non-negotiable principles:
 
 | Input | From which role/gate | Required? | If missing or contradictory |
 |---|---|---|---|
-| `00-spec-and-routing.md` in APPROVED state (with confirmed Playback + Clarifications) | Orchestrator — Gate 0 | Yes | Stop and send it back to the Orchestrator — never work on a DRAFT spec |
+| `00-spec-and-routing.md` in APPROVED state (with evidenced scope authority + Clarifications) | Orchestrator — Gate 0 | Yes | Stop and send it back to the Orchestrator — never work on a DRAFT spec |
 | `constitution/PROJECT-PROFILE.md` | The project repo | Yes, if it exists | Record `[TBC]` for any item that depends on the profile |
 | The project's existing business documents (current rules, operating processes, glossary) | The project | Yes, if they exist | Research them yourself first; ask the Orchestrator/user when they cannot be found |
 | `templates/BA.template.md` | This repo | Yes | — |
@@ -96,7 +96,7 @@ Non-negotiable principles:
 ### Step 9 — Prioritize and package
 9.1. Assign MoSCoW to every story (criteria in the playbook); the Must set must be the true minimum without which the feature is meaningless — if everything is Must, prioritization is not finished.
 9.2. Compile the list of still-open `[TBC]`/`[ASSUMPTION]` items with an owner and a blocking level (blocks Dev / does not block).
-9.3. Self-review against the checklist in Section 9, update `STATUS.md`, and hand off per Section 11.
+9.3. Self-review against the checklist in Section 9, submit evidence to the Orchestrator, and hand off per Section 11.
 
 ### Handling hard cases
 
@@ -185,6 +185,9 @@ Feature: **online appointment booking for a small clinic, on a SaaS website.**
 
 ## 9. Gate Checklist (Gate 1 — self-check before presenting for approval)
 
+Conditional controls follow the canonical [scope and phase policy](../../workflow/MASTER-WORKFLOW.md#conditional-controls-and-phase-boundaries). Record genuine absent surfaces through the independently checked applicability record; never treat unrun mandatory work as PASS. The canonical checklist and the approved task scope determine the evidence required.
+
+
 - [ ] Gate-in: the spec is APPROVED; every contradiction found in Step 1 was returned to the Orchestrator in writing
 - [ ] Actors are complete, including system/automated actors where they exhibit business behavior
 - [ ] The glossary defines every core term and matches the project's existing definitions
@@ -200,11 +203,11 @@ Feature: **online appointment booking for a small clinic, on a SaaS website.**
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define the test cases before working, run all of them, 100% PASS to proceed — any FAIL → stop the gate and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define the test cases before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
-| TC-01-01 | Work started only on an APPROVED spec: the input spec's status is APPROVED with a confirmed playback, not DRAFT | Open `00-spec-and-routing.md` and check its status and the recorded playback confirmation before writing anything | The spec's APPROVED status line and confirmation record cited at the head of `01-ba.md` |
+| TC-01-01 | Work started only on an APPROVED spec: the input spec's status is APPROVED by the Orchestrator with evidenced scope authority, not DRAFT | Open `00-spec-and-routing.md` and check its status and the recorded scope authority before writing anything | The spec's APPROVED status line and authority record cited at the head of `01-ba.md` |
 | TC-01-02 | Every business rule containing a number states the number's source | Sample every BR-xx with a numeric value and trace it to a Clarifications answer, an existing policy, or a `[PROPOSED — VALIDATE]` label | The BR list in `01-ba.md`, each numbered rule carrying its source citation |
 | TC-01-03 | Every user story passes INVEST, and stories failing Small/Testable were split with dependencies recorded | Check each US-xx against the INVEST checklist in `references/playbook.md` | Per-story INVEST check results recorded in `01-ba.md` |
 | TC-01-04 | Every story has ≥3 happy-path AC and ≥2 boundary/error AC, all in Given/When/Then form with an observable "Then" | Count the AC per story and inspect each AC's format and "Then" clause | The AC tables in `01-ba.md` showing the per-story counts and G/W/T format |

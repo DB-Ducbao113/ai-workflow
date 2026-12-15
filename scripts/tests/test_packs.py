@@ -131,7 +131,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("design-media", offline=True), 0)
         registry = json.loads(packs.REGISTRY.read_text())
         skills = {item["id"]: item for item in registry["skills"]}
-        self.assertEqual(len(skills), 27)
+        self.assertEqual(len(skills), self.expected_skill_count("design-media"))
         self.assertEqual(skills["fframes-video"]["owner"], "ui-ux-design")
         self.assertEqual(skills["fframes-video"]["gate"], "3")
         refs = self.root / "skills-it/skills/fframes-video/references"
@@ -148,7 +148,7 @@ class PackInstallTests(unittest.TestCase):
         self.assertIn("Planned skills", (self.root / "skills-it/skills/film-postproduction/references/editing-roadmap.md").read_text())
         self.assertIn("never represented as a final film", (self.root / "skills-it/skills/storyboard-animatic/SKILL.md").read_text())
         self.assertEqual(packs.install("design-media", offline=True), 0)
-        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 27)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), self.expected_skill_count("design-media"))
 
     def test_both_domain_packs_install_without_duplicate_skills(self):
         self.assertEqual(packs.install("dev", offline=True), 0)

@@ -79,8 +79,8 @@
     {
       "name": "design-media",
       "branch": "packs/design-media",
-      "commit": "4b703c0f4ee15184fac52a721b50ca3940173bac",
-      "purpose": "Video direction, voice casting/VO auditions, storyboards, animatics, sound, picture lock and delivery QA",
+      "commit": "1538a3194fe28bf1af4386383831544ff96e807d",
+      "purpose": "Video direction, 2D frame animation, voice casting, storyboards, sound, picture lock and delivery QA",
       "skills": [
         "direct-video",
         "fframes-video",
@@ -89,14 +89,15 @@
         "director-performance",
         "film-postproduction",
         "video-production-pipeline",
-        "voice-casting-direction"
+        "voice-casting-direction",
+        "2d-frame-animation"
       ]
     },
     {
       "name": "dev",
       "branch": "packs/dev",
-      "commit": "539ea1f2fee05e4fa6b7b445dec95e754bd1f860",
-      "purpose": "Codebase graphs, modular refactoring, automated testing, safe shell and CI/CD",
+      "commit": "fd23abdcba5c521afd849d93474da4453cc93b1d",
+      "purpose": "Codebase graphs, modular refactoring, automated testing, safe shell, CI/CD and source-faithful prose editing",
       "skills": [
         "graphify-codebase",
         "meta-developer-platform",
@@ -107,7 +108,8 @@
         "automated-test-strategist",
         "ci-pipeline-engineer",
         "safe-shell-engineer",
-        "developer-experience-engineer"
+        "developer-experience-engineer",
+        "humanizer"
       ]
     },
     {
@@ -138,7 +140,7 @@
     {
       "name": "security",
       "branch": "packs/security",
-      "commit": "9ac0ec1ecd39d4d0d1f8fad0029d0804cf762b46",
+      "commit": "bf52b387867bde27fdae70aa302ed3a5325aa38d",
       "purpose": "Threat modeling, authentication, supply-chain defense and Kubernetes hardening",
       "skills": [
         "source-code-protection-specialist",

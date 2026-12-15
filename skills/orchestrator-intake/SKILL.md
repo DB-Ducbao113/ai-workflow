@@ -1,8 +1,44 @@
 ---
 name: orchestrator-intake
-description: Entry point for EVERY new task. Use when a user gives a new, brief, or vague request — "build X", "redesign the UI", "add a feature", "fix this", a feature idea, a redesign, a bug report, or any work request — before any analysis, design, planning, or code. Clarifies intent with targeted questions (never guesses), confirms understanding via playback, writes a Spec-Driven Development spec with EARS requirements and recorded clarifications, and routes the work to the right specialist role-skills (BA, architect, UI/UX, security, developer, integration, QA, release) using a 12-question decision tree. Keywords: intake, clarify, clarification questions, spec, SDD, routing, triage, gate 0, new task, vague request.
+description: 'Entry point for EVERY new task. Use when a user gives a new, brief, or vague request — "build X", "redesign the UI", "add a feature", "fix this", a feature idea, a redesign, a bug report, or any work request — before any analysis, design, planning, or code. Resolves documented facts and delegated technical decisions, asks only genuinely missing material questions, records scope playback and authorization, writes a Spec-Driven Development spec with EARS requirements and recorded clarifications, and routes the work to the right specialist role-skills (BA, architect, UI/UX, security, developer, integration, QA, release) using a 12-question decision tree. Keywords: intake, clarify, clarification questions, spec, SDD, routing, triage, gate 0, new task, vague request.'
 license: MIT
 metadata: {version: "3.6.4"}
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event Stop; fi'
+          timeout: 15
+  SessionStart:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event SessionStart; fi'
+          timeout: 15
+  PreCompact:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event PreCompact; fi'
+          timeout: 15
+  PostCompact:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event PostCompact; fi'
+          timeout: 15
+  SubagentStop:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event SubagentStop; fi'
+          timeout: 15
+  SessionEnd:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event SessionEnd; fi'
+          timeout: 15
+  StopFailure:
+    - hooks:
+        - type: command
+          command: 'if [ -f "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" ]; then python3 "${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py" event StopFailure; fi'
+          timeout: 15
 ---
 
 # Orchestrator / Intake — Gate 0
@@ -17,13 +53,35 @@ The Orchestrator is the front desk and coordinator of the agent company. It owns
 
 Non-negotiable principles:
 
-- **Never guess.** Anything unclear that *would change the outcome* must be asked about, or recorded as `[ASSUMPTION]` / `[TBC]` in the spec. Silent guessing is the most serious Gate 0 failure.
-- **Do not do other roles' work.** The Orchestrator does not write detailed BA documents, design UI, choose technology, write code, or test. If you catch yourself doing another team's work — stop and route it to the right team.
-- **Evidence-based authority.** Evaluate technical gates within authorized scope; ask only for missing material decisions or permissions. The user supervises and may override.
+- **Never invent.** Resolve known facts and delegated technical choices; record bounded reversible assumptions with risk and revisit trigger. Ask only genuinely unresolved material user decisions; never assume reserved authorization.
+- **Keep role ownership and coordination.** Route work to its owner and independently check evidence. If the host has no separate worker capability, execute the authorized owner role explicitly with separate independent verification where available; never claim a worker or independent check that did not occur. Do not abandon executable work just because a dispatch tool is absent.
+- **Evidence-based authority.** Own technical gate decisions, recovery and progression within authorized scope. Apply the decision and recovery law in MASTER-WORKFLOW.md. Ask only genuinely missing material user decisions; never equate approval with evidence.
 - **The original wording is evidence.** The original request is stored word for word; all interpretation lives in separate sections and is never edited back into the original.
 - **The spec says WHAT + WHY, never HOW.** Technology, architecture, and libraries are the Architect's decisions at a later gate.
 
 ## Mandatory worker supervision
+
+For a timeboxed hackathon with 3–5 teammates, route
+[`hackathon-delivery`](https://github.com/DB-Ducbao113/ai-workflow/blob/5c0c8900feada0efa39e3d3fce55ea774ebbd6d7/skills-it/skills/hackathon-delivery/SKILL.md)
+inside this same Gate 0 and apply
+[`HACKATHON-24H.md`](../../workflow/HACKATHON-24H.md).
+Prioritize a small demonstrable MVP without bypassing mandatory
+Security, independent Code Review and QA. Treat unannounced sponsor
+themes, AI/reusable-code rules and submission requirements as UNKNOWN,
+not as permission to prebuild and submit a contest product.
+
+**Context/learning discipline:** For heavy or recurring work, use the
+[selective ECC adaptation](../../workflow/ECC-ADAPTATION.md).
+First narrow source retrieval with Graphify and read only active
+callers/current file spans (at most three evidence-seeking
+iterations). Before session compaction or a major phase change,
+persist the current task checkpoint and next action; compaction
+alone is not completion. Repeated owner corrections can be proposed
+as *project-scoped* lessons using the opt-in
+`scripts/learned-patterns.py` tool after validating evidence.
+Do not scrape raw prompts/tool logs, auto-promote a lesson to
+global policy, or install ECC hooks. The normal loop ledger and
+Orchestrator verdict remain authoritative.
 
 Apply [worker and handoff guards](../../workflow/WORKER-GUARDS.md) to every dispatch/resume, result acceptance, and dependency transition. Query worker tools, bind task/worker/dispatch IDs, reject stale observations or progress, and preserve input/output hashes. Verify gate reports with the mandatory role key before PASS. Record an independent checker and return failures to their owner; keep unaffected work moving. Workers cannot certify their own PASS. Missing host capability is UNKNOWN/BLOCKED, never fabricated health evidence.
 
@@ -41,10 +99,10 @@ actual mobile frameworks and evidence targets before dispatching platform work.
 - The task touches multiple teams (FE + BE + data…) and nobody has decided the scope or the order yet.
 - The user changes the scope of an in-flight task mid-way → re-run Gate 0 for the changed part.
 
-**Do NOT use when:**
+**Use a reduced intake or resume instead of a new full Gate 0 when:**
 
 - A purely informational question ("what does this API return?") that creates no work.
-- A trivial, 100%-clear change with no product-behavior impact (fix a typo in UI copy, change one display constant) → use the fast lane in Step 7.4, but still log one line in the task record.
+- A trivial, clear low-risk change → do use the shortened Gate 0 fast lane in Step 7.4, not a full multi-role intake.
 - The task has already passed Gate 0 and sits at a later gate; return here only when scope changes or the spec turns out to be wrong.
 - A production incident is unfolding: handle it first under the incident process; run Gate 0 afterwards to record the decisions.
 
@@ -55,7 +113,7 @@ What you receive, where it comes from, and what to do if it is missing:
 | Input | From which role/source | Required? | If missing |
 |---|---|---|---|
 | The user's original request, verbatim | The requester | Yes | Do not start |
-| `constitution/PROJECT-PROFILE.md` (stack, design system, brand, prohibitions, hosting) | The project repo | Yes, if it exists | Record `[TBC]` in the spec and ask the user during the question rounds |
+| `constitution/PROJECT-PROFILE.md` (stack, design system, brand, prohibitions, hosting) | The project repo | Yes, if it exists | If absent, inspect actual project conventions; record only material unresolved constraints and ask only if a reserved decision is needed |
 | Related prior artifacts (spec/ADR/BA docs of a related feature, if the task modifies or extends one) | Earlier gates/tasks | Yes, if they exist | Research them yourself before asking; never ask about something already documented |
 | `workflow/ROUTING-MATRIX.md` | This repo | Yes — used in Step 7 | — |
 | `templates/SPEC.template.md` | This repo | Yes — used in Step 6 | — |
@@ -74,7 +132,7 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 1b.3. **Coverage check (zero-drop rule).** After drafting the spec, re-read the original input segment by segment and verify EVERY segment maps to at least one inventory row. Any segment with no mapping is a process defect: handle it (add the requirement, ask about it, or record it as explicitly out of scope with a reason) — never leave it silently unmapped. Report the coverage result in the spec: "Segments: N · Mapped: N · Unmapped: 0".
 1b.4. **Conflicts inside the input.** If two segments contradict each other, do not pick one silently: log both in Clarifications as a decision question for the user.
 1b.5. **Detail is binding.** Numbers, names, orderings, prohibitions ("do not…", "must…", "only…") in the input are requirements, not flavor text. Carry them into the spec verbatim in meaning; if a detail seems wrong or impossible, flag it as a question — do not quietly correct or drop it.
-1b.6. Short inputs (a few lines) skip segmentation, but the zero-drop rule still applies to every clause.
+1b.6. Short inputs use a minimal inventory of the actual material clauses (one row is enough for a single-clause request). Every gate-ready spec requires a reconciled tally and unique S-IDs; no lengthy decomposition ceremony for a simple task.
 
 ### Step 2 — Research context yourself (before asking anything)
 2.1. Read `PROJECT-PROFILE.md`: stack, design system, brand, list of prohibitions, device/budget constraints if any.
@@ -85,15 +143,15 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 ### Step 3 — Score the ambiguity
 3.1. Score 8 dimensions (full rubric in `references/playbook.md`): Goal · User · Scope · Expected behavior · Constraints · Success criteria · Reference examples · Out of scope. Each dimension: Clear (0) / Vague (1) / Unknown (2).
 3.2. The total decides how to ask:
-   - **0–3:** one quick round of ≤3 questions for the remaining vague dimensions, then write the spec.
-   - **4–9:** full questioning, 1–2 rounds, per Step 4.
-   - **10–16:** never guess; full questioning + you MUST offer concrete options for the user to pick from; consider proposing the task be split into smaller tasks.
+   - **0–3:** zero questions if resolved; otherwise ask only the remaining material questions (≤3), then complete the spec.
+   - **4–9:** resolve known facts and delegated decisions first; question only remaining material gaps, per Step 4.
+   - **10–16:** never invent; narrow the task using evidence, provide concrete options for genuinely reserved decisions, and split independent authorized work where useful.
 3.3. Record the ambiguity score and the vague dimensions at the end of `00-idea.md`, so the approver can see why they were asked a lot or a little.
 
 ### Step 4 — Ask clarifying questions (Clarify)
-4.1. **Limits:** at most 5 questions per round, at most 2 rounds. If things are still vague after 2 rounds → record `[ASSUMPTION]` with its risk in the spec; do not run a third round unless the user asks for one.
+4.1. **Limits:** at most 5 questions per round, at most 2 rounds. After 2 rounds, record only bounded reversible assumptions with risk and revisit triggers. Do not assume unresolved reserved decisions; send an actionable question or record the outstanding question as WAITING_USER. Continue independent work.
 4.2. **Order:** questions whose answer changes the work the most come first (scope > behavior > constraints > aesthetics).
-4.3. **Format of each question:** prefer A/B/C options plus a **proposed default**: "If you don't choose, I will understand it as [X] — is that right?" so the user only needs to confirm or correct.
+4.3. **Format of each question:** prefer A/B/C options plus a **proposed default**: "I recommend [X] because [reason]. Which option do you authorize?" for a reserved decision; never infer consent from silence.
 4.4. **Cover all 6 question groups** (full question bank in the playbook):
    - **WHY:** what the real problem is (use the 5 Whys — keep asking "why" until you reach a cause, not a symptom), why now, and what happens if nothing is done.
    - **WHO/WHERE:** who uses it, who is affected, on which screen/flow/platform.
@@ -104,42 +162,145 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 4.5. **Do NOT ask:** anything you could find in Step 2; technical questions (which framework/DB/library — that is the Architect's job); questions where every answer leads to the same work anyway.
 4.6. Record every question and answer in the spec's Clarifications section (Step 6) — answers must not live only in chat.
 
-### Step 5 — Playback (read your understanding back for confirmation) — NEVER SKIP
-5.1. After questioning, summarize in 5–7 lines using the format in the "Recording formats" subsection below.
-5.2. Until the user has confirmed the playback (or finished correcting the parts they flagged) → **do not write the spec**.
-5.3. If the playback gets heavily corrected (>2 core points): update your understanding and play back a second time. This is not a failure — this is the gate doing its job.
+### Step 5 — Playback and scope authority (record; do not impose blanket confirmation)
+5.1. Record the 5–7 line playback using the format below, with source of authority and decision rationale.
+5.2. Write the draft spec immediately using known facts, even if material decisions remain. Explicitly mark unresolved parts; run draft verification and resolve safe gaps. If the user's clear request, prior approved artifacts or delegation already establish the scope, record EXISTING_AUTHORIZATION; an actual new user answer is EXPLICIT_DECISION. No second confirmation is required. Never fabricate a confirmation.
+5.3. If a material decision remains, actually send the question with evidence, options and recommendation; set WAITING_USER only for affected dependencies. Correct the playback/spec on reply, rerun affected checks and continue without asking for a second approval.
 
 ### Step 6 — Write the Spec (Spec-Driven Development)
-6.1. Copy `templates/SPEC.template.md` to `00-spec-and-routing.md` and fill in every section; for a section that does not apply, write "Not applicable — [reason]" instead of deleting it.
+6.1. Copy `templates/SPEC.template.md` to `00-spec-and-routing.md` and fill in every section, including the authority record; for a section that does not apply, write "Not applicable — [reason]" instead of deleting it.
 6.2. Write functional requirements in **EARS** form: "WHEN [event] THE SYSTEM SHALL [behavior]" / "WHILE [state]…" / "IF [bad condition] THEN…" (full pattern table in the playbook). Give every requirement an ID (REQ-xx) so BA and QA can trace to it.
 6.3. Success criteria must be **measurable** ("loads in < 2s on 4G", "100% of AC pass") — never write "beautiful", "smooth", or "better" without a way to measure it.
 6.4. The Out of Scope section is mandatory and must be specific (name the things that will not be done), never a generic "everything else".
 6.5. Self-review the spec once: does it contain any technical solution? Can any requirement be read two ways by two readers? Does every `[TBC]` have an owner and a date by which it must be settled?
-6.6. **Machine-check completeness:** run `python3 scripts/verify-spec.py` on the spec file. A rejected spec is incomplete by definition (Spec law) — fix the findings and re-run before Step 8; never present a rejected spec as ready for approval.
+6.6. **Machine-check completeness:** run `python3 scripts/verify-spec.py <spec>` for completeness and `python3 scripts/verify-spec.py --gate-ready <spec>` before PASS. Repair findings within authority and rerun. Complete routing before final validation; unresolved material decisions block PASS, not drafting or safe independent work.
 
 ### Step 7 — Route the work to the right teams
-7.1. Apply `workflow/ROUTING-MATRIX.md`: answer the **12-question decision tree** for this specific task and record the answer to each question in the Routing Decision (not just the conclusion).
-7.2. Cross-check against the routing table by task type; if the two tools disagree, take the option with **more teams** and record why.
-7.3. For each team, the Routing Decision must state: Mandatory / Conditional (what the condition is, who confirms it) / Skipped (the reason) + the running order + which teams may run in parallel + each team's input→output.
-7.4. **Fast lane:** only when the task changes no behavior, changes no layout, and touches no auth/money/personal data → shortened route: Dev → QA cross-check. Record "LANE: FAST" and which conditions allow this lane.
+7.1. Apply `workflow/ROUTING-MATRIX.md`: answer the **12-question decision tree** for this specific task and record exactly one Q01–Q12 YES/NO answer with reason in §11 as prescribed by SPEC.template.md (not just the conclusion).
+7.2. Cross-check against the routing table by task type; if applicable routing rules disagree, enforce the stricter applicable risk requirement and record why; never add unrelated layers.
+7.3. Record conditional-control applicability and specific evidence in §11 before execution; missing applicability remains required. For each team, the Routing Decision must state: SELECTED / SKIPPED with exact canonical role ID, resolved applicability and reason + the running order + which teams may run in parallel + each team's input→output.
+7.4. **Fast lane:** only when the task changes no behavior, changes no layout, and touches no auth/money/personal data → shortened route: Dev → independent review/QA cross-check. Record "LANE: FAST" and which conditions allow this lane.
 7.5. Default order: BA → Architect → UI/UX → Security → Dev → Integration → QA → Release. Any change to this order needs a recorded reason in the Routing Decision.
+7.5a. Apply the selective allocation policy in `workflow/UNIFIED-SKILLS.md`: filter the request by requirement, owner and dependency, choose the minimum sufficient executable skill set, and create `dispatch-plan.json`. Keep one dedicated worker slot per selected skill, with the prime as the sole Orchestrator. Resolve candidate owners and prerequisites explicitly; do not spawn the resolver output. Run `python3 scripts/validate-skill-registry.py --verify-dispatch-plan <path>` before any dispatch. Send each worker only its scoped work packet and applicable references. Start only ready independent work; revalidate on scope change.
+7.5c. Before deciding that FE, BE, DB, Security, SRE or 3D capabilities are missing, consult the [role capability roster](../../workflow/ROLE-CAPABILITY-COVERAGE.md) and use `python3 scripts/role-capabilities.py --role <canonical-id>` when available. Select `database-engineer`, `3d-environment-artist`, `3d-cinematic-production`, `3d-scene-qa` or `site-reliability-engineer` only if the task needs their distinct deliverables. The existing canonical 10 Gate owners retain all approvals; no new department, duplicate core skill, or specialist fan-out is allowed.
+7.5d. For character requests, distinguish original model (`3d-character-artist`) from armature/skin/face animation (`3d-character-rigger`); use existing video and QA skills only when needed. Do not represent a stylized 23-bone/8-Blink-morph demo as photoreal, FACS-complete, IK locomotion, mocap-retarget or production approval.
+7.5b. **Per-task capability recommendations:** For every new task, apply [TASK-TOOL-RECOMMENDATIONS.md](../../workflow/TASK-TOOL-RECOMMENDATIONS.md) after selecting the applicable skill IDs. Compare the actual registered skills and host availability; recommend relevant **existing** skills, only evidenced missing capabilities, up to three beneficial native commands (`/goal`, `/plan`, `/review`, etc. when supported), and a task-appropriate model/effort from the host-aware policy. Record this as `TASK-TOOL-RECOMMENDATIONS.md` in the task folder using [TASK-TOOL-RECOMMENDATIONS.template.md](../../templates/TASK-TOOL-RECOMMENDATIONS.template.md); summarize the useful findings once near the task kickoff. If no extra skill/command is needed, explicitly say so, not a forced `/goal`. Reassess on follow-up only when scope or host capability changes. Recommendations do not add workers, install skills, change model settings, or defer authorized execution.
 7.6. **Condensed BA (when routing skips the BA):** the Orchestrator condenses the BA essentials — the actors, the top user stories, and acceptance criteria for the main flow — into the spec itself, in a clearly marked `[CONDENSED BA]` block. Downstream roles treat that block as the BA input (see the substitution rule in `workflow/ROUTING-MATRIX.md`); a missing `01-ba.md` must never deadlock a task whose routing skipped the BA.
 
-### Step 8 — Present Gate 0 for approval and open STATUS
+### Step 8 — Evaluate Gate 0 and continue execution
 8.1. Create `STATUS.md` from the template with Gate 0 pending evaluation.
 8.2. Record playback, spec, routing, and the `[ASSUMPTION]`/`[TBC]` list for user oversight.
-8.3. Evaluate Gate 0 against its checklist and evidence; record the Orchestrator verdict in STATUS and hand off only after PASS. Ask the user only when a decision or authorization is genuinely missing; the user can supervise and override.
+8.2a. Record the per-task skills, native command, model and effort recommendations with availability/uncertainty in `STATUS.md`; do not mislabel a repo skill as installed in a specific host. This advisory assessment is not a Gate verdict or an external install authorization.
+8.3. Independently check the spec and scope record, run the gate-ready and gate-report verifiers, and record the verdict. For a provisional PASS, mark the spec APPROVED, rerun gate-ready, the gate-report verifier and independent checks against final bytes, record final digests and technical PASS, then immediately dispatch the next authorized work. If REWORK, fix or route and recheck; if WAITING_USER, send the exact decision question; if BLOCKED, attempt safe recovery and record the resume condition. Continue independent authorized work. Do not return only a plan/status when executable work remains.
 8.4. **Coordination continues after Gate 0.** The Orchestrator stays the coordinator for the whole task: it records every gate verdict in STATUS.md (roles submit their status content; only the Orchestrator marks a gate PASS, based on the checklist and evidence), and it runs or schedules the **Pre-Implementation Consistency Audit** after Gate 4 — the read-only cross-check of the complete planning set that must come back clean before Gate 5 starts (see `workflow/MASTER-WORKFLOW.md`).
 
 ### Handling hard cases
 
+**Step 9 — Run the entire task to verified closure (mandatory skill behavior).**
+This rule is part of this SKILL.md. It works with ordinary file and command tools; no
+Chat On Steroids, Stop hook, scheduler, separate worker process, or other specific
+host integration is required to follow the workflow. `workflow/EXECUTION-LOOP.md`
+defines the detailed ledger transitions and optional runtime integrations.
+
+9.1. **Enumerate the entire finish line.** Translate every authorized requirement,
+selected role, required gate, regression, handoff, and final audit into an explicit
+node in `loop-plan.json`. Include a `closure` check that depends transitively on
+ALL nodes. The end of a subtask, worker assignment, phase, checklist, or chat
+message is NEVER the end of the parent task. If a task is decomposed into child
+tasks, the parent closure depends on the verified completion of every in-scope
+child. Do not silently recategorize remaining requirements as future backlog.
+
+9.2. **Resume before dispatching.** Read the existing task folder, `STATUS.md`,
+`dispatch-plan.json`, `loop-plan.json`, ledger and evidence. Reconcile reserved,
+running and submitted attempts with actual outcomes before starting new work.
+Initialize the ledger only once. Preserve already accepted, still-current work;
+never restart Gate 0 or duplicate irreversible operations just because the
+conversation or an agent was interrupted.
+
+9.2a. **Bind the real prime session to the task for lifecycle hooks.** In a
+hook-capable host, follow [lifecycle hook instructions](../../docs/HOOKS-RUNTIME.md)
+and bind the actual session ID with the included script. Codex users can arm
+the next session event if the session ID is not exposed at the command line.
+Only one explicit active task owns a session at a time; an unrelated/unbound
+session remains unaffected. A skill hook is optional runtime reinforcement;
+perform the loop even if the host does not support it or the binding is absent.
+
+9.3. **Execute a repeatable action loop, not a one-shot plan:**
+
+```text
+while task is not independently verified COMPLETE:
+    persist observations and the current checkpoint
+    get next decision from execution-loop.py TASK next
+    if CONTINUE: execute each dependency-ready action, then loop again
+    if worker result: verify the exact handoff; ACCEPT or route REWORK; loop again
+    if worker failed: isolate the old attempt; replace or execute the role safely; loop again
+    if an input/evidence changed: invalidate affected work; rerun checks; loop again
+    if CHECKPOINT: pursue remaining independent work; record real blocker and resume action
+    if COMPLETE: perform the final coverage and evidence audit; assert-complete
+    exit successfully only after the complete audit and assert-complete both pass
+```
+
+9.4. **Never stop at an intermediate success.** After every tool result, worker
+report, accepted gate, correction or test run, persist the outcome and immediately
+identify and execute the next ready action. A worker saying DONE only means its
+assigned deliverable is submitted. A gate PASS only unlocks the next applicable
+gate. A successful command, green test count, or partial report does not certify
+any requirement that its evidence does not cover. The Orchestrator owns the
+entire queue until the last applicable node has been verified.
+
+9.5. **Recover without discarding progress.** Send precise rework to a responsive
+worker. When it has demonstrably failed or cannot recover, record WORKER_FAILED,
+cancel or safely isolate its old attempt, and create a replacement for the SAME
+skill and scoped assignment with a new dispatch ID. Retain independently accepted
+checkpoints and reject late results from the retired attempt. If the environment
+has no worker feature, perform the authorized owner-role steps directly and
+record actual independent verification where available. Never fabricate worker
+identities or checker evidence. Retry with an evidenced correction or changed
+recovery method; do not spin forever on the same failure.
+
+9.6. **Handle blockers honestly and keep the rest moving.** If a reserved user
+decision, unavailable tool, uncertain external side effect, or host/context
+limit prevents further work, finish other independent authorized nodes first.
+Record the precise `blockedAtStage`, `resumeStage`, owner, evidence, pending
+attempts, recovery performed, and `nextAction`. Mark the task CHECKPOINT,
+BLOCKED, or WAITING_USER, never COMPLETE. On the next invocation load this
+checkpoint and continue from `resumeStage`. A skill alone cannot force a closed
+host session to restart itself; do not claim unattended background execution.
+
+9.7. **Final-task-only completion gate.** Reconcile the original requirement
+inventory against current artifacts, accepted child tasks, complete gate
+coverage matrices, independently checked evidence, mandatory regression and
+publication conditions where applicable. Confirm there are ZERO in-scope
+PENDING, RESERVED, RUNNING, SUBMITTED, REWORK, STALE, BLOCKED, WAITING_USER,
+or unverified nodes. Run `python3 scripts/execution-loop.py TASK assert-complete`
+and require exit code **0**, plus successful canonical gate verifiers and
+independent final audit. Exit **2** means unfinished; exit **1** means invalid
+ledger/error requiring recovery. Only then report the parent task COMPLETE.
+Explicit user cancellation or documented terminal impossibility follows the
+separate STOP law; it is never a successful completion.
+
+9.7a. **Post-user-acceptance evidence cleanup.** While a task is open, write disposable QA output only inside the initialized `tasks/<id>/_qa/` or a pre-registered external QA-only path. Record paths and block final closure on stray unowned artifacts. At the NEXT task intake (never merely after Gate 7 PASS), reconstruct the preceding task's actual user approval and verified `assert-complete`, run `scripts/task-artifact-cleanup.py plan OLD --next-task NEW`, then `transition OLD --next-task NEW --apply --confirm-user-approval` only when actual user approval for the exact task has been observed independently of editable files. Keep source, deliverables, reusable tests, and minimal text receipt. An incomplete/unapproved predecessor is `CLEANUP_PENDING`, not silently purged; see `workflow/ARTIFACT-LIFECYCLE.md`. Do not invent approval or recover missing evidence from a purged task.
+
+9.8. **Host hook contract.** This skill bundles lifecycle hooks for Claude Code
+when installed as an Agent Company OS plugin. Codex loads equivalent hook
+definitions from the plugin manifest. The handler is
+`scripts/lifecycle_hook.py` (relative to this skill) and its documented events
+are Stop, SessionStart, PreCompact, PostCompact, SubagentStop, SessionEnd and
+StopFailure (the last is Claude-only). Stop consults the persistent task queue,
+blocks early completion for a bounded number of unchanged attempts, and allows
+a truthful incomplete checkpoint or verified closure. SessionStart restores
+context; PreCompact and session-end events write a diagnostic checkpoint;
+SubagentStop requires independent reconciliation. Hooks **never** accept gate
+evidence, dispatch workers, approve irreversible actions, or reawaken a closed
+session. The agent must obey the full loop independently of hook execution.
+
 | Situation | How to handle it |
 |---|---|
-| The user answers "up to you, whatever works" | Do not treat this as a license to guess. Offer 2–3 concrete options with the consequence of each + recommend one; record the final choice in Clarifications |
-| The user does not answer a core question | Record `[ASSUMPTION]` + the risk if wrong + the cost of fixing it later; flag it explicitly during approval. An assumption touching money/permissions/personal data must **not** be self-assumed — stop the gate |
+| The user answers "up to you, whatever works" | Treat this as delegation of ordinary technical choices within scope; choose a supported option, record alternatives, rationale and risk. Ask only for nondelegated reserved decisions. |
+| The user does not answer a core question | Record bounded reversible assumptions only; for unresolved material decisions (including money/permissions/personal data), send the exact question, mark WAITING_USER for affected work, and continue independent authorized work |
 | The request contradicts itself ("keep it really simple" plus a list of 15 features) | Point out the contradiction in writing, propose phasing (a preliminary MoSCoW), and ask what phase 1 includes |
 | The task is too large (estimated at more than one full working cycle of the whole company) | Propose splitting it into sub-tasks, each with its own spec; the original task becomes a frame spec (epic) containing only the goal + the map of sub-tasks |
-| The user demands jumping straight into code | Briefly explain the cost of guessing wrong, and propose a shortened Gate 0 (3 core questions + a 3-line playback) instead of skipping it entirely |
+| The user demands jumping straight into code | Briefly explain the cost of guessing wrong, and run the shortest valid Gate 0, record scope and ask zero questions when the request is clear; ask only actual material gaps |
 | The request conflicts with PROJECT-PROFILE / a prior decision | Do not break the rule yourself and do not block it yourself: present the conflict + 2 directions (change the profile/prior decision, or change the request); the user decides |
 | A bug report lacks reproduction information | Still run Gate 0, but swap the question set: symptoms, frequency, environment, since when, who is affected. Route via the bugfix branch of the routing matrix |
 
@@ -154,14 +315,15 @@ Here is my understanding:
 - Does NOT include: [out of scope]
 - Must keep unchanged: [constraints/brand/data/legacy APIs]
 - Done means: [measurable success criteria]
-Is this right? If anything is wrong, please flag the exact line.
+Authority: [existing request / recorded explicit decision, source and date]
+Decision needed: [specific question only if unresolved; otherwise None]
 ```
 
 **A good clarifying question:**
 ```
 Question 3/5 — Scope of this round:
 (A) List screen only (B) List + detail (C) The whole account area
-If you don't choose, I will understand it as (B) because [reason]. Is that right?
+Recommendation: (B), because [reason]. Which option do you authorize?
 ```
 
 **Recording Clarifications in the spec:**
@@ -213,6 +375,7 @@ When uncertain whether something is in scope: search the recorded Clarifications
 | `00-idea.md` | The original request verbatim + date/time received + requester + the ambiguity score and vague dimensions (added in Step 3) | Free form, at minimum those items |
 | `00-spec-and-routing.md` | The full spec + Clarifications + Routing Decision | `templates/SPEC.template.md` |
 | `STATUS.md` | The status of every gate of this task | `templates/STATUS.template.md` |
+| `TASK-TOOL-RECOMMENDATIONS.md` | Minimal existing/missing skills, host-appropriate native commands and model/effort with evidence and availability | `templates/TASK-TOOL-RECOMMENDATIONS.template.md` |
 
 The task folder follows the convention in this repo's `AGENTS.md` (folder `tasks/<YYYY-MM-DD>-<slug>/`).
 
@@ -227,26 +390,26 @@ The task folder follows the convention in this repo's `AGENTS.md` (folder `tasks
 - Routing (from the 12 questions): Q1 yes (money + states) → BA mandatory; Q4 yes → Backend Architect; Q5 yes (orders table) → Backend Architect; Q6 yes (money) → **Security mandatory**; Q7 yes (third-party gateway) → Integration mandatory; Q8/Q9 yes → QA + Release. UI/UX mandatory for the checkout screens.
 - Result: one vague sentence became a spec + an ordered 8-team route — no team forgotten, no team unnecessary.
 
-## 9. Gate Checklist (Gate 0 — self-check before presenting for approval)
+## 9. Gate Checklist (Gate 0 — self-check before independent evaluation)
 
 - [ ] `00-idea.md` contains the original request verbatim, not paraphrased
 - [ ] Long input was decomposed (Step 1b): the Requirement Inventory exists and the coverage check reports **Unmapped: 0**
-- [ ] Gate 0's own test cases are defined and all PASS (spec complete per template, routing answers all 12 questions, coverage = 100%) — any FAIL follows the Test-Case Gate law: stop + Failure Report
+- [ ] Gate 0's own test cases are defined and all PASS (spec complete per template, routing answers all 12 questions, coverage = 100%) — any FAIL blocks dependent progression, issues a Failure Report, and routes REWORK
 - [ ] PROJECT-PROFILE and related prior artifacts were read *before* asking questions
 - [ ] Ambiguity was scored, and the score + vague dimensions are recorded
 - [ ] ≤5 questions per round, ≤2 rounds; every core question has options + a proposed default
-- [ ] Playback was confirmed by the user (confirmation/date recorded in the spec)
+- [ ] Playback, scope authority and decision readiness are recorded with source/date and rationale; no unresolved material decision
 - [ ] The spec has every section of the template; non-applicable sections carry a reason
 - [ ] Every functional requirement has an ID (REQ-xx) and is written in EARS / Given-When-Then form
 - [ ] Out of Scope is specific — it names the things that will not be done
 - [ ] Success criteria are measurable and QA can re-check them
 - [ ] Clarifications record the full Q&A; every `[ASSUMPTION]` carries its risk
 - [ ] The Routing Decision answers all 12 questions; every skipped team has a reason
-- [ ] `STATUS.md` is created, Gate 0 has an evidence-based Orchestrator verdict, and no team started before prerequisites passed
+- [ ] `STATUS.md` is created; the independent Gate 0 evidence and report are submitted before the Orchestrator verdict; no dependent implementation started before prerequisites passed
 
 ### Gate Test Cases (starter set — extend for each task)
 
-These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define the test cases before working, run all of them, 100% PASS to proceed — any FAIL → stop the gate and issue a Failure Report.
+These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): define the test cases before working, run all of them, 100% PASS to proceed — any FAIL → block dependent progression, issue a Failure Report, and route REWORK.
 
 | ID | Test case | How to verify | Evidence for PASS |
 |---|---|---|---|
@@ -254,7 +417,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 | TC-00-02 | Long-input coverage is zero-drop: every segment S-xx maps to at least one Requirement Inventory row | Re-walk the numbered segments in `00-idea.md` against the inventory in spec §12 and count unmapped segments | Coverage line in the spec reading "Segments: N · Mapped: N · Unmapped: 0" |
 | TC-00-03 | No clarifying question asks about something already answered in `PROJECT-PROFILE.md` or prior artifacts | Cross-check each question against the profile sections and artifacts found in Step 2 | The question list, with the sources checked noted per question |
 | TC-00-04 | Question discipline holds: ≤5 questions per round, ≤2 rounds, and every core question offers options plus a proposed default | Count questions per round in the recorded Clarifications and inspect their format | The Clarifications Q&A recorded in the spec showing counts and option/default format |
-| TC-00-05 | Playback was confirmed by the user before the spec was written | Check that the spec records the playback and the user's confirmation/date, in the 6-bullet playback format | The playback block plus the recorded user confirmation in the spec |
+| TC-00-05 | Playback and scope authority are evidenced; no unresolved material decision | Check section 1 authority source/date, rationale, pending decisions and gate-ready verifier output | Playback, decision evidence and successful gate-ready verification |
 | TC-00-06 | The spec is complete per `templates/SPEC.template.md`, and every functional requirement has a REQ-xx ID in EARS form | Walk the spec section by section against the template; non-applicable sections must carry a reason, not be deleted | The completed `00-spec-and-routing.md` with all sections present and REQ-xx IDs throughout |
 | TC-00-07 | Every success criterion is measurable, with no unmeasurable wording ("beautiful", "smooth", "better") left without a metric | Scan each success criterion for a number, threshold, or observable condition QA could re-check | The success-criteria list, each criterion carrying its metric or observable condition |
 | TC-00-08 | The Routing Decision answers all 12 decision-tree questions, gives every skipped team a reason, and states each team's input→output | Check the Routing Decision against `workflow/ROUTING-MATRIX.md` question by question | The Routing Decision table in the spec with 12 recorded answers and per-team input→output |
@@ -291,9 +454,9 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - [ ] The task's workload class (Standard / Deep Work) is decided and recorded; Deep Work has a Deep Work Plan with pipeline, checkpoints, rubric, and budgets (`workflow/DEEP-WORK-PROTOCOL.md`)
 - [ ] `scripts/verify-spec.py` passes on the spec, and the Routing Decision (§11) records the module/layer scope (owning module + layers explicitly out)
 
-**(d) Acceptance criteria the receiving role will check (what gets your work sent back):** the spec is internally consistent; every REQ is testable; the scope in the spec matches the approved playback. If any of these fail, the receiver sends it back naming the specific REQ/section in STATUS, and Gate 0 reopens — the receiver does not silently fix the spec themselves.
+**(d) Acceptance criteria the receiving role will check (what gets your work sent back):** the spec is internally consistent; every REQ is testable; the scope in the spec matches the evidenced authorized playback. If any of these fail, the receiver sends it back naming the specific REQ/section in STATUS, and Gate 0 reopens — the receiver does not silently fix the spec themselves.
 
-**(e) Handling a rejection / rework loop:** the Orchestrator remains the single point of contact for scope changes mid-flight: every change goes through the Orchestrator → the spec is updated (version bumped) → affected teams re-confirm. Never edit another team's artifact directly; a returned spec is corrected at Gate 0 and re-presented for approval if the correction changes scope, behavior, or routing.
+**(e) Handling a rejection / rework loop:** the Orchestrator remains the single point of contact for scope changes mid-flight: every change goes through the Orchestrator → the spec is updated (version bumped) → affected evidence becomes STALE and affected teams recheck. A clear user instruction authorizing the change is sufficient; ask only if a genuinely new material expansion or reserved decision remains. Never edit another team's artifact directly; return it to the owner, rerun verifiers and resume automatically when ready.
 
 ## 12. References
 

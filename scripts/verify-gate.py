@@ -12,12 +12,16 @@ Claim-scoping law (workflow/MASTER-WORKFLOW.md, Test-Case Gate law §7–9):
 
   1. The coverage matrix (§4) exists and has at least one row.
   2. Every coverage row references a unique, recorded PASS test case in section 3.
-  3. Every coverage row's evidence path exists on disk and is a non-empty file
+  3. Every executed case and coverage row's evidence path exists on disk and is a non-empty file
      (paths resolve relative to the report's folder, then the working directory).
-  4. Every coverage row's result is PASS (FAIL/BLOCKED rows block the gate).
+  4. Every coverage row is PASS, or a canonical conditional control is explicitly
+     N/A with an independently checked scope assessment and the gate-ready spec.
+     FAIL/BLOCKED rows always block the gate.
   5. The "Not tested / not covered" list (§5) exists; every item on it must be
-     marked [OUT OF SCOPE]. Accepted-risk labels do not authorize technical PASS.
+     marked [OUT OF SCOPE] with approved spec provenance. Accepted-risk labels do not authorize technical PASS.
   6. Section 3 has a positive tally matching its actual test rows, with no failures.
+  7. Section 7 has checked conditions, §9 is COMPLETE, and the report names
+     distinct author and independent checker identities (structural only).
 
 The required `--gate <key>` also diffs the matrix against the mandatory
 items for that gate in `workflow/gate-checklists.json`: a required item with
@@ -29,6 +33,7 @@ checker roles and the user.
 Exit codes: 0 = submittable · 1 = violations found · 2 = usage/file error.
 Pure standard library; no network; deterministic.
 """
+import hashlib
 import json
 import os
 import re
@@ -72,8 +77,36 @@ def table_rows(sec):
     return rows
 
 
+def evidence_path(cell, base):
+    """Allow a literal path or a backticked path with a specific evidence locator."""
+    raw = cell.strip()
+    match = re.fullmatch(r"`([^`]+)`(?:\s*→\s*.+)?", raw)
+    if match:
+        raw = match.group(1)
+    if not raw or raw.startswith("[") or "`" in raw:
+        return None, "evidence cell is empty or not a file path"
+    candidate = raw if os.path.isabs(raw) else os.path.join(base, raw)
+    if not os.path.isfile(candidate):
+        fallback = os.path.join(os.getcwd(), raw)
+        if os.path.isfile(fallback):
+            candidate = fallback
+    if not os.path.isfile(candidate):
+        return None, f"evidence file does not exist: {raw}"
+    if os.path.getsize(candidate) == 0:
+        return None, f"evidence file is empty: {raw}"
+    return os.path.realpath(candidate), None
+
+
+def evidence_digest(path):
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def main(argv):
     args = argv[1:]
+    emit_evidence_json = "--evidence-manifest" in args
+    if emit_evidence_json:
+        args = [arg for arg in args if arg != "--evidence-manifest"]
     gate_key = None
     if "--gate" in args:
         i = args.index("--gate")
@@ -97,6 +130,65 @@ def main(argv):
     base = os.path.dirname(os.path.abspath(path))
     problems = []
     oks = []
+    verified_evidence_paths = set()
+
+    cl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "workflow", "gate-checklists.json")
+    if not os.path.isfile(cl_path):
+        print(f"ERROR: --gate {gate_key}: checklist file not found (workflow/gate-checklists.json).")
+        return 2
+    try:
+        gates = json.load(open(cl_path, encoding="utf-8"))["gates"]
+        if not isinstance(gates, dict):
+            raise ValueError("gates must be an object")
+        if gate_key not in gates:
+            print(f"ERROR: unknown gate key '{gate_key}'. Known: {', '.join(sorted(gates))}")
+            return 2
+        requirements = gates[gate_key]["required"]
+        if not isinstance(requirements, list) or not all(
+            isinstance(r, dict) and isinstance(r.get("label"), str)
+            and isinstance(r.get("match"), list) and r["match"]
+            and all(isinstance(p, str) and p for p in r["match"])
+            and (not r.get("condition") or isinstance(r["condition"], str))
+            for r in requirements
+        ):
+            raise ValueError("invalid required control definitions")
+    except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
+        print(f"ERROR: invalid canonical checklist: {exc}")
+        return 2
+    if len({r["label"].casefold() for r in requirements}) != len(requirements):
+        problems.append("Duplicate canonical control label in checklist.")
+    if not requirements:
+        problems.append(f"--gate {gate_key}: canonical checklist has no mandatory items.")
+    spec = os.path.join(base, "00-spec-and-routing.md")
+    verifier = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verify-spec.py")
+    spec_checked = None
+
+    def check_spec():
+        nonlocal spec_checked
+        if spec_checked is not None:
+            return spec_checked
+        if not os.path.isfile(spec) or not os.path.isfile(verifier):
+            problems.append("Gate 0 or conditional applicability requires the actual companion spec and gate-ready verifier.")
+            spec_checked = False
+        else:
+            check = subprocess.run([sys.executable, verifier, "--gate-ready", spec],
+                                   capture_output=True, text=True)
+            spec_checked = check.returncode == 0
+            if not spec_checked:
+                problems.append("Companion spec is not gate-ready: " + check.stdout.strip())
+            else:
+                oks.append("Companion spec passed structural decision readiness checks.")
+        return spec_checked
+
+    # Gate 0 must verify the actual companion spec, not merely a matrix label.
+    if gate_key == "orchestrator-intake":
+        check_spec()
+
+    # Reject duplicate numbered sections before selecting any one section.
+    section_numbers = re.findall(r"^##[ \t]*(\d+)\.", text, re.M)
+    for number in sorted(set(section_numbers)):
+        if section_numbers.count(number) != 1:
+            problems.append(f"Duplicate numbered report section §{number}.")
 
     # --- §3 executed test rows and tally --------------------------------------
     verification = section(text, r"^##\s*3\..*[Vv]erification")
@@ -127,8 +219,11 @@ def main(argv):
             actual[result] += 1
             if result != "PASS":
                 problems.append(f"§3 {case_id}: result is {result}; the gate cannot be PASS.")
-        if not evidence.strip("`[] "):
-            problems.append(f"§3 {case_id}: evidence cell is empty.")
+        resolved, err = evidence_path(evidence, base)
+        if err:
+            problems.append(f"§3 {case_id}: {err}.")
+        else:
+            verified_evidence_paths.add(resolved)
     tally_matches = re.findall(r"Gate test cases:\s*Total:\s*(\d+)\s*·\s*PASS:\s*(\d+)\s*·\s*FAIL:\s*(\d+)\s*·\s*BLOCKED:\s*(\d+)", verification or "")
     if len(tally_matches) != 1:
         problems.append("§3 must contain exactly one numeric test-case tally.")
@@ -149,18 +244,26 @@ def main(argv):
     cov = section(text, r"^##\s*4\..*[Cc]overage")
     if cov is None:
         problems.append("§4 Coverage matrix section is missing.")
+    matched_controls = set()
+    assessed_conditions = set()
+    listed_conditions = set()
+    seen_items = set()
     if cov is not None:
         rows = table_rows(cov)
         if not rows:
             problems.append("§4 coverage matrix has no data rows.")
         for i, cells in enumerate(rows, 1):
-            if len(cells) < 4:
+            if len(cells) != 4:
                 problems.append(f"§4 row {i}: expected 4 cells (item, test case, evidence, result), got {len(cells)}.")
                 continue
             item, cases, evidence, result = cells[0], cells[1], cells[2], cells[3]
             label = item or f"row {i}"
+            if item.casefold() in seen_items:
+                problems.append(f"§4 duplicate coverage item: {label}.")
+            seen_items.add(item.casefold())
             if not item:
                 problems.append(f"§4 row {i}: mandatory item cell is empty.")
+            references = []
             if not cases or cases.upper() == "NONE":
                 problems.append(f"§4 '{label}': no test case — automatically BLOCKED (Coverage law).")
             else:
@@ -173,51 +276,53 @@ def main(argv):
                         problems.append(f"§4 '{label}': undefined test-case reference {case}.")
                     elif test_results[case] != "PASS":
                         problems.append(f"§4 '{label}': referenced test case {case} is not PASS.")
-            ev = evidence.strip("`[] ")
-            if not ev:
-                problems.append(f"§4 '{label}': evidence cell is empty.")
+            resolved, err = evidence_path(evidence, base)
+            if err:
+                problems.append(f"§4 '{label}': {err}")
             else:
-                cand = ev if os.path.isabs(ev) else os.path.join(base, ev)
-                if not os.path.isfile(cand):
-                    cand2 = os.path.join(os.getcwd(), ev)
-                    cand = cand2 if os.path.isfile(cand2) else cand
-                if not os.path.isfile(cand):
-                    problems.append(f"§4 '{label}': evidence file does not exist: {ev}")
-                elif os.path.getsize(cand) == 0:
-                    problems.append(f"§4 '{label}': evidence file is empty: {ev}")
-            if result.strip().upper() != "PASS":
+                verified_evidence_paths.add(resolved)
+            state = result.strip().upper()
+            if state == "N/A":
+                # N/A is a scope assessment, not a passed product test. Only an
+                # exact canonical conditional control may use it.
+                conditional = next((r for r in requirements if r["label"] == item and r.get("condition")), None)
+                if conditional is None:
+                    problems.append(f"§4 '{label}': N/A forbidden for unconditional or unknown control.")
+                elif not check_spec():
+                    problems.append(f"§4 '{label}': N/A requires gate-ready scope evidence.")
+                else:
+                    spec_text = open(spec, encoding="utf-8").read()
+                    scope = section(spec_text, r"^##\s*11\.")
+                    condition = conditional["condition"]
+                    scope_case = "TC-SCOPE-" + condition.replace("_", "-").upper()
+                    if scope_case not in {ref.upper() for ref in references}:
+                        problems.append(f"§4 '{label}': N/A requires dedicated scope-assessment case {scope_case}.")
+                    entries = re.findall(r"^[ \t]*-[ \t]*Applicability " + re.escape(condition)
+                                         + r":[ \t]*(.+)$",
+                                         scope or "", re.M)
+                    approved = "Status: APPROVED (Gate 0)" in spec_text.splitlines()[0]
+                    if not approved or len(entries) != 1 or not entries[0].startswith("OUT_OF_SCOPE — ") or len(entries[0].split()) < 6 or resolved != os.path.realpath(spec):
+                        problems.append(f"§4 '{label}': N/A requires exact approved spec evidence and one substantive applicability record for {condition}.")
+                    else:
+                        matched_controls.add(item)
+                        assessed_conditions.add(condition)
+            elif state == "PASS" and any(ref.upper().startswith("TC-SCOPE-") for ref in references):
+                problems.append(f"§4 '{label}': scope-assessment case cannot authorize a PASS control.")
+            elif state != "PASS":
                 problems.append(f"§4 '{label}': result is '{result or '(empty)'}', not PASS — the gate cannot be PASS.")
+            else:
+                for requirement in requirements:
+                    if item.casefold() == requirement["label"].casefold():
+                        matched_controls.add(requirement["label"])
 
     # --- checklist diff (--gate) ---------------------------------------------
-    if gate_key:
-        cl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "workflow", "gate-checklists.json")
-        if not os.path.isfile(cl_path):
-            problems.append(f"--gate {gate_key}: checklist file not found (workflow/gate-checklists.json).")
-        else:
-            try:
-                gates = json.load(open(cl_path, encoding="utf-8")).get("gates", {})
-                requirements = gates.get(gate_key, {}).get("required", [])
-                if not isinstance(gates, dict) or not isinstance(requirements, list):
-                    raise ValueError("gates must be an object and required must be a list")
-            except (OSError, ValueError, TypeError, AttributeError) as e:
-                print(f"ERROR: invalid canonical checklist: {e}")
-                return 2
-            if gate_key not in gates:
-                print(f"ERROR: unknown gate key '{gate_key}'. Known: {', '.join(sorted(gates))}")
-                return 2
-            if not requirements:
-                problems.append(f"--gate {gate_key}: canonical checklist has no mandatory items.")
-            matrix_items = []
-            if cov is not None:
-                matrix_items = [r[0].lower() for r in table_rows(cov) if r]
-            missing = 0
-            for req in requirements:
-                pats = [p.lower() for p in req.get("match", [])]
-                if not any(any(p in item for p in pats) for item in matrix_items):
-                    problems.append(f"Checklist diff ({gate_key}): mandatory item MISSING from coverage matrix: {req.get('label')}")
-                    missing += 1
-            if not missing:
-                oks.append(f"Checklist diff ({gate_key}): all mandatory items present in the matrix.")
+    missing = 0
+    for req in requirements:
+        if req["label"] not in matched_controls:
+            problems.append(f"Checklist diff ({gate_key}): mandatory item MISSING from coverage matrix: {req['label']}")
+            missing += 1
+    if not missing and requirements:
+        oks.append(f"Checklist diff ({gate_key}): all required controls checked or explicitly scope-assessed.")
 
     # --- mandatory live UI proof for design/developer/QA ------------------------
     # The report declares the real product surface; no screenshots means no PASS
@@ -267,20 +372,77 @@ def main(argv):
         if "[ACCEPTED GAP]" in nt.upper():
             problems.append("§5 [ACCEPTED GAP] cannot authorize technical PASS; authenticated exception handling is not implemented.")
         items = [ln.strip() for ln in nt.splitlines() if ln.strip().startswith(("- ", "* "))]
-        if not items and "None." not in nt:
-            problems.append("§5 lists no items and does not state 'None.' — the section must be explicit.")
+        nonempty = [ln.strip() for ln in nt.splitlines() if ln.strip()]
+        if nonempty != ["None."] and (not items or any(ln not in items for ln in nonempty)):
+            problems.append("§5 must contain only explicit exclusion bullets or the single line None.; unclassified text blocks PASS.")
         for it in items:
-            if "[OUT OF SCOPE]" not in it:
+            if not it[2:].startswith("[OUT OF SCOPE] "):
                 problems.append(f"§5 unaccepted gap blocks PASS: {it[2:].strip()[:90]}")
+                continue
+            exclusion = it[2 + len("[OUT OF SCOPE] "):].strip()
+            if not check_spec():
+                problems.append("§5 exclusion requires the approved gate-ready companion spec.")
+                continue
+            spec_text = open(spec, encoding="utf-8").read()
+            approved = "Status: APPROVED (Gate 0)" in spec_text.splitlines()[0]
+            excluded = section(spec_text, r"^###\s*4\.2\b", (r"^### ", r"^## ")) or ""
+            exact = {line.strip()[2:].strip() for line in excluded.splitlines()
+                     if line.strip().startswith(("- ", "* "))}
+            condition = exclusion.removeprefix("Applicability ")
+            if exclusion.startswith("Applicability ") and condition in assessed_conditions:
+                listed_conditions.add(condition)
+            if not approved or (exclusion not in exact and
+                    not (exclusion.startswith("Applicability ") and condition in assessed_conditions)):
+                problems.append(f"§5 unsupported exclusion (cite exact approved scope or assessed condition): {exclusion[:90]}")
 
-    for o in oks:
-        print(f"  OK   {o}")
+    conditions = section(text, r"^##\s*7\..*[Cc]onditions")
+    if conditions is None:
+        problems.append("§7 Conditions to pass this gate is missing.")
+    else:
+        condition_lines = [ln.strip() for ln in conditions.splitlines() if ln.strip()]
+        if not condition_lines or any(not re.fullmatch(r"- \[x\]\s+\S.*", ln, re.I)
+                                      for ln in condition_lines):
+            problems.append("§7 every condition must be explicitly checked [x]; no missing or unclassified condition.")
+    status = section(text, r"^##\s*9\..*[Ss]tatus")
+    if status is None or status.strip() != "COMPLETE":
+        problems.append("§9 role report status must be exactly COMPLETE before PASS eligibility.")
+    if len(re.findall(r"^##[ \t]+Assignment and evidence identity[ \t]*$", text, re.M)) != 1:
+        problems.append("Exactly one Assignment and evidence identity section is required.")
+    identity = section(text, r"^## Assignment and evidence identity\s*$")
+    if identity is None:
+        problems.append("Assignment and evidence identity section is missing.")
+    else:
+        def identity_field(name):
+            values = re.findall(r"^[ \t]*-[ \t]*" + re.escape(name) + r":[ \t]*(.*?)[ \t]*$", identity, re.M)
+            if len(values) != 1 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:@/-]*", values[0]):
+                problems.append(f"Exactly one concrete {name} identity is required.")
+                return None
+            if values[0].casefold() in {"unknown", "none", "tbd", "n/a", "placeholder"}:
+                problems.append(f"{name} identity is unresolved.")
+                return None
+            return values[0].casefold()
+        author = identity_field("Author")
+        checker = identity_field("Independent checker")
+        if author is not None and author == checker:
+            problems.append("Author and independent checker identities must differ.")
+    for condition in sorted(assessed_conditions - listed_conditions):
+        problems.append(f"§5 missing explicit exclusion for assessed condition {condition}.")
+
+    if not emit_evidence_json:
+        for o in oks:
+            print(f"  OK   {o}")
     for p in problems:
         print(f"  FAIL {p}")
     if problems:
         print(f"VERIFY-GATE: FAIL — {len(problems)} violation(s). This report is NOT submittable for a PASS verdict.")
         return 1
-    print("VERIFY-GATE: PASS — coverage matrix complete, evidence verified on disk, no unaccepted gaps.")
+    if emit_evidence_json:
+        print(json.dumps({"gate": gate_key, "evidence": [
+            {"path": path, "sha256": evidence_digest(path)}
+            for path in sorted(verified_evidence_paths)
+        ]}, sort_keys=True))
+    else:
+        print("VERIFY-GATE: PASS — coverage matrix complete, evidence verified on disk, no unaccepted gaps.")
     return 0
 
 

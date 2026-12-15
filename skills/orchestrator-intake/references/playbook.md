@@ -96,8 +96,8 @@ Question 11 = Yes (content/data only): **fast lane** — Dev/content update → 
 - **The user answers a choice question with one word ("yeah", "ok"):** treat it as agreement with the proposed default you stated, and record exactly that in Clarifications ("agreed to default B via an 'ok' reply on …"). Do not infer anything beyond the published default.
 - **The user changes an answer between rounds:** the later answer wins; record both in Clarifications with the earlier one marked "superseded", so it stays traceable why the spec changed.
 - **The user is a group (several requesters with differing opinions):** ask who the final decider is; record the minority opinion in the spec's "Recorded disagreements" section instead of deleting it.
-- **The request arrives relayed from a third party (the user's customer…):** clarify who the real decision source is; the playback must be confirmed by that source or by their authorized delegate.
-- **A task repeats one that was previously STOPPED:** read the old STOP reason first; ask what has changed to make this time different — avoid re-running the exact direction that was stopped.
+- **The request arrives relayed from a third party (the user's customer…):** clarify who the real decision source is; use the actual decision source or their authorized delegate when a material decision is unresolved; existing documented authority needs no repeat confirmation.
+- **A task repeats one that was previously STOPPED:** read the old STOP reason first; inspect what has changed; ask only if a material reason is missing — avoid re-running the exact direction that was stopped.
 - **The user asks to "go fast, skip the process" for work touching money/permissions:** the fast lane does not apply to question 6 of the decision tree; state the risk in one sentence and keep Security + QA, shortening the remaining teams instead of those two.
 
 ## 6. Long-Input Decomposition — Method and Micro-Example

@@ -2,9 +2,10 @@
 """verify-spec.py — mechanical checker for SPEC files (Spec law).
 
 Usage:  python3 scripts/verify-spec.py <spec.md>
+        python3 scripts/verify-spec.py --gate-ready <spec.md>
 
-A spec (templates/SPEC.template.md) may be presented for the user's Gate 0
-approval only when this script exits 0. It enforces the mechanical half of
+A spec (templates/SPEC.template.md) must pass formal checks while being drafted.
+Gate 0 additionally requires --gate-ready. It enforces the mechanical half of
 the Spec law (workflow/MASTER-WORKFLOW.md):
 
   1. The header is filled in (no template placeholder).
@@ -13,14 +14,20 @@ the Spec law (workflow/MASTER-WORKFLOW.md):
      leftover template placeholders.
   4. §4.2 Out of Scope has at least one specific item and is not the generic
      "everything else".
-  5. §5 names at least one requirement ID (REQ-xx).
+  5. §5 has unique numeric REQ IDs and substantive requirement text.
   6. §8 Success criteria contain at least one measurable token (a number,
      a threshold, a percentage) — adjectives are not criteria.
   7. Every [TBC] line in §10 names an owner and a settle date.
   8. §11 records the module/layer scope (Scope containment law): the owning
      module(s) and the layers explicitly out of scope, both filled in.
-  9. §12 coverage, when reported, reads "Unmapped: 0" (or the section is
-     explicitly marked Not applicable).
+  9. A reported §12 coverage tally reconciles with unique mapped inventory
+     rows and Unmapped: 0. Only a draft may explicitly mark it Not applicable.
+
+Gate-ready mode also checks exactly one explicit scope-authority record,
+a dated evidence locator, rationale, zero pending material decisions, all 12
+reasoned routing answers with mandatory YES implications, and a reconciled
+source inventory even for short requests.
+It does not authenticate consent or replace independent review.
 
 What it cannot check: whether the content is TRUE or deep enough — a spec
 can be formally complete and still shallow. Depth is judged by the checker
@@ -30,6 +37,7 @@ agents most often skip — impossible to hide.
 Exit codes: 0 = presentable · 1 = violations found · 2 = usage/file error.
 Pure standard library; no network; deterministic.
 """
+from datetime import date
 import os
 import re
 import sys
@@ -62,10 +70,14 @@ def substantive_words(body):
 
 
 def main(argv):
-    if len(argv) != 2:
-        print("usage: python3 scripts/verify-spec.py <spec.md>")
+    args = argv[1:]
+    gate_ready = "--gate-ready" in args
+    if gate_ready:
+        args = [a for a in args if a != "--gate-ready"]
+    if len(args) != 1 or argv[1:].count("--gate-ready") > 1 or args[0].startswith("--"):
+        print("usage: python3 scripts/verify-spec.py [--gate-ready] <spec.md>")
         return 2
-    path = argv[1]
+    path = args[0]
     if not os.path.isfile(path):
         print(f"ERROR: spec not found: {path}")
         return 2
@@ -81,6 +93,10 @@ def main(argv):
 
     # 2 + 3. sections present and substantive
     sections = {}
+    numbers = re.findall(r"^##[ \t]*(\d+)\.", text, re.M)
+    for number in sorted(set(numbers)):
+        if numbers.count(number) != 1:
+            problems.append(f"Duplicate numbered spec section §{number}.")
     for n in range(14):
         body = get_section(lines, rf"^##\s*{n}\.", (r"^##\s",))
         sections[n] = body
@@ -94,6 +110,39 @@ def main(argv):
     def sec_text(n):
         return "\n".join(sections[n] or [])
 
+    # Drafts may be incomplete with respect to user decisions. Gate readiness
+    # cannot be asserted merely because all template sections are populated.
+    if gate_ready:
+        def field(label):
+            values = re.findall(r"^[ \t]*-[ \t]*" + re.escape(label) + r":[ \t]*(.*?)[ \t]*$",
+                                sec_text(1), re.M)
+            if len(values) != 1:
+                problems.append(f"§1 requires exactly one {label} field.")
+                return ""
+            return values[0].strip()
+
+        authority = field("Scope authority")
+        evidence = field("Authority evidence")
+        rationale = field("Authority rationale")
+        pending = field("Pending material decisions")
+        if authority not in {"EXISTING_AUTHORIZATION", "EXPLICIT_DECISION"}:
+            problems.append("§1 scope authority unresolved; WAITING_USER is not gate-ready.")
+        dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", evidence)
+        def valid_date(value):
+            try:
+                date.fromisoformat(value)
+                return True
+            except ValueError:
+                return False
+        if substantive_words([evidence]) < 4 or not dates or not all(valid_date(d) for d in dates):
+            problems.append("§1 authority evidence requires a dated substantive source locator and scope.")
+        if substantive_words([rationale]) < 4:
+            problems.append("§1 authority rationale must be substantive.")
+        if pending != "NONE":
+            problems.append("§1 pending material decisions must be NONE before Gate 0 PASS.")
+        if not problems:
+            oks.append("§1 decision readiness structurally checked; independently verify actual authorization.")
+
     # 4. out of scope specific
     s4 = get_section(lines, r"^###\s*4\.2", (r"^###\s", r"^##\s")) or []
     s4t = "\n".join(s4)
@@ -104,8 +153,12 @@ def main(argv):
         problems.append("§4.2 Out of Scope lists no specific excluded item.")
 
     # 5. requirement IDs
-    if "REQ-" not in sec_text(5):
-        problems.append("§5 names no requirement ID (REQ-xx) — requirements must be traceable.")
+    req_lines = re.findall(r"^[ \t]*(?:[-*][ \t]+|\|[ \t]*)?(REQ-[0-9]+)[ \t]*(?::|\|)[ \t]*(.*)$",
+                           sec_text(5), re.M)
+    req_ids = [key for key, _ in req_lines]
+    if not req_ids or len(set(req_ids)) != len(req_ids) or any(substantive_words([body]) < 3 for _, body in req_lines):
+        problems.append("§5 requires unique numeric REQ IDs with substantive requirement text.")
+
 
     # 6. measurable success criteria
     if not re.search(r"\d|%|<|>", sec_text(8)):
@@ -126,14 +179,66 @@ def main(argv):
         if len(re.findall(r"[A-Za-z0-9]+", val)) < 2:
             problems.append(f"§11 module/layer scope: '{label}' is missing or unfilled (Scope containment law).")
 
+    if gate_ready:
+        route_answers = re.findall(r"^[ \t]*-[ \t]*Q(0[1-9]|1[0-2]):[ \t]*(YES|NO)[ \t]*—[ \t]*(.*)$", s11, re.M)
+        if (sorted(q for q, _, _ in route_answers) != [f"{n:02d}" for n in range(1, 13)]
+                or any(substantive_words([reason]) < 3 for _, _, reason in route_answers)):
+            problems.append("§11 requires exactly one reasoned YES/NO answer for each Q01–Q12.")
+        core_roles = {"orchestrator-intake", "business-analyst", "solution-architect", "ui-ux-design",
+                      "security-engineer", "developer", "code-review", "integration-engineer", "qa-tester", "release-devops"}
+        routes = []
+        for line in s11.splitlines():
+            if not line.strip().startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 5 and cells[1] in core_roles:
+                routes.append(cells)
+        if {r[1] for r in routes} != core_roles or len(routes) != len(core_roles):
+            problems.append("§11 requires exactly one route decision for each canonical core role.")
+        for order, role, decision, reason, handoff in routes:
+            if decision not in {"SELECTED", "SKIPPED"} or substantive_words([reason]) < 3 or substantive_words([handoff]) < 2:
+                problems.append(f"§11 route for {role} needs a resolved decision, substantive reason and handoff/substitution.")
+            if role == "orchestrator-intake" and decision != "SELECTED":
+                problems.append("§11 Orchestrator cannot be skipped for a Gate 0 spec.")
+        # The deterministic YES implications of the canonical routing matrix.
+        # An independent reviewer still determines whether the answers are true
+        # and whether additional task-type/risk rules activate other roles.
+        mandatory_by_yes = {
+            "01": {"business-analyst"}, "02": {"solution-architect"},
+            "03": {"ui-ux-design"}, "04": {"solution-architect", "developer"},
+            "05": {"solution-architect"}, "06": {"security-engineer"},
+            "07": {"integration-engineer"}, "08": {"qa-tester"},
+            "09": {"release-devops"}, "10": {"qa-tester", "developer"},
+            "11": {"qa-tester"}, "12": {"ui-ux-design"},
+        }
+        selected = {r[1] for r in routes if r[2] == "SELECTED"}
+        for question, answer, _ in route_answers:
+            if answer == "YES":
+                for role in sorted(mandatory_by_yes[question] - selected):
+                    problems.append(f"§11 Q{question}=YES requires SELECTED role {role}.")
+
+
     # 9. coverage zero-drop
     s12 = sec_text(12)
-    m = re.search(r"Unmapped:\s*(\d+)", s12)
-    if m:
-        if int(m.group(1)) != 0:
-            problems.append(f"§12 coverage reports Unmapped: {m.group(1)} — the zero-drop rule requires 0.")
+    totals = re.findall(r"Segments:[ \t]*(\d+)[ \t]*·[ \t]*Mapped:[ \t]*(\d+)[ \t]*·[ \t]*Unmapped:[ \t]*(\d+)", s12)
+    unmapped_mentions = re.findall(r"\bUnmapped:[ \t]*\d+", s12)
+    if totals:
+        if len(totals) != 1 or len(unmapped_mentions) != 1:
+            problems.append("§12 must contain exactly one coverage tally.")
         else:
-            oks.append("§12 coverage: Unmapped: 0.")
+            segments, mapped, unmapped = map(int, totals[0])
+            segment_rows = re.findall(r"^[ \t]*\|[ \t]*(S-\d+)[ \t]*\|([^\n]+)$", s12, re.M)
+            ids = [key for key, _ in segment_rows]
+            if segments <= 0 or segments != mapped + unmapped or unmapped != 0:
+                problems.append("§12 inconsistent coverage counts or Unmapped is not 0.")
+            elif len(ids) != segments or len(set(ids)) != segments:
+                problems.append("§12 coverage tally must match unique inventory segment rows.")
+            elif any(not re.search(r"\|[ \t]*mapped[ \t]*\|[ \t]*$", row, re.I) for _, row in segment_rows):
+                problems.append("§12 inventory rows must record mapped status.")
+            else:
+                oks.append("§12 coverage: tally matches unique mapped inventory rows; Unmapped: 0.")
+    elif unmapped_mentions or gate_ready:
+        problems.append("§12 requires one consistent numeric segment/mapped/unmapped tally and inventory.")
     elif "Not applicable" not in s12:
         problems.append("§12 reports no coverage result and is not marked Not applicable.")
 
@@ -142,9 +247,11 @@ def main(argv):
     for p in problems:
         print(f"  FAIL {p}")
     if problems:
-        print(f"VERIFY-SPEC: FAIL — {len(problems)} violation(s). This spec is NOT complete and cannot be presented for Gate 0 approval.")
+        print(f"VERIFY-SPEC: FAIL — {len(problems)} violation(s). Repair within scope or ask the specific missing material decision; no Gate 0 PASS.")
         return 1
     print("VERIFY-SPEC: PASS — spec is formally complete (all sections, measurable criteria, owned TBCs, module scope, zero-drop coverage).")
+    if gate_ready:
+        print("GATE-READY: structural decision checks PASS; not authentication, independent review, or a gate verdict.")
     return 0
 
 

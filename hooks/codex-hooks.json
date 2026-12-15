@@ -1,0 +1,71 @@
+{
+  "description": "Agent Company OS: session-scoped completion and recovery hooks; inert until a task is bound or armed.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py\" event SessionStart",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py\" event Stop",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py\" event PreCompact",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py\" event PostCompact",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py\" event SubagentStop",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/orchestrator-intake/scripts/lifecycle_hook.py\" event SessionEnd",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

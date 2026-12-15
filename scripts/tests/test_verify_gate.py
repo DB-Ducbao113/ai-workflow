@@ -51,6 +51,21 @@ Gate test cases: Total: 2 · PASS: 2 · FAIL: 0 · BLOCKED: 0
 
 ## 5. Not tested / not covered
 None.
+""" + self.closing_sections()
+
+    @staticmethod
+    def closing_sections():
+        # Fictional structural fixture; not an actual product QA approval.
+        return """
+## 7. Conditions to pass this gate
+- [x] Synthetic test evidence and coverage structurally verified
+
+## 9. Status
+COMPLETE
+
+## Assignment and evidence identity
+- Author: test-author
+- Independent checker: independent-test-checker
 """
 
     def run_report(self, content=None, gate="example-gate"):
@@ -200,6 +215,7 @@ Additional checks:
             + "".join(f"| {item['label']} | {case} | evidence.txt | PASS |\n"
                       for item, case in zip(items, cases))
             + "\n## 5. Not tested / not covered\nNone.\n"
+            + self.closing_sections()
         )
         result = self.run_report(content, gate="security-engineer")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

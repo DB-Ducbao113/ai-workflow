@@ -67,3 +67,5 @@ If a specialist is routed while its default core owner would otherwise be skippe
 Apply the worker guards to all core and specialist work. A specialist's PASS is evidence for its assigned checks, not the gate verdict. Independent checks, final source digests, coverage and publication authorization are not waived.
 
 Every UI design and UI-changing implementation additionally follows [UI-RUN-SCREENSHOT-CONTRACT.md](UI-RUN-SCREENSHOT-CONTRACT.md): real website run + desktop/mobile screenshots, or a native iOS/Android simulator run + screenshots of affected screens. A mockup, screenshot from a different build or green unit test is not equivalent. Preserve the exact source/run identity and review after changes.
+
+For deep or recurring agent work, use the [selective ECC adaptation](ECC-ADAPTATION.md) as optional, pinned reference guidance. It does not install or activate upstream hooks, replace the canonical Orchestrator, or waive independent verification.
