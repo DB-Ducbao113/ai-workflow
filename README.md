@@ -133,3 +133,7 @@ The local Chrome pilot covered timeline progression, Flip, ScrollTrigger, 500px 
 ### Reviewed specialist additions
 
 2 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.
+
+## GetDesign reference adapter (staged)
+
+The `getdesign-reference-workflow` specialist adds a pinned offline 134-design catalog and a safe importer under the existing Gate 3. No hosted MCP or brand assets are installed.

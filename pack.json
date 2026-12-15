@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-web",
-  "pack_version": "0.7.0",
+  "pack_version": "0.7.1",
   "git_branch": "packs/web",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "published-verified-source",
-  "release_status": "PUBLISHED",
+  "release_status": "REVIEW_PENDING_LOCAL",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -221,6 +221,15 @@
       "gate": "3",
       "requires": [],
       "trigger": "Unify website visual language through tokens, component composition and documented state/motion behavior."
+    },
+    {
+      "id": "getdesign-reference-workflow",
+      "path": "skills-it/skills/getdesign-reference-workflow/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Use source-pinned GetDesign DESIGN.md references for web UI research, design systems, typography, colors, layout, motion guidance and verified design-to-code handoff under the existing UI/UX gate."
     }
   ],
   "files_sha256": {
@@ -243,6 +252,10 @@
     "skills-it/skills/frontend-reconstruction-specialist/references/local-frontend-rebuild.md": "c4755ff11306f7402ef4882977520df55c6031119fb92a89e92ce6f2b65b660f",
     "skills-it/skills/frontend-reconstruction-specialist/references/motion-preview-and-gestures.md": "9d56a26060319a54fec7a30beea639d192619880e666af0f5fc6c967a493640c",
     "skills-it/skills/frontend-reconstruction-specialist/references/web-motion.md": "2fc29194814c6892de0ac3e96e9462a2ece9ab656728e24b7a1943e603837c7f",
+    "skills-it/skills/getdesign-reference-workflow/SKILL.md": "7964783c5739c98b75ec90d86927833ca0504fe5987ccaade5d6925833ba7716",
+    "skills-it/skills/getdesign-reference-workflow/references/README.md": "cd141df889f7e6b1521670a9dbc4cac21b94d6a0ed3e38a522bc4ab7c2426035",
+    "skills-it/skills/getdesign-reference-workflow/references/catalog.json": "7dfed085822fa054b173809b8d5018b04c8d2ac11a6214e78cd5aacb864ee499",
+    "skills-it/skills/getdesign-reference-workflow/scripts/getdesign_reference.py": "cc560361ab20294ba3b1a2aff4830beb4e9ffbd9162318f9ba7bf18f04d8ef30",
     "skills-it/skills/gsap-core/LICENSE-UPSTREAM.txt": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
     "skills-it/skills/gsap-core/SKILL.md": "28b57a1f746ebe3f46b14ce1ab7c06d314eda50a5c603ae2bd57ed5344401320",
     "skills-it/skills/gsap-frameworks/LICENSE-UPSTREAM.txt": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
