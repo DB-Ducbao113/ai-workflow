@@ -1,6 +1,6 @@
 {
   "schema": "ai-workflow-readme-v6/v1",
-  "review": "V6 unified graphic system: foreground optical centers, 11 categories, authored source retained",
+  "review": "V6 unified graphic system: foreground optical centers, 12 categories, authored source retained",
   "assets": {
     "main": {
       "sha256": "ee4959d4c5c1dad559d1844b43116c3726ecf829bc478c2fda37245310876d40",
@@ -69,6 +69,16 @@
       "motif_optical_error": [
         0.05030150052721183,
         -0.2755248639369938
+      ],
+      "source": "V6 unified paper-layer layout"
+    },
+    "game": {
+      "sha256": "e6ff23596bcba1caa0582a7f69b8e296921b4e35c5aebe74bce828b44f5851e9",
+      "width": 1600,
+      "height": 540,
+      "motif_optical_error": [
+        0.5,
+        -0.8820801974974302
       ],
       "source": "V6 unified paper-layer layout"
     },

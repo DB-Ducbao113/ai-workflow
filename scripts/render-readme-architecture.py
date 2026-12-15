@@ -5,7 +5,7 @@ from __future__ import annotations
 TEMPLATES={
  'main':('CORE OPERATING MODEL','#70DCFF','FROM A USER REQUEST TO VERIFIED DELIVERY',
   [('INTAKE & SPEC','Capture task scope','Constraints · acceptance'),('ORCHESTRATION','Assign gate owners','Dependencies · checkpoints'),('IMPLEMENTATION','Execute scoped work','Core roles + specialists'),('REVIEW & RELEASE','Validate actual evidence','User authority · rollback')],
-  [('GOVERNANCE','10 canonical roles','Review · security · scope'),('PLUG-IN LAYER','10 pinned source packs','99 specialist capabilities'),('EVIDENCE LAYER','Real tests and visual proof','PASS / BLOCKED / NOT_RUN')]),
+  [('GOVERNANCE','10 canonical roles','Review · security · scope'),('PLUG-IN LAYER','11 pinned source packs','114 specialist capabilities'),('EVIDENCE LAYER','Real tests and visual proof','PASS / BLOCKED / NOT_RUN')]),
  '3d':('3D / SPATIAL PIPELINE','#BFA7FF','GEOMETRY TO CAMERA-READY DELIVERY',
   [('INPUT REFERENCES','Scale + source assets','Geometry · GIS · topology'),('MODEL & MATERIAL','Build editable scene','Mesh · UV · textures'),('RIG & CAMERA','Compose physical motion','Skeleton · lenses · timing'),('RENDER & QA','Review actual frames','Animation · export · scale')],
   [('SCENE GRAPH','Meshes · cameras · lights','Editable Blender/GLB assets'),('PRODUCTION LAYER','Character · terrain · previs','Frame and shot continuity'),('EVIDENCE GATE','Render settings + captures','Geometry and motion review')]),
@@ -24,6 +24,9 @@ TEMPLATES={
  'dev':('DEVELOPER / SYSTEM MAP','#A6B8FF','UNDERSTAND DEPENDENCIES BEFORE PATCHING',
   [('MAP CODEBASE','Read actual symbols','Graphify dependency graph'),('ARCHITECTURE','Review boundaries','Archify system diagrams'),('IMPLEMENT','Change minimally','Scoped diffs + coding'),('REGRESSION','Verify behavior','Tests · trace · rollback')],
   [('SOURCE MODEL','Symbols · imports · owners','Grounded on target revision'),('DEVELOPMENT LAYER','Integrations · refactors','No silent unrelated edits'),('QUALITY GATE','Tests · review · evidence','Objective completion criteria')]),
+ 'game':('GAME / 3D DEVELOPMENT','#B3B2F4','FROM PLAYABLE RULES TO REAL 3D GAMEPLAY',
+  [('DESIGN LOOP','Define player decisions','GDD · mechanics · balance'),('RULES & 3D','Build real playable systems','State · GLB · camera'),('FEEDBACK','Show every consequence','HUD · animation · VFX'),('PLAYTEST','Prove real input-to-result','Desktop · touch · replay')],
+  [('AUTHORITATIVE GAME','State · turns · events','Rules never owned by VFX'),('REAL 3D RUNTIME','Cards · worlds · material','Physics · input · camera'),('EVIDENCE & QUALITY','Complete match and device QA','Motion · clarity · GPU budget')]),
  'hackathon':('HACKATHON / DELIVERY','#FFC584','BOUNDED SPRINT TO A DEMO-READY MVP',
   [('CHALLENGE','Extract judging criteria','Problem · timebox'),('MVP SCOPE','Cut nonessential work','Ownership · fallback'),('BUILD & TEST','Ship one full user path','Integration · device QA'),('DEMO','Rehearse real outcome','Backup · submission')],
   [('DECISION TRACK','Feasibility + scoring','No feature creep'),('SPRINT OPERATIONS','Timeboxes · blockers','Checkpoints and handoffs'),('SUBMISSION GATE','Evidence · live demo','Working fallback and artifacts')]),

@@ -113,6 +113,27 @@
       ]
     },
     {
+      "name": "game",
+      "branch": "packs/game",
+      "commit": "9bb34d67f239ee004a6612b0370cbe1ad6e2d223",
+      "purpose": "Playable game design, 3D asset/card creation, Three.js runtime, camera/input, HUD/VFX, balance and manual QA",
+      "skills": [
+        "game-design-director",
+        "game-balance-design",
+        "game-level-encounter-design",
+        "game-ui-hud-design",
+        "game-feedback-vfx",
+        "game-state-rules-engine",
+        "game-threejs-runtime",
+        "game-3d-asset-production",
+        "game-3d-card-system",
+        "game-camera-input",
+        "game-ai-encounters",
+        "game-manual-playtest",
+        "game-performance-gate"
+      ]
+    },
+    {
       "name": "hackathon",
       "branch": "packs/hackathon",
       "commit": "5c0c8900feada0efa39e3d3fce55ea774ebbd6d7",

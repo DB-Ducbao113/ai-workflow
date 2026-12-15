@@ -246,7 +246,8 @@ def paint_banner(name,content,palette,out,motif_drawer):
     short={'main':'CORE OPERATING MODEL','3d':'3D & SPATIAL PRODUCTION',
            'ai-research':'AI & RESEARCH','backend-data':'BACKEND & DATA',
            'cloud':'CLOUD & RELIABILITY','design-media':'DESIGN & MEDIA',
-           'dev':'DEVELOPER TOOLS','hackathon':'HACKATHON DELIVERY',
+           'dev':'DEVELOPER TOOLS','game':'GAME DESIGN & 3D',
+           'hackathon':'HACKATHON DELIVERY',
            'mobile':'MOBILE ENGINEERING','security':'SECURITY & TRUST',
            'web':'WEB EXPERIENCES'}[name]
     size=fit_size(d,short,855,61,43,True)

@@ -49,6 +49,23 @@ def foreground(name,colors):
         for part in (top,left,right):
             g.line(part+[part[0]],fill=(255,255,255,117),width=3,joint='curve')
 
+    elif name=='game':
+        # A physical 3D die over a controller. Distinct solid facets and
+        # input buttons make this more specific than a generic app icon.
+        top=[(160,29),(208,54),(160,78),(112,54)]
+        left=[(112,54),(160,78),(160,123),(112,98)]
+        right=[(160,78),(208,54),(208,98),(160,123)]
+        g.polygon(left,fill=(*a,255))
+        g.polygon(right,fill=(*c,255))
+        g.polygon(top,fill=(*b,255))
+        for face in (top,left,right):
+            g.line(face+[face[0]],fill=(255,255,255,143),width=3,joint='curve')
+        g.rounded_rectangle((56,120,264,197),radius=26,fill=(*a,255),outline=white,width=4)
+        g.rounded_rectangle((88,148,138,160),radius=5,fill=white)
+        g.rounded_rectangle((107,129,119,179),radius=5,fill=white)
+        g.ellipse((196,140,215,159),fill=(*b,255),outline=white,width=2)
+        g.ellipse((216,158,235,177),fill=(*c,255),outline=white,width=2)
+
     elif name in ('main','dev'):
         nodes=([(85,124),(160,67),(237,124),(160,184)] if name=='main' else
                [(91,88),(227,88),(91,169),(227,169)])

@@ -73,6 +73,25 @@ Never silently conflate a storyboard, PNG frame sequence, MP4 video, glTF
 export or live WebGL scene. Each has different acceptance requirements and
 may be BLOCKED by engine, encoder or target-device availability.
 
+**Playable 3D game routing:** When the task changes goals, cards, game rules,
+economy, or actions, select `game-design-director` or `game-balance-design`
+under BA Gate 1 before implementing the approved contract. Select
+`game-state-rules-engine` for the authoritative event/turn reducer,
+`game-3d-asset-production` for genuine editable 3D geometry,
+`game-3d-card-system` for physical 3D card bodies,
+`game-threejs-runtime` for a confirmed Three.js game, and
+`game-camera-input` for view cycling, WASD, orbit and focus. These are
+Developer Gate 5 tasks; do not automatically migrate an existing game engine.
+Route `game-ui-hud-design`, `game-feedback-vfx` and
+`game-level-encounter-design` to UI/UX Gate 3 only where the visual/level
+surface actually changes. Independent `game-manual-playtest` and
+`game-performance-gate` contribute to QA Gate 7. A real match on desktop
+and touch mobile, visible damage/resource/evolution reactions and complete
+camera input traces are stronger evidence than mocked green unit tests.
+These skills are optional sources on
+[`packs/game`](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/game);
+install the pinned pack before routing its IDs as active registry entries.
+
 **Humanoid/creature routing:** select `3d-character-artist` only for newly
 authored 3D faces, hair, clothing and body geometry. Add
 `3d-character-rigger` when armatures, real skin weight deformation, skeleton

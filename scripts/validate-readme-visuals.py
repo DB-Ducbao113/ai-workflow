@@ -29,7 +29,7 @@ HEADERS = {
 }
 IMAGE_NAMES = (
     "main", "3d", "ai-research", "backend-data", "cloud",
-    "design-media", "dev", "hackathon", "mobile", "security", "web",
+    "design-media", "dev", "game", "hackathon", "mobile", "security", "web",
 )
 
 
@@ -101,8 +101,8 @@ def validate_markdown(text: str, name: str, manifest: dict | None = None) -> int
         if i == 0 and len(rows) != 3:
             raise ValueError(f"{name}: capability table must have three real rows")
         if name == "main" and i == 1:
-            if len(rows) != 10 or not all(re.fullmatch(r"\*\*[0-9]+\*\*", x[2]) for x in rows):
-                raise ValueError("main pack index must have ten rows and bold numeric counts")
+            if len(rows) != len(IMAGE_NAMES) - 1 or not all(re.fullmatch(r"\*\*[0-9]+\*\*", x[2]) for x in rows):
+                raise ValueError("main pack index must match the pack visuals and bold numeric counts")
         if name == "main" and i == 2 and len(rows) != 10:
             raise ValueError("main canonical roles count mismatch")
         if name != "main" and i == 2:
@@ -175,7 +175,7 @@ def validate_assets() -> int:
         raise ValueError("V6 banner audit schema missing")
     images = audit["assets"]
     if set(images) != set(IMAGE_NAMES):
-        raise ValueError("not all eleven V6 banner artworks are audited")
+        raise ValueError("not all canonical V6 banner artworks are audited")
     seen = set()
     for name, meta in images.items():
         sha = image_digest(ROOT / "assets/readme" / (name + ".png"), (1600, 540))
@@ -218,7 +218,7 @@ def validate_architecture_assets() -> int:
     if audit.get("schema") != "ai-workflow-architecture/v2":
         raise ValueError("architecture audit missing")
     if set(audit.get("images", {})) != set(IMAGE_NAMES) or set(audit.get("mobile_images", {})) != set(IMAGE_NAMES):
-        raise ValueError("expected eleven V6 desktop and mobile architecture images")
+        raise ValueError("expected canonical V6 desktop and mobile architecture images")
     tree = ast.parse((ROOT / "scripts/render-readme-architecture.py").read_text())
     definitions = [node.value for node in tree.body
                    if isinstance(node, ast.Assign) and
@@ -265,8 +265,8 @@ def main() -> int:
     args = p.parse_args()
     try:
         catalog = json.loads((ROOT / "packs/CATALOG.json").read_text())
-        if len(catalog["packs"]) != 10:
-            raise ValueError("expected exactly ten canonical packs")
+        if len(catalog["packs"]) != len(IMAGE_NAMES) - 1:
+            raise ValueError("pack count does not match audited README artwork")
         n_tables = validate_markdown((ROOT / "README.md").read_text(), "main")
         n_skills = 0
         for item in catalog["packs"]:
@@ -284,12 +284,15 @@ def main() -> int:
         n_images = validate_assets()
         n_architecture = validate_architecture_assets()
         expected_skills = sum(len(p["skills"]) for p in catalog["packs"])
-        if (n_tables, n_skills, n_images, n_architecture) != (34, expected_skills, 11, 11):
+        if (n_tables, n_skills, n_images, n_architecture) != (
+            4 + 3 * len(catalog["packs"]), expected_skills, len(IMAGE_NAMES), len(IMAGE_NAMES)
+        ):
             raise ValueError("incomplete tables / skills / images / architecture coverage")
         if f"SPECIALISTS-{expected_skills}-" not in (ROOT / "README.md").read_text():
             raise ValueError("main README specialist count badge differs from catalog")
-        print("README VISUALS: PASS — 34 tables, 11 directed diagrams, "
-              f"{n_skills} skill links, 11 V6 banners, 11 desktop diagrams and 11 mobile diagrams")
+        print(f"README VISUALS: PASS — {n_tables} tables, {1 + len(catalog['packs'])} directed diagrams, "
+              f"{n_skills} skill links, {n_images} V6 banners, {n_architecture} desktop diagrams "
+              f"and {n_architecture} mobile diagrams")
     except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
         print("README VISUALS: FAIL —", exc, file=sys.stderr)
         return 1

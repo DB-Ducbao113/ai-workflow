@@ -55,11 +55,11 @@ class ReadmeVisualRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "directional"):
             VISUAL.validate_markdown(broken, "main")
 
-    def test_eleven_reviewed_image_checksums_and_arrows(self):
-        self.assertEqual(VISUAL.validate_assets(), 11)
+    def test_twelve_reviewed_image_checksums_and_arrows(self):
+        self.assertEqual(VISUAL.validate_assets(), 12)
 
     def test_ai_workflow_architecture_dashboards_and_source(self):
-        self.assertEqual(VISUAL.validate_architecture_assets(), 11)
+        self.assertEqual(VISUAL.validate_architecture_assets(), 12)
 
     def test_ai_workflow_brand_is_primary(self):
         self.assertIn("AI Workflow", self.core)

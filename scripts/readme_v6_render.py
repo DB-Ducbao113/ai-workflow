@@ -30,6 +30,7 @@ THEMES={
  'cloud':('#4B81D5','#F5BE74','#70C9C0','#A48BE4'),
  'design-media':('#EC6F8E','#F0BD65','#8F84E9','#59B7B1'),
  'dev':('#4860DC','#F68E6C','#8D7EE9','#91C681'),
+ 'game':('#6157B9','#88BBA5','#E3B567','#879ED5'),
  'hackathon':('#F08552','#D9E47B','#638CE6','#D68CD8'),
  'mobile':('#EE856A','#F6C667','#A68AE4','#53BCAE'),
  'security':('#D96576','#F0B76C','#667EE1','#7EBEAD'),

@@ -69,7 +69,7 @@ def export_audits() -> None:
 
     (ASSETS / "visual-audit.json").write_text(json.dumps({
         "schema": "ai-workflow-readme-v6/v1",
-        "review": "V6 unified graphic system: foreground optical centers, 11 categories, authored source retained",
+        "review": f"V6 unified graphic system: foreground optical centers, {len(banners)} categories, authored source retained",
         "assets": banners,
     }, indent=2) + "\n")
     (ASSETS / "architecture-audit.json").write_text(json.dumps({

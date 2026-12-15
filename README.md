@@ -4,14 +4,14 @@
 
   <p><strong>A modular engineering workflow for agents that must finish, verify and explain their work.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-101-5dcba5?style=flat-square" alt="101 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-114-5dcba5?style=flat-square" alt="114 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
 
   <p><a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#specialist-packs">Specialist packs</a> · <a href="#core-roles">Core roles</a> · <a href="#proof--quality">Quality</a> · <a href="#documentation">Documentation</a></p>
 
 </div>
 
 > [!IMPORTANT]
-> **One canonical orchestrator, ten core roles, ten optional source packs.** Specialists contribute expertise to an existing gate; they do not create independent authority to merge, deploy or publish. A tool output and a completed worker message are not acceptance evidence on their own.
+> **One canonical orchestrator, ten core roles, eleven optional source packs.** Specialists contribute expertise to an existing gate; they do not create independent authority to merge, deploy or publish. A tool output and a completed worker message are not acceptance evidence on their own.
 
 ## Why AI Workflow?
 
@@ -91,8 +91,9 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 | **[AI & Research](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/ai-research)** | Scientific methods, numerical validation, agent systems and model APIs | **13** | `python3 scripts/packs.py install ai-research` |
 | **[Backend & Data](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/backend-data)** | Service architecture, API delivery, databases and Stripe workflows | **9** | `python3 scripts/packs.py install backend-data` |
 | **[Cloud & Reliability](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/cloud)** | AWS, Azure, GCP, Cloudflare and SRE practices | **12** | `python3 scripts/packs.py install cloud` |
-| **[Design & Media](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/design-media)** | Direction, storyboard, fframes, voice casting, animatics and video QA | **8** | `python3 scripts/packs.py install design-media` |
-| **[Developer Tools](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev)** | Graphify, Archify, Karpathy-inspired practice and Meta APIs | **10** | `python3 scripts/packs.py install dev` |
+| **[Design & Media](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/design-media)** | Direction, 2D frame animation, storyboard, fframes, voice casting and video QA | **9** | `python3 scripts/packs.py install design-media` |
+| **[Developer Tools](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev)** | Graphify, Archify, clean coding, humanizer and Meta APIs | **11** | `python3 scripts/packs.py install dev` |
+| **[Game Design & 3D](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/game)** | GDD, rules, 3D cards/assets, Three.js, camera, HUD, VFX, manual playtests | **13** | `python3 scripts/packs.py install game` |
 | **[Hackathon](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/hackathon)** | Focused 24-hour MVP delivery and demo readiness | **1** | `python3 scripts/packs.py install hackathon` |
 | **[Mobile](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile)** | Flutter, iOS design, simulator testing, accessibility and stability | **8** | `python3 scripts/packs.py install mobile` |
 | **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source protection, web assets and external skill/supply-chain review | **7** | `python3 scripts/packs.py install security` |
@@ -111,7 +112,7 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 
 ## Core roles
 
-The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools** and **101 optional specialists**.
+The **10 canonical roles** are deliberately separate from the **9 Spec Kit tools** and **114 optional specialists**.
 
 | **Gate** | **Core role** | **Primary responsibility** |
 | :--- | :--- | :--- |
@@ -163,7 +164,7 @@ skills-it/.github/      9 Spec Kit integration tools
 skills-index/           Active role/tool registry
 workflow/               Routing, handoffs, Gate evidence and closeout contracts
 templates/              Plans, task records and verification reports
-packs/CATALOG.json      Pin and integrity inventory for 10 specialist branches
+packs/CATALOG.json      Pin and integrity inventory for 11 specialist branches
 scripts/packs.py        Safe specialist installer and SHA verifier
 scripts/tests/          Core unit and regression tests
 assets/readme/          Self-hosted original README illustrations
@@ -174,10 +175,11 @@ docs/                   Getting started and operating references
 
 - **[AGENTS.md](AGENTS.md)** — read first; authorization, scope, core ownership and reporting requirements.
 - **[Getting started](docs/GETTING-STARTED.md)** — supported repository/agent setup and practical commands.
+- **[Design a playable 3D game](docs/game/PLAYABLE-3D-GAME-DESIGN.md)** — GDD, real mesh/cards, controls, HUD/VFX and real-player QA.
 - **[Master workflow](workflow/MASTER-WORKFLOW.md)** and **[role chain](workflow/ROLE-CHAIN.md)** — gate transitions and handoff evidence.
 - **[Deep-work protocol](workflow/DEEP-WORK-PROTOCOL.md)** — recoverable multi-step work and checkpoints.
 - **[UI screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md)** — required real web/mobile visual proof.
-- **[README visual standard](workflow/README-VISUAL-STANDARD.md)** — the 34-table GFM system and the arrow/callout rules across all 11 READMEs.
+- **[README visual standard](workflow/README-VISUAL-STANDARD.md)** — the 37-table GFM system and arrow/callout rules across all 12 READMEs.
 - **[Video production contract](workflow/VIDEO-PRODUCTION-CONTRACT.md)** — story, casting, animatic, picture lock, audio/video QA.
 - **[Contribution guide](CONTRIBUTING.md)** and **[security policy](SECURITY.md)** — source integrity and responsible change management.
 

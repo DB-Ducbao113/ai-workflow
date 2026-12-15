@@ -50,7 +50,7 @@ class PackInstallTests(unittest.TestCase):
         # A different worktree may advance a pack branch concurrently.
         # Exercise *reviewed catalog commits*, not mutable local branch tips.
         catalog = json.loads((self.root / "packs/CATALOG.json").read_text())
-        for name in ("3d", "dev", "design-media", "web"):
+        for name in ("3d", "dev", "design-media", "game", "web"):
             pinned = next(p["commit"] for p in catalog["packs"] if p["name"] == name)
             subprocess.run([
                 "git", "fetch", "-q", "--no-tags", str(SOURCE),
@@ -149,6 +149,43 @@ class PackInstallTests(unittest.TestCase):
         self.assertIn("never represented as a final film", (self.root / "skills-it/skills/storyboard-animatic/SKILL.md").read_text())
         self.assertEqual(packs.install("design-media", offline=True), 0)
         self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), self.expected_skill_count("design-media"))
+
+    def test_game_pack_installs_source_pinned_game_design_and_real_3d_skills(self):
+        self.assertEqual(packs.install("game", offline=True), 0)
+        data = json.loads(packs.REGISTRY.read_text())
+        skills = {s["id"]: s for s in data["skills"]}
+        self.assertEqual(len(skills), self.expected_skill_count("game"))
+        self.assertEqual((skills["game-design-director"]["owner"],
+                          skills["game-design-director"]["gate"]), ("business-analyst", "1"))
+        self.assertEqual((skills["game-3d-card-system"]["owner"],
+                          skills["game-3d-card-system"]["gate"]), ("developer", "5"))
+        self.assertEqual((skills["game-manual-playtest"]["owner"],
+                          skills["game-manual-playtest"]["gate"]), ("qa-tester", "7"))
+        self.assertEqual(skills["game-3d-card-system"]["requires"],
+                         ["game-3d-asset-production", "game-state-rules-engine"])
+        game = self.root / "skills-it/skills"
+        self.assertIn("real card depth", (game / "game-3d-card-system/SKILL.md").read_text().lower())
+        self.assertIn("immediately", (game / "game-camera-input/SKILL.md").read_text().lower())
+        self.assertIn("complete", (game / "game-manual-playtest/SKILL.md").read_text().lower())
+        catalog = json.loads((game / "game-design-director/references/SOURCE-CATALOG.json").read_text())
+        self.assertEqual(len(catalog["references"]), 30)
+        for entry in catalog["references"]:
+            original = (self.root / entry["stored"]).read_bytes()
+            self.assertEqual(hashlib.sha256(original).hexdigest(), entry["source_sha256"])
+            self.assertNotIn("/SKILL.md", entry["stored"])
+        self.assertTrue((game / "game-threejs-runtime/references/LICENSE-ags.txt").is_file())
+        self.assertTrue((game / "game-threejs-runtime/references/NOTICE-ags.txt").is_file())
+        self.assertEqual(packs.install("game", offline=True), 0)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]),
+                         self.expected_skill_count("game"))
+
+    def test_game_pack_does_not_overwrite_a_modified_card_skill(self):
+        self.assertEqual(packs.install("game", offline=True), 0)
+        card = self.root / "skills-it/skills/game-3d-card-system/SKILL.md"
+        card.write_text(card.read_text() + "\nLocal modifications must be retained.\n")
+        with self.assertRaisesRegex(packs.PackError, "Existing file differs"):
+            packs.install("game", offline=True)
+        self.assertIn("Local modifications must be retained.", card.read_text())
 
     def test_both_domain_packs_install_without_duplicate_skills(self):
         self.assertEqual(packs.install("dev", offline=True), 0)

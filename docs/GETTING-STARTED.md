@@ -28,6 +28,8 @@ python3 scripts/validate-skill-registry.py
 
 For a 3D cinematic sequence, install `3d`. For video scripts, sound and illustrated narration, install `design-media` as well. For a web product, select `web`, and add `security` only if its specific expertise is needed. The pack manager verifies the exact commit in `packs/CATALOG.json` and checks each file's SHA-256 before copying it.
 
+For playable games, install `game` for GDD, core rules, balance, real-time 3D card/material construction, Three.js, camera input, compact game HUD, event/VFX reactions and independent manual playtests. Add `3d` only when you need asset/character modeling or rigging and `web` only when frontend integration actually requires it. Follow the [playable 3D game design workflow](game/PLAYABLE-3D-GAME-DESIGN.md). A source pack is not a substitute for an installed engine or a real match played on target devices. Each research reference is pinned, license-preserved and never executes an upstream installer.
+
 For a scroll-driven website, use `python3 scripts/packs.py install web`. The `scrolltide-ai-studio` specialist includes MIT-licensed animation patterns and the `scrollshot.mjs` Chromium/Playwright capture tool. The nine complete website references stay in the pinned upstream checkout for authorized private use under separate no-redistribution terms; they are not copied to the public skill pack.
 
 For georeferenced terrain, use `python3 scripts/packs.py install 3d` and its `blendergis-geospatial` skill. BlenderGIS is a separate GPLv3 add-on requiring a compatible installed Blender and any necessary optional geospatial Python dependencies; a successful source-pack install does not verify live GIS import functions.
