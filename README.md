@@ -4,7 +4,7 @@
 
   <p><strong>Understand the codebase before editing; communicate architecture with evidence.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev"><img src="https://img.shields.io/badge/BRANCH-packs%2Fdev-7282d6?style=flat-square" alt="Branch packs/dev" /></a> <img src="https://img.shields.io/badge/SKILLS-10-7282d6?style=flat-square" alt="10 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev"><img src="https://img.shields.io/badge/BRANCH-packs%2Fdev-7282d6?style=flat-square" alt="Branch packs/dev" /></a> <img src="https://img.shields.io/badge/SKILLS-11-7282d6?style=flat-square" alt="11 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,11 +35,12 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**10 source specialists**, with canonical owner/gate. Select only what the task needs.
+**11 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
 | **[graphify-codebase](skills-it/skills/graphify-codebase/SKILL.md)** | Code knowledge graph and change-impact queries | **G2** · Architecture |
+| **[humanizer](skills-it/skills/humanizer/SKILL.md)** | Source-faithful writing and reporting clarity | **G0** · Intake |
 | **[meta-developer-platform](skills-it/skills/meta-developer-platform/SKILL.md)** | Meta/WhatsApp/Instagram API integration | **G6** · Integration |
 | **[archify](skills-it/skills/archify/SKILL.md)** | Architecture, sequence and interactive diagram outputs | **G2** · Architecture |
 | **[karpathy-guidelines](skills-it/skills/karpathy-guidelines/SKILL.md)** | Minimal, evidence-led coding discipline | **G5** · Build |

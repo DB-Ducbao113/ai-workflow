@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-dev",
-  "pack_version": "0.4.0",
+  "pack_version": "0.4.1",
   "git_branch": "packs/dev",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "published-verified-source",
@@ -99,6 +99,15 @@
       "gate": "5",
       "requires": [],
       "trigger": "Reduce developer setup friction with deterministic tooling, version pinning and measurable feedback loops."
+    },
+    {
+      "id": "humanizer",
+      "path": "skills-it/skills/humanizer/SKILL.md",
+      "kind": "specialist",
+      "owner": "orchestrator-intake",
+      "gate": "0",
+      "requires": [],
+      "trigger": "Edit human-facing reports, release notes, summaries and documentation for natural, concise prose while preserving factual claims, technical evidence, dates, numbers, uncertainty and citations. Use to rewrite AI-sounding writing or improve Vietnamese and English report clarity without inventing results."
     }
   ],
   "files_sha256": {
@@ -118,6 +127,10 @@
     "skills-it/skills/developer-experience-engineer/references/SOURCE-LOCK.json": "83f681f3c6d7d3d8bbcaa3cf1a7e90cba776ef7ea88172cf3b499fb382858c8d",
     "skills-it/skills/developer-experience-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
     "skills-it/skills/graphify-codebase/SKILL.md": "89d908723a5e891f7a54f977aeaca519d7004f00df9b23f7d00019d07c1bea42",
+    "skills-it/skills/humanizer/LICENSE": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+    "skills-it/skills/humanizer/PROVENANCE.md": "37f9d62bd7174d6b0557a0ae1e1ee4d7bf343483039bc407722a964643af7e36",
+    "skills-it/skills/humanizer/SKILL.md": "77b311d3ef40939ecbdc7209d14e6bde99eb850a05f908c302a5116aa95fb204",
+    "skills-it/skills/humanizer/references/upstream-humanizer.md": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
     "skills-it/skills/karpathy-guidelines/SKILL.md": "d600ffcea1d0a73780bd441e9ed534240dbb0012ad7a9b45159cfa564c9d0dfd",
     "skills-it/skills/karpathy-guidelines/references/SOURCE.md": "004dc728769f9f2c99075a7516f005b70316eb1f3b4cafecdfcd962542a2dc32",
     "skills-it/skills/karpathy-guidelines/references/upstream-SKILL.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
