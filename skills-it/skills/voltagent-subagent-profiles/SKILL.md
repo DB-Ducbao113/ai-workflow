@@ -1,11 +1,13 @@
 ---
 name: voltagent-subagent-profiles
-description: Validate and selectively install eight pinned, permissions-scoped Claude Code subagent profiles adapted from VoltAgent, under existing Orchestrator, architecture, development, security and QA gates. Use when choosing delegated context, test, security, performance, incident, network or Flutter workers for a scoped AI agent workflow.
+description: Use verified VoltAgent Claude Code subagent profiles for scoped AI-worker selection, context management, automated tests, security audits, performance analysis, incident debugging, network design and Flutter tasks under canonical gate owners.
 ---
 
 # VoltAgent Subagent Profiles
 
-A supporting specialist owned by **solution-architect** (Gate 2), delegated under the one canonical `orchestrator-intake`. This is a library of **eight Claude Code subagent profiles**, not eight new gate owners or a second agent orchestration system.
+> Agent Company OS unified policy: this is a specialist owned by `solution-architect` (Gate 2).
+
+A supporting specialist, delegated under the one canonical `orchestrator-intake`. This is a library of **eight Claude Code subagent profiles**, not eight new gate owners or a second agent orchestration system.
 
 ## Read before using
 
