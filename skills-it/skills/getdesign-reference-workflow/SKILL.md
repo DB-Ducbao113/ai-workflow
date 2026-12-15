@@ -1,11 +1,11 @@
 ---
 name: getdesign-reference-workflow
-description: Verify, inspect and selectively import source-pinned third-party DESIGN.md studies from the VoltAgent GetDesign reference catalog into an existing project for web UI design research, with provenance and live visual review. Use for design-system inspiration, layout and motion references, or DESIGN.md comparison under the canonical UI/UX gate.
+description: Use source-pinned GetDesign DESIGN.md references for web UI research, design systems, typography, colors, layout, motion guidance and verified design-to-code handoff under the existing UI/UX gate.
 ---
 
 # GetDesign Reference Workflow
 
-This is a specialist supporting the **ui-ux-design** owner (Gate 3). The root Orchestrator retains all authority. Follow the core project's `AGENTS.md`, `workflow/UNIFIED-SKILLS.md` and required visual QA.
+> Agent Company OS unified policy: this is a specialist owned by `ui-ux-design` (Gate 3). The root Orchestrator retains all authority. Follow the core project's `AGENTS.md`, `workflow/UNIFIED-SKILLS.md` and required visual QA.
 
 ## Pinned source and tool
 
