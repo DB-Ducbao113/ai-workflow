@@ -30,6 +30,16 @@ For a 3D cinematic sequence, install `3d`. For video scripts, sound and illustra
 
 For a scroll-driven website, use `python3 scripts/packs.py install web`. The `scrolltide-ai-studio` specialist includes MIT-licensed animation patterns and the `scrollshot.mjs` Chromium/Playwright capture tool. The nine complete website references stay in the pinned upstream checkout for authorized private use under separate no-redistribution terms; they are not copied to the public skill pack.
 
+For design research, the optional
+[`GetDesign workflow`](../integrations/getdesign-md/README.md) provides
+a pinned, read-only inventory of 134 public `DESIGN.md` analyses from
+VoltAgent's `awesome-design-md`. Run `python3 scripts/getdesign_reference.py list`
+to discover sources and use the guide's `verify` / `inspect` / `import`
+commands with a separately cloned, pinned upstream revision. Imported
+references live under `design-references/`; they never overwrite the
+project's own `DESIGN.md`. The hosted getdesign.md MCP requires a separate
+user sign-in and is not enabled automatically.
+
 For georeferenced terrain, use `python3 scripts/packs.py install 3d` and its `blendergis-geospatial` skill. BlenderGIS is a separate GPLv3 add-on requiring a compatible installed Blender and any necessary optional geospatial Python dependencies; a successful source-pack install does not verify live GIS import functions.
 
 **Mandatory design loop**: a web UI must actually run, be captured at desktop and mobile browser sizes and be visually reviewed; a native mobile UI must actually run in a simulator/emulator, with screenshots of each changed screen. For scroll-linked animation, check scroll positions 0/25/50/75/100 on both viewports. Use `workflow/UI-RUN-SCREENSHOT-CONTRACT.md` and `scripts/verify-ui-evidence.py` to prepare a report. Missing runtime, image or visual review evidence blocks Gate 3/5/7, even when unit tests pass.

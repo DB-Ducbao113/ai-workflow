@@ -39,6 +39,12 @@ python3 scripts/packs.py install 3d
 
 A pack install imports files only after verifying the Git revision, manifest and content hashes. Validate the registry afterward. Do not merge orphan pack commits into `main`; import the selected skill sources.
 
+For external UI style examples, use the [GetDesign reference workflow](integrations/getdesign-md/README.md).
+The pinned `awesome-design-md` inventory is a **read-only reference source**,
+not a new skill, gate owner, official brand design guide or authorization to
+copy trademarked assets. Gate 3 records which patterns were adapted and
+which project rules take priority; Gate 7 independently verifies rendered UI.
+
 ## Where to read
 
 - [Usage](docs/GETTING-STARTED.md) — setup, agent prompts and pack examples.

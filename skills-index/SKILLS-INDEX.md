@@ -24,6 +24,18 @@ Run every item, for every skill, every time — including updates to skills you 
 | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) — an agile team as agent personas: Analyst, PM, Architect, UX, Dev, QA (MIT) | A full "agent company" model to compare against | `npx bmad-method install` |
 | Large collections for further discovery: [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) (400+ skills across domains), [CODE-SAURABH/OpenSkills](https://github.com/CODE-SAURABH/OpenSkills) (49 role-based skills: system-design, security-engineer, qa-engineer, devops-platform, spec-author…) | When a role needs a specialist skill not listed above | `/plugin marketplace add alirezarezvani/claude-skills` |
 
+### Design-reference discovery
+
+[`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md)
+is an MIT-licensed, third-party catalog of DESIGN.md analyses from public
+sites. The [GetDesign reference adapter](../integrations/getdesign-md/README.md)
+pins 134 source files and validates SHA-256 without importing all of them or
+installing a new executable skill. The optional hosted
+[`getdesign.md` MCP](https://getdesign.md/mcp) requires separate account
+authentication. Reference analyses are inspiration; they are not official
+brand identity specifications, permission to redistribute brand imagery or
+a replacement for independent UI/UX verification.
+
 ## Gate 0 — Orchestrator / Intake
 | Skill | Why |
 |---|---|
