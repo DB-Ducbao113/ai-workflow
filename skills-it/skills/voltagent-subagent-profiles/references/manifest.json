@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+  "source_commit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+  "license": "MIT",
+  "license_file": "vendor/voltagent-subagents/LICENSE",
+  "agents": [
+    {
+      "id": "context-manager",
+      "upstream_path": "categories/09-meta-orchestration/context-manager.md",
+      "vendored_path": "references/vendor/categories/09-meta-orchestration/context-manager.md",
+      "sha256": "28d1d3052b14fea34a7296740bbc4d7a3a260ec2a2bd1c92b4d6f875bfc5112a",
+      "profile_path": "profiles/aiwf-volt-context-manager.md",
+      "owner": "orchestrator-intake",
+      "gate": "0",
+      "purpose": "context and checkpoint audit",
+      "mode": "read"
+    },
+    {
+      "id": "multi-agent-coordinator",
+      "upstream_path": "categories/09-meta-orchestration/multi-agent-coordinator.md",
+      "vendored_path": "references/vendor/categories/09-meta-orchestration/multi-agent-coordinator.md",
+      "sha256": "ed068a6d5200978a4f96f211b94ab7fd16908706296746a06e07409c09bbb532",
+      "profile_path": "profiles/aiwf-volt-multi-agent-coordinator.md",
+      "owner": "orchestrator-intake",
+      "gate": "0",
+      "purpose": "dependency and handoff planning",
+      "mode": "read"
+    },
+    {
+      "id": "test-automator",
+      "upstream_path": "categories/04-quality-security/test-automator.md",
+      "vendored_path": "references/vendor/categories/04-quality-security/test-automator.md",
+      "sha256": "811f2e71b5f74f1f0780da4b657737df056ef07eec2dd85b2492d1d58edd5dba",
+      "profile_path": "profiles/aiwf-volt-test-automator.md",
+      "owner": "qa-tester",
+      "gate": "7",
+      "purpose": "automation planning and implementation",
+      "mode": "write"
+    },
+    {
+      "id": "security-auditor",
+      "upstream_path": "categories/04-quality-security/security-auditor.md",
+      "vendored_path": "references/vendor/categories/04-quality-security/security-auditor.md",
+      "sha256": "62b0e511c9e0d8f1ec02b2fe0f4a1806134c850508c55420f558457225b1eb7d",
+      "profile_path": "profiles/aiwf-volt-security-auditor.md",
+      "owner": "security-engineer",
+      "gate": "4",
+      "purpose": "evidence-based security audit",
+      "mode": "read"
+    },
+    {
+      "id": "performance-engineer",
+      "upstream_path": "categories/04-quality-security/performance-engineer.md",
+      "vendored_path": "references/vendor/categories/04-quality-security/performance-engineer.md",
+      "sha256": "3f3f6ac069818a21fbd106ce7d2d374fb32342dc1197a8148bc6f9ae8fdde277",
+      "profile_path": "profiles/aiwf-volt-performance-engineer.md",
+      "owner": "qa-tester",
+      "gate": "7",
+      "purpose": "performance diagnosis and verification",
+      "mode": "read"
+    },
+    {
+      "id": "production-debugger",
+      "upstream_path": "categories/03-infrastructure/production-debugger.md",
+      "vendored_path": "references/vendor/categories/03-infrastructure/production-debugger.md",
+      "sha256": "bd6c3790b721ff35f425a9fab138c4c37907fb025197c60c07e4248845d22eaf",
+      "profile_path": "profiles/aiwf-volt-production-debugger.md",
+      "owner": "qa-tester",
+      "gate": "7",
+      "purpose": "telemetry and regression triage",
+      "mode": "read"
+    },
+    {
+      "id": "network-engineer",
+      "upstream_path": "categories/03-infrastructure/network-engineer.md",
+      "vendored_path": "references/vendor/categories/03-infrastructure/network-engineer.md",
+      "sha256": "b7a84bf95e3d3df37a8c3136780587e008ca37c9079ce1ca2037572be25a66fc",
+      "profile_path": "profiles/aiwf-volt-network-engineer.md",
+      "owner": "solution-architect",
+      "gate": "2",
+      "purpose": "network architecture and diagnosis",
+      "mode": "read"
+    },
+    {
+      "id": "flutter-expert",
+      "upstream_path": "categories/02-language-specialists/flutter-expert.md",
+      "vendored_path": "references/vendor/categories/02-language-specialists/flutter-expert.md",
+      "sha256": "43ba411bdeca94b33ca66f1c7bba590ee853bb5c0e367a0f04fcb99e62c251d4",
+      "profile_path": "profiles/aiwf-volt-flutter-expert.md",
+      "owner": "developer",
+      "gate": "5",
+      "purpose": "Flutter implementation and platform QA",
+      "mode": "write"
+    }
+  ]
+}

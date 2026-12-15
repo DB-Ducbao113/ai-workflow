@@ -117,3 +117,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 ### Reviewed specialist additions
 
 3 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.
+
+## VoltAgent subagent adapter (staged)
+
+The `voltagent-subagent-profiles` specialist installs eight independently verified Claude Code profiles on demand. The skill keeps the existing canonical Orchestrator and role gate owners.

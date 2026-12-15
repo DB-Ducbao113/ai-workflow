@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-ai-research",
-  "pack_version": "0.2.0",
+  "pack_version": "0.2.1",
   "git_branch": "packs/ai-research",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "published-verified-source",
-  "release_status": "PUBLISHED",
+  "release_status": "REVIEW_PENDING_LOCAL",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
   "external_capabilities": [],
@@ -132,6 +132,15 @@
       "gate": "0",
       "requires": [],
       "trigger": "Persist trustworthy agent task context, checkpoints and evidence across interruptions and multi-agent handoffs."
+    },
+    {
+      "id": "voltagent-subagent-profiles",
+      "path": "skills-it/skills/voltagent-subagent-profiles/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Use verified VoltAgent Claude Code subagent profiles for scoped AI-worker selection, context management, automated tests, security audits, performance analysis, incident debugging, network design and Flutter tasks under canonical gate owners."
     }
   ],
   "files_sha256": {
@@ -167,6 +176,27 @@
     "skills-it/skills/scientific-method-reviewer/SKILL.md": "44ea14bfe7e502a340661e663c73164e31699e2c52ce94d9c729c97313952ed5",
     "skills-it/skills/scientific-method-reviewer/evals/evals.json": "82a1233edf3fa83ece49c9a91726ce08a808e07366e810f348d48a9d3e8ed518",
     "skills-it/skills/scientific-model-validator/SKILL.md": "9b3f749ec536b3246416c0de4401e7129a1af7f931c1c36a82a0806545ae7c26",
-    "skills-it/skills/scientific-model-validator/evals/evals.json": "1c366473dfd95cf7e65fe1e546c51c211707c3b3dcc4678e7bc5654344572ad7"
+    "skills-it/skills/scientific-model-validator/evals/evals.json": "1c366473dfd95cf7e65fe1e546c51c211707c3b3dcc4678e7bc5654344572ad7",
+    "skills-it/skills/voltagent-subagent-profiles/SKILL.md": "6a2d389bd435bf4fa198c3ad99f44f5cfb7056ac67eaede6fea024b9f9a7e4a6",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-context-manager.md": "25ce8198b4e837303fcfacee37024be4a2e4315a07ddd37da70dc5c5d37fab63",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-flutter-expert.md": "aa1b1b55f4305f5e074fb53900598b493300c18df8fdcf047a81d51f616278f8",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-multi-agent-coordinator.md": "12f7edb3840a7ab154a6e924b94083251b4a9a9fb498e049b69bcc7521e7f6ca",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-network-engineer.md": "6b480971a48d43fc4bb7c17554f69a25d3ea7fa0afbc1cbd1482c15bd119422b",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-performance-engineer.md": "12ca29155ec2990f9aa1fb2e7d8df2821902a6bf4d232496e9b5e96cd06eff85",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-production-debugger.md": "1015b5a19c8f76470835e1ae0fe508354cfc876bd597c68291b039685e343342",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-security-auditor.md": "962edd28a7c4e16941728a7e5d1422b7c808d8394140ccf21802c36ec82cfe19",
+    "skills-it/skills/voltagent-subagent-profiles/profiles/aiwf-volt-test-automator.md": "2415bc00fb43c60a2c7911b684e10fde91862dda5579e1e78a3c154797617bb3",
+    "skills-it/skills/voltagent-subagent-profiles/references/README.md": "ac32ff374ca8790cb175a0f0263a666ee980cf7348cc571b0d0b322e3ef39a57",
+    "skills-it/skills/voltagent-subagent-profiles/references/manifest.json": "d755a834d18bb6224158101594f496d470c7fef443856319ded11ad9efa4c9a8",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/LICENSE": "8ed27772f4430d6e3815599b849c1b6e59088671133ef67e9b1be4acef2b75da",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/02-language-specialists/flutter-expert.md": "43ba411bdeca94b33ca66f1c7bba590ee853bb5c0e367a0f04fcb99e62c251d4",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/03-infrastructure/network-engineer.md": "b7a84bf95e3d3df37a8c3136780587e008ca37c9079ce1ca2037572be25a66fc",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/03-infrastructure/production-debugger.md": "bd6c3790b721ff35f425a9fab138c4c37907fb025197c60c07e4248845d22eaf",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/04-quality-security/performance-engineer.md": "3f3f6ac069818a21fbd106ce7d2d374fb32342dc1197a8148bc6f9ae8fdde277",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/04-quality-security/security-auditor.md": "62b0e511c9e0d8f1ec02b2fe0f4a1806134c850508c55420f558457225b1eb7d",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/04-quality-security/test-automator.md": "811f2e71b5f74f1f0780da4b657737df056ef07eec2dd85b2492d1d58edd5dba",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/09-meta-orchestration/context-manager.md": "28d1d3052b14fea34a7296740bbc4d7a3a260ec2a2bd1c92b4d6f875bfc5112a",
+    "skills-it/skills/voltagent-subagent-profiles/references/vendor/categories/09-meta-orchestration/multi-agent-coordinator.md": "ed068a6d5200978a4f96f211b94ab7fd16908706296746a06e07409c09bbb532",
+    "skills-it/skills/voltagent-subagent-profiles/scripts/voltagent_agents.py": "ff23179630262f906dc6aebfbb91253d1b6d5ee491534eb9f2c25cc03db4e4df"
   }
 }
