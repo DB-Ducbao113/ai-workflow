@@ -45,6 +45,20 @@ python3 scripts/validate-skill-registry.py
 
 The installer pins a reviewed Git commit, checks every specialist file against SHA-256, and refuses conflicting files. **Pack installation does not install third-party frameworks, cloud SDKs, Blender add-ons or API credentials.** See [getting started](docs/GETTING-STARTED.md) for other hosts and integration modes.
 
+### Design references from GetDesign
+
+AI Workflow supports the [VoltAgent GetDesign catalog](https://getdesign.md/)
+as optional, pinned `DESIGN.md` reference material for UI/UX research.
+The [GetDesign integration guide](integrations/getdesign-md/README.md)
+documents design-reference selection, provenance and Gate 3 handoffs.
+The offline catalog covers 134 designs without copying third-party brand
+assets, replacing a project's design system, or enabling a paid service.
+
+```bash
+python3 scripts/getdesign_reference.py list
+# See integrations/getdesign-md/README.md for a pinned source checkout and import.
+```
+
 ## Architecture
 
 <p align="center"><picture><source media="(max-width: 780px)" srcset="assets/readme/architecture-mobile/main.png" /><img src="assets/readme/architecture/main.png" alt="AI Workflow architecture: intake and specification, orchestration, scoped implementation, independent review and controlled release; lower layers for governance, pinned specialist packs and evidence" width="100%" /></picture></p>
@@ -166,6 +180,8 @@ workflow/               Routing, handoffs, Gate evidence and closeout contracts
 templates/              Plans, task records and verification reports
 packs/CATALOG.json      Pin and integrity inventory for 11 specialist branches
 scripts/packs.py        Safe specialist installer and SHA verifier
+integrations/getdesign-md/  Pinned reference inventory and design QA handoff
+scripts/getdesign_reference.py  Offline catalog and safe reference importer
 scripts/tests/          Core unit and regression tests
 assets/readme/          Self-hosted original README illustrations
 docs/                   Getting started and operating references
@@ -176,6 +192,7 @@ docs/                   Getting started and operating references
 - **[AGENTS.md](AGENTS.md)** — read first; authorization, scope, core ownership and reporting requirements.
 - **[Getting started](docs/GETTING-STARTED.md)** — supported repository/agent setup and practical commands.
 - **[Design a playable 3D game](docs/game/PLAYABLE-3D-GAME-DESIGN.md)** — GDD, real mesh/cards, controls, HUD/VFX and real-player QA.
+- **[GetDesign references](integrations/getdesign-md/README.md)** — select and verify DESIGN.md guidance without altering project-owned design decisions.
 - **[Master workflow](workflow/MASTER-WORKFLOW.md)** and **[role chain](workflow/ROLE-CHAIN.md)** — gate transitions and handoff evidence.
 - **[Deep-work protocol](workflow/DEEP-WORK-PROTOCOL.md)** — recoverable multi-step work and checkpoints.
 - **[UI screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md)** — required real web/mobile visual proof.

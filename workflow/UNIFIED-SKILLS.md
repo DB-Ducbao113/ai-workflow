@@ -49,6 +49,7 @@ Run `python3 scripts/validate-skill-registry.py --resolve <selected-skill-id> ..
 | Situation | Specialist contribution | Core owner |
 | --- | --- | --- |
 | Web frontend / Flutter Web | frontend-developer | developer |
+| Public site design inspiration or DESIGN.md token references | GetDesign reference inventory, when explicitly selected; no autonomous external download or brand replication | ui-ux-design (Gate 3); developer implements; qa-tester checks actual rendered UI |
 | Scroll animation / parallax / drawn paths / horizontal web narratives | scrolltide-ai-studio (if installed) | ui-ux-design; developer implements; QA verifies live screenshots |
 | Video narration, character voices, Vietnamese accents, voice auditions and TTS rights | voice-casting-direction (if installed) | ui-ux-design; independent QA hears real candidate audio and checks release rights |
 | Flutter Android/iOS | flutter-developer | developer |
@@ -69,3 +70,10 @@ Apply the worker guards to all core and specialist work. A specialist's PASS is 
 Every UI design and UI-changing implementation additionally follows [UI-RUN-SCREENSHOT-CONTRACT.md](UI-RUN-SCREENSHOT-CONTRACT.md): real website run + desktop/mobile screenshots, or a native iOS/Android simulator run + screenshots of affected screens. A mockup, screenshot from a different build or green unit test is not equivalent. Preserve the exact source/run identity and review after changes.
 
 For deep or recurring agent work, use the [selective ECC adaptation](ECC-ADAPTATION.md) as optional, pinned reference guidance. It does not install or activate upstream hooks, replace the canonical Orchestrator, or waive independent verification.
+
+GetDesign usage is governed by
+[`integrations/getdesign-md/README.md`](../integrations/getdesign-md/README.md):
+pin and verify reference provenance, keep third-party analysis separate from
+project-owned `DESIGN.md`, and review all proposed design tokens against
+current project constraints. Do not treat an archived design analysis as
+verified current site CSS or as evidence of live application quality.
