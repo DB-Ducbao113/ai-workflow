@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**23 source specialists**, with canonical owner/gate. Select only what the task needs.
+**24 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -62,6 +62,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[gsap-utils](skills-it/skills/gsap-utils/SKILL.md)** | Reusable GSAP helpers | **G3** · Design |
 | **[visual-regression-engineer](skills-it/skills/visual-regression-engineer/SKILL.md)** | Responsive screenshot, visual and accessibility QA | **G7** · QA |
 | **[web-design-system-engineer](skills-it/skills/web-design-system-engineer/SKILL.md)** | Shared design tokens, component states and motion | **G3** · Design |
+| **[getdesign-reference-workflow](skills-it/skills/getdesign-reference-workflow/SKILL.md)** | Pinned DESIGN.md research and safe reference import | **G3** · Design |
 
 ## Architecture
 
@@ -117,7 +118,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 
 ## Explore the system
 
-- [AI Workflow — architecture, core roles and all 10 packs](https://github.com/DB-Ducbao113/ai-workflow)
+- [AI Workflow — architecture, core roles and all 11 packs](https://github.com/DB-Ducbao113/ai-workflow)
 - [Pinned pack catalog](https://github.com/DB-Ducbao113/ai-workflow/blob/main/packs/CATALOG.json)
 - [Core workflow and gates](https://github.com/DB-Ducbao113/ai-workflow/blob/main/workflow/MASTER-WORKFLOW.md)
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
@@ -134,6 +135,6 @@ The local Chrome pilot covered timeline progression, Flip, ScrollTrigger, 500px 
 
 2 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.
 
-## GetDesign reference adapter (staged)
+## GetDesign reference adapter
 
 The `getdesign-reference-workflow` specialist adds a pinned offline 134-design catalog and a safe importer under the existing Gate 3. No hosted MCP or brand assets are installed.
