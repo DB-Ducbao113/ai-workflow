@@ -65,6 +65,29 @@ From Claude Code:
 
 This installs the core plugin published on `main`. The earlier repository name was `agent-company-os`; installations using that older Claude marketplace/plugin ID may require reconfiguration under the new `ai-workflow` identity. Core role and specialist skill IDs remain unchanged. Optional pack specialists require separate installation and host re-discovery. The GitHub skill branches are source snapshots, so using them requires a compatible core workflow.
 
+### Selected VoltAgent subagents
+
+AI Workflow keeps eight adapted Claude Code subagent profiles under
+`.claude/agents/`. These are **subagents, not additional registered skills**,
+and they remain subordinate to the canonical `orchestrator-intake`. They can
+be used directly by Claude Code when opened in this repository. For a different
+project, verify and copy only the needed profiles:
+
+```bash
+python3 scripts/voltagent_agents.py verify
+python3 scripts/voltagent_agents.py list
+python3 scripts/voltagent_agents.py install --target /path/to/project --agents context-manager security-auditor --dry-run
+python3 scripts/voltagent_agents.py install --target /path/to/project --agents context-manager security-auditor
+```
+
+The installer does not execute upstream commands or overwrite modified
+profiles. Read-only agents cannot edit; `test-automator` and `flutter-expert`
+have edit/test tools but must receive an authorized file-level assignment.
+These profiles are source-pinned adaptations, not a full import of 161+ upstream
+agents. See [source inventory and limitations](../integrations/voltagent/README.md).
+The canonical GitHub repository, plugin ID and install URL are all
+`DB-Ducbao113/ai-workflow` / `ai-workflow`.
+
 ## 5. Verify a task
 
 Use the actual gates the Orchestrator selected. The repository includes validators for specs, gate reports, worker evidence and skill metadata:

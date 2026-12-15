@@ -45,6 +45,27 @@ python3 scripts/validate-skill-registry.py
 
 The installer pins a reviewed Git commit, checks every specialist file against SHA-256, and refuses conflicting files. **Pack installation does not install third-party frameworks, cloud SDKs, Blender add-ons or API credentials.** See [getting started](docs/GETTING-STARTED.md) for other hosts and integration modes.
 
+### Claude Code subagents from VoltAgent
+
+The repository also includes **eight curated, namespaced Claude Code subagents**
+adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents).
+They help with task context, worker coordination, test automation, security,
+performance, production incidents, networking and Flutter. Their upstream
+definitions are MIT-licensed, pinned and SHA-256 verified. These subagents
+remain delegated contributors to the existing AI Workflow gate owners.
+
+```bash
+python3 scripts/voltagent_agents.py verify
+python3 scripts/voltagent_agents.py list
+python3 scripts/voltagent_agents.py install --target /path/to/project --agents test-automator flutter-expert --dry-run
+```
+
+The profiles are available in [`.claude/agents/`](.claude/agents/) when
+Claude Code opens this repository. Install selected profiles into another
+project with the command above (remove `--dry-run` to copy). See the
+[VoltAgent integration guide](integrations/voltagent/README.md) for provenance,
+scope limits and host compatibility.
+
 ## Architecture
 
 <p align="center"><picture><source media="(max-width: 780px)" srcset="assets/readme/architecture-mobile/main.png" /><img src="assets/readme/architecture/main.png" alt="AI Workflow architecture: intake and specification, orchestration, scoped implementation, independent review and controlled release; lower layers for governance, pinned specialist packs and evidence" width="100%" /></picture></p>
@@ -165,6 +186,10 @@ workflow/               Routing, handoffs, Gate evidence and closeout contracts
 templates/              Plans, task records and verification reports
 packs/CATALOG.json      Pin and integrity inventory for 10 specialist branches
 scripts/packs.py        Safe specialist installer and SHA verifier
+.claude/agents/          Eight scoped Claude Code subagent profiles
+integrations/voltagent/  Pinned source manifest and usage guide
+vendor/voltagent-subagents/  Selected MIT-licensed source definitions
+scripts/voltagent_agents.py  Verified subagent installer
 scripts/tests/          Core unit and regression tests
 assets/readme/          Self-hosted original README illustrations
 docs/                   Getting started and operating references
@@ -174,6 +199,7 @@ docs/                   Getting started and operating references
 
 - **[AGENTS.md](AGENTS.md)** — read first; authorization, scope, core ownership and reporting requirements.
 - **[Getting started](docs/GETTING-STARTED.md)** — supported repository/agent setup and practical commands.
+- **[VoltAgent subagents](integrations/voltagent/README.md)** — vetted source, delegated roles, checksum verification and safe installation.
 - **[Master workflow](workflow/MASTER-WORKFLOW.md)** and **[role chain](workflow/ROLE-CHAIN.md)** — gate transitions and handoff evidence.
 - **[Deep-work protocol](workflow/DEEP-WORK-PROTOCOL.md)** — recoverable multi-step work and checkpoints.
 - **[UI screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md)** — required real web/mobile visual proof.

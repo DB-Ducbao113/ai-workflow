@@ -39,6 +39,13 @@ python3 scripts/packs.py install 3d
 
 A pack install imports files only after verifying the Git revision, manifest and content hashes. Validate the registry afterward. Do not merge orphan pack commits into `main`; import the selected skill sources.
 
+The eight optional, namespaced Claude Code subagent profiles in `.claude/agents/`
+are documented in [the VoltAgent integration guide](integrations/voltagent/README.md).
+They are host-native agents rather than registered `SKILL.md` roles. Delegate
+them only after routing the real task, with scoped files, bounded tools and an
+independent checker. Verify source hashes with
+`python3 scripts/voltagent_agents.py verify` before copying profiles elsewhere.
+
 ## Where to read
 
 - [Usage](docs/GETTING-STARTED.md) — setup, agent prompts and pack examples.

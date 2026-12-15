@@ -24,6 +24,18 @@ Run every item, for every skill, every time — including updates to skills you 
 | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) — an agile team as agent personas: Analyst, PM, Architect, UX, Dev, QA (MIT) | A full "agent company" model to compare against | `npx bmad-method install` |
 | Large collections for further discovery: [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) (400+ skills across domains), [CODE-SAURABH/OpenSkills](https://github.com/CODE-SAURABH/OpenSkills) (49 role-based skills: system-design, security-engineer, qa-engineer, devops-platform, spec-author…) | When a role needs a specialist skill not listed above | `/plugin marketplace add alirezarezvani/claude-skills` |
 
+### Reviewed Claude Code subagents (separate from the skill registry)
+
+[VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)
+provides 161+ Claude Code subagent definitions across ten categories (MIT).
+AI Workflow vendors eight selected source definitions from pinned commit
+`d58092ecba03def44ffe690bd7deeecef6f01a07`, with checksum verification
+and narrower Claude Code tool permissions. Use
+[`integrations/voltagent/README.md`](../integrations/voltagent/README.md)
+and `python3 scripts/voltagent_agents.py list`. Upstream coordinators,
+installers and broad tool grants are not activated automatically; canonical
+Orchestrator and core gate ownership remain unchanged.
+
 ## Gate 0 — Orchestrator / Intake
 | Skill | Why |
 |---|---|
