@@ -12,6 +12,14 @@ There are three kinds of active capability:
 - Specialist: a domain contributor to a core owner's existing gate; no separate gate authority, no independent acceptance or publication. The registry gate is the default evidence destination, not a prohibition against collecting baseline evidence earlier.
 - Tool: Spec Kit instructions for a selected SDD integration. A tool runs only under the Orchestrator and its assigned gate, not as a second role chain.
 
+Host-native Claude Code subagents in `.claude/agents/` are delegated execution
+or review profiles, **not** a fourth registered skill kind. The curated
+VoltAgent adapters are described in
+[`integrations/voltagent/README.md`](../integrations/voltagent/README.md).
+They inherit existing gate authority, task write scopes and independent-review
+rules. Never route the vendored upstream Markdown as an executable skill or
+activate another independent Orchestrator from the third-party collection.
+
 Retired role documents are named ROLE-REFERENCE.md and listed in the registry with their canonical owner. They are preserved for provenance and transferable technical guidance, never loaded as independent roles or followed as authority. Historical instructions about WF-01, separate coordinators, or separate approvals are superseded. Existing tasks using old IDs resolve aliases to the canonical owner and preserve their evidence and original records.
 
 ## One workflow and one source of requirements

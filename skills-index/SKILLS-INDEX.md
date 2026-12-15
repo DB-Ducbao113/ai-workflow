@@ -36,6 +36,18 @@ authentication. Reference analyses are inspiration; they are not official
 brand identity specifications, permission to redistribute brand imagery or
 a replacement for independent UI/UX verification.
 
+### Reviewed Claude Code subagents (separate from the skill registry)
+
+[VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)
+provides 161+ Claude Code subagent definitions across ten categories (MIT).
+AI Workflow vendors eight selected source definitions from pinned commit
+`d58092ecba03def44ffe690bd7deeecef6f01a07`, with checksum verification
+and narrower Claude Code tool permissions. Use
+[`integrations/voltagent/README.md`](../integrations/voltagent/README.md)
+and `python3 scripts/voltagent_agents.py list`. Upstream coordinators,
+installers and broad tool grants are not activated automatically; canonical
+Orchestrator and core gate ownership remain unchanged.
+
 ## Gate 0 — Orchestrator / Intake
 | Skill | Why |
 |---|---|

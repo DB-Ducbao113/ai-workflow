@@ -45,6 +45,13 @@ not a new skill, gate owner, official brand design guide or authorization to
 copy trademarked assets. Gate 3 records which patterns were adapted and
 which project rules take priority; Gate 7 independently verifies rendered UI.
 
+The eight optional, namespaced Claude Code subagent profiles in `.claude/agents/`
+are documented in [the VoltAgent integration guide](integrations/voltagent/README.md).
+They are host-native agents rather than registered `SKILL.md` roles. Delegate
+them only after routing the real task, with scoped files, bounded tools and an
+independent checker. Verify source hashes with
+`python3 scripts/voltagent_agents.py verify` before copying profiles elsewhere.
+
 ## Where to read
 
 - [Usage](docs/GETTING-STARTED.md) — setup, agent prompts and pack examples.
