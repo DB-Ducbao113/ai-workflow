@@ -35,7 +35,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**13 source specialists**, with canonical owner/gate. Select only what the task needs.
+**14 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
@@ -52,6 +52,7 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 | **[retrieval-rag-engineer](skills-it/skills/retrieval-rag-engineer/SKILL.md)** | Retrieval, hybrid search and grounded citation checks | **G2** · Architecture |
 | **[llm-evaluation-engineer](skills-it/skills/llm-evaluation-engineer/SKILL.md)** | Frozen datasets, grader calibration and LLM regression | **G7** · QA |
 | **[ai-context-engineer](skills-it/skills/ai-context-engineer/SKILL.md)** | Agent checkpoints, retrieval context and safe resumption | **G0** · Intake |
+| **[voltagent-subagent-profiles](skills-it/skills/voltagent-subagent-profiles/SKILL.md)** | Verified, scoped Claude Code subagent profiles | **G2** · Architecture |
 
 ## Architecture
 
@@ -107,7 +108,7 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 
 ## Explore the system
 
-- [AI Workflow — architecture, core roles and all 10 packs](https://github.com/DB-Ducbao113/ai-workflow)
+- [AI Workflow — architecture, core roles and all 11 packs](https://github.com/DB-Ducbao113/ai-workflow)
 - [Pinned pack catalog](https://github.com/DB-Ducbao113/ai-workflow/blob/main/packs/CATALOG.json)
 - [Core workflow and gates](https://github.com/DB-Ducbao113/ai-workflow/blob/main/workflow/MASTER-WORKFLOW.md)
 - [Contributing and external-source policy](https://github.com/DB-Ducbao113/ai-workflow/blob/main/CONTRIBUTING.md)
@@ -118,6 +119,6 @@ For every task, report **plan complete (YES/NO)**, **PASS/FAIL/BLOCKED/NOT_RUN b
 
 3 newly authored AI Workflow procedures, adapted from pinned rmyndharis/antigravity-skills topics. These are peer-reviewed source instructions published with this pack. Real cloud, database and device provider end-to-end operations remain separately BLOCKED until exercised. Licensing notices and per-skill source locks are kept in the reference directories.
 
-## VoltAgent subagent adapter (staged)
+## VoltAgent subagent adapter
 
 The `voltagent-subagent-profiles` specialist installs eight independently verified Claude Code profiles on demand. The skill keeps the existing canonical Orchestrator and role gate owners.
