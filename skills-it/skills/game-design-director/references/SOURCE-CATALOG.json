@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "research_timestamp": "2026-12-15",
+  "repositories": {
+    "ags": {
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "license": "Apache-2.0"
+    },
+    "gds": {
+      "url": "https://github.com/qiuaoru-coder/game-design-agent-skills",
+      "commit": "29e8c759ca26c6bd4f337744b647dc728bf322b6",
+      "license": "MIT"
+    },
+    "ogs": {
+      "url": "https://github.com/jammyfu/open-game-skills",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "license": "MIT"
+    }
+  },
+  "references": [
+    {
+      "skill": "game-design-director",
+      "repo": "gds",
+      "commit": "29e8c759ca26c6bd4f337744b647dc728bf322b6",
+      "file": "gameplay-mechanism-designer/SKILL.md",
+      "source_sha256": "9e3396ab1c8192cc2c2c07629a2942c3fcfbfac8619fd615dd669254ac11ff32",
+      "stored": "skills-it/skills/game-design-director/references/upstream/01-gds-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-design-director",
+      "repo": "gds",
+      "commit": "29e8c759ca26c6bd4f337744b647dc728bf322b6",
+      "file": "game-design-reality-check/SKILL.md",
+      "source_sha256": "81ec3dc5ddaebefb872a357a4406f9149c19cd1ae843e05a514ac33ce9a18505",
+      "stored": "skills-it/skills/game-design-director/references/upstream/02-gds-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-balance-design",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/balance-design/SKILL.md",
+      "source_sha256": "1ed644dce8ef0cf0365491ce5ce5c6fdefbaa2e9452b331c71cc948951239e1a",
+      "stored": "skills-it/skills/game-balance-design/references/upstream/01-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-balance-design",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/genres/card-game/SKILL.md",
+      "source_sha256": "d1e7eeddf0467aeb644b8f8f3d4c4763c282f035269da337915a6b36b10ff632",
+      "stored": "skills-it/skills/game-balance-design/references/upstream/02-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-state-rules-engine",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/genres/card-game/SKILL.md",
+      "source_sha256": "d1e7eeddf0467aeb644b8f8f3d4c4763c282f035269da337915a6b36b10ff632",
+      "stored": "skills-it/skills/game-state-rules-engine/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-state-rules-engine",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/game-state-flow/SKILL.md",
+      "source_sha256": "09ffe76fe7698c2ece50b72440111a1f8b2e569378d1e4358d2adfca2d9b6554",
+      "stored": "skills-it/skills/game-state-rules-engine/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-3d-asset-production",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/assets/model-pipeline/SKILL.md",
+      "source_sha256": "1009cff7a45212e4b5250b76ec69a20e4944a8324714d51cba734d2f6aedc81f",
+      "stored": "skills-it/skills/game-3d-asset-production/references/upstream/01-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-3d-asset-production",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/create-game-assets/SKILL.md",
+      "source_sha256": "8e1cb79c932e4b4ed7b858671b407c5a192dbff778fdade3de6e78348abd87f3",
+      "stored": "skills-it/skills/game-3d-asset-production/references/upstream/02-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-3d-asset-production",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "source_sha256": "ceb8749313037cf78605a04a0df1aa1d71d599c6e5c0cb75497b4da3e64c483c",
+      "stored": "skills-it/skills/game-3d-asset-production/references/upstream/03-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-3d-card-system",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/genres/card-game/SKILL.md",
+      "source_sha256": "d1e7eeddf0467aeb644b8f8f3d4c4763c282f035269da337915a6b36b10ff632",
+      "stored": "skills-it/skills/game-3d-card-system/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-3d-card-system",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "source_sha256": "c7ae4f142b9d4d53ea64b874de78a235bc0fbfe988220f94f70a9a1874f86347",
+      "stored": "skills-it/skills/game-3d-card-system/references/upstream/02-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-3d-card-system",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/deck-build/SKILL.md",
+      "source_sha256": "9bf59475289f16fbc04b233c611c8aa90249d48b41b7961e862757dfa9cc4954",
+      "stored": "skills-it/skills/game-3d-card-system/references/upstream/03-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-camera-input",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/camera-systems/SKILL.md",
+      "source_sha256": "aaeebf4ac0aed2d1343c68dc2ca00ca474f379f681cf07eb121095b39550f9c6",
+      "stored": "skills-it/skills/game-camera-input/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-camera-input",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/input-systems/SKILL.md",
+      "source_sha256": "52ce561ddf1fd5dd8ef0a899051ca8bcf3783f393173e49684f3db20d51bde7e",
+      "stored": "skills-it/skills/game-camera-input/references/upstream/02-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-camera-input",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/browser-input/SKILL.md",
+      "source_sha256": "e125e11c3c7e97c74ab7dbda6e8acbe8c695b05caae1defd61e87601ff5b3895",
+      "stored": "skills-it/skills/game-camera-input/references/upstream/03-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-threejs-runtime",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/web-engines/threejs-scene-setup/SKILL.md",
+      "source_sha256": "fe374d2ac9cd4537d21cfbac64bd97bc28949de83df9ccb11535ea47bbdceb30",
+      "stored": "skills-it/skills/game-threejs-runtime/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-threejs-runtime",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "source_sha256": "ceb8749313037cf78605a04a0df1aa1d71d599c6e5c0cb75497b4da3e64c483c",
+      "stored": "skills-it/skills/game-threejs-runtime/references/upstream/02-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-threejs-runtime",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "source_sha256": "c7ae4f142b9d4d53ea64b874de78a235bc0fbfe988220f94f70a9a1874f86347",
+      "stored": "skills-it/skills/game-threejs-runtime/references/upstream/03-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-level-encounter-design",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/level-design/SKILL.md",
+      "source_sha256": "c4ff58feaefbc16f07f168151299348744aa0d2e546ac7f8480063f65a838be9",
+      "stored": "skills-it/skills/game-level-encounter-design/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-level-encounter-design",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/level-blockout/SKILL.md",
+      "source_sha256": "3a54f9a7f029b6e1e46aef53a30931f0c5fca41b077cfd9155f859dd748fd191",
+      "stored": "skills-it/skills/game-level-encounter-design/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-feedback-vfx",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/game-feel/SKILL.md",
+      "source_sha256": "aeb505fcd20dc59067a9925550062527a5dc810448a2e7480c9490c980596ba5",
+      "stored": "skills-it/skills/game-feedback-vfx/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-feedback-vfx",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/juice-vfx/SKILL.md",
+      "source_sha256": "36c4d8c0ba4a4996bd71b097b0353ec805fe6ad66979dae45820171f5f699569",
+      "stored": "skills-it/skills/game-feedback-vfx/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-ui-hud-design",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/game-ui-ux/SKILL.md",
+      "source_sha256": "1e8528ddcc88f918c3a6d9cff969cb07c6a35faedfbe708fdfa74dc498f6a520",
+      "stored": "skills-it/skills/game-ui-hud-design/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-ui-hud-design",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/ui-hud-focus/SKILL.md",
+      "source_sha256": "474e213cd7f017657c8aae439ed9b13307001bedf3846107bf6e8f87c304ed9d",
+      "stored": "skills-it/skills/game-ui-hud-design/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-manual-playtest",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/web-engines/web-game-playtest/SKILL.md",
+      "source_sha256": "342722fa287f2c35718cea076d2045a373ca95e183483ebd9e992532cb4a4c4b",
+      "stored": "skills-it/skills/game-manual-playtest/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-manual-playtest",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/gameplay-validation/SKILL.md",
+      "source_sha256": "f776d1fd18542fe86d185515c2f29e72ff54253159932ceba60bccbef0ea9e18",
+      "stored": "skills-it/skills/game-manual-playtest/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-performance-gate",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/performance-optimization/SKILL.md",
+      "source_sha256": "5ac17c2e8a7e9d35d4c69b8fe6d16d36a8ffa159ae190181f7d87262463d231b",
+      "stored": "skills-it/skills/game-performance-gate/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-performance-gate",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/performance-budget/SKILL.md",
+      "source_sha256": "012642d9f28aa53c5b2637a85a6e1e7b8f5b66371c90daa5a70257fd829d849c",
+      "stored": "skills-it/skills/game-performance-gate/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    },
+    {
+      "skill": "game-ai-encounters",
+      "repo": "ags",
+      "commit": "b673603e9cbb12c02bf8efe8f21881bbfeeae2e5",
+      "file": "skills/disciplines/game-ai/SKILL.md",
+      "source_sha256": "5b36c3d22fbe60b3fdfd4baefaee4a8781cb1067a7ef7fa638cb04b4455491ca",
+      "stored": "skills-it/skills/game-ai-encounters/references/upstream/01-ags-UPSTREAM.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "skill": "game-ai-encounters",
+      "repo": "ogs",
+      "commit": "cdd133e8fd71b45fb519c49cd3532b1bed3ec83c",
+      "file": "skills/disciplines/enemy-ai/SKILL.md",
+      "source_sha256": "3eb09faefb7d9da68de5f1f83781da757bb569ff67870adec8e61c29748d88dd",
+      "stored": "skills-it/skills/game-ai-encounters/references/upstream/02-ogs-UPSTREAM.md",
+      "license": "MIT"
+    }
+  ]
+}
