@@ -49,6 +49,9 @@ The installer pins a reviewed Git commit, checks every specialist file against S
 
 AI Workflow supports the [VoltAgent GetDesign catalog](https://getdesign.md/)
 as optional, pinned `DESIGN.md` reference material for UI/UX research.
+The canonical distribution is the `getdesign-reference-workflow` specialist
+in `packs/web` (installed via `python3 scripts/packs.py install web` after
+the catalog's pinned pack commit is published).
 The [GetDesign integration guide](integrations/getdesign-md/README.md)
 documents design-reference selection, provenance and Gate 3 handoffs.
 The offline catalog covers 134 designs without copying third-party brand
@@ -63,6 +66,10 @@ python3 scripts/getdesign_reference.py list
 
 The repository also includes **eight curated, namespaced Claude Code subagents**
 adapted from [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents).
+The `voltagent-subagent-profiles` specialist is distributed in
+`packs/ai-research` (installed via `python3 scripts/packs.py install ai-research`
+after the pinned pack commit is published). Its installer copies only approved
+profiles into the selected Claude Code project.
 They help with task context, worker coordination, test automation, security,
 performance, production incidents, networking and Flutter. Their upstream
 definitions are MIT-licensed, pinned and SHA-256 verified. These subagents
@@ -201,6 +208,8 @@ workflow/               Routing, handoffs, Gate evidence and closeout contracts
 templates/              Plans, task records and verification reports
 packs/CATALOG.json      Pin and integrity inventory for 11 specialist branches
 scripts/packs.py        Safe specialist installer and SHA verifier
+packs/web               Pinned GetDesign reference workflow specialist
+packs/ai-research       Pinned VoltAgent subagent profiles specialist
 integrations/getdesign-md/  Pinned reference inventory and design QA handoff
 scripts/getdesign_reference.py  Offline catalog and safe reference importer
 .claude/agents/          Eight scoped Claude Code subagent profiles

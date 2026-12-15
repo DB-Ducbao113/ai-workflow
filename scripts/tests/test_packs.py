@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 import wave
@@ -50,7 +51,7 @@ class PackInstallTests(unittest.TestCase):
         # A different worktree may advance a pack branch concurrently.
         # Exercise *reviewed catalog commits*, not mutable local branch tips.
         catalog = json.loads((self.root / "packs/CATALOG.json").read_text())
-        for name in ("3d", "dev", "design-media", "game", "web"):
+        for name in ("3d", "dev", "design-media", "game", "web", "ai-research"):
             pinned = next(p["commit"] for p in catalog["packs"] if p["name"] == name)
             subprocess.run([
                 "git", "fetch", "-q", "--no-tags", str(SOURCE),
@@ -100,6 +101,45 @@ class PackInstallTests(unittest.TestCase):
         self.assertIn("may not resell, redistribute", terms)
         self.assertEqual(packs.install("web", offline=True), 0)
         self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), self.expected_skill_count("web"))
+
+    def test_getdesign_reference_adapter_is_installed_and_lists_pinned_designs(self):
+        self.assertEqual(packs.install("web", offline=True), 0)
+        root = self.root / "skills-it/skills/getdesign-reference-workflow"
+        cli = root / "scripts/getdesign_reference.py"
+        self.assertTrue((root / "references/catalog.json").is_file())
+        result = subprocess.run(
+            [sys.executable, str(cli), "list"],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(len(result.stdout.splitlines()), 134)
+        self.assertFalse((self.root / "design-references").exists())
+
+    def test_voltagent_pack_verifies_and_selectively_installs_profiles(self):
+        self.assertEqual(packs.install("ai-research", offline=True), 0)
+        root = self.root / "skills-it/skills/voltagent-subagent-profiles"
+        cli = root / "scripts/voltagent_agents.py"
+        verify = subprocess.run(
+            [sys.executable, str(cli), "verify"],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("8", verify.stdout)
+        target = self.root / "example-project"
+        target.mkdir()
+        command = [
+            sys.executable, str(cli), "install", "--target", str(target),
+            "--agents", "context-manager", "security-auditor",
+        ]
+        preview = subprocess.run(
+            command + ["--dry-run"], capture_output=True, text=True, check=True,
+        )
+        self.assertIn("DRY-RUN", preview.stdout)
+        self.assertFalse((target / ".claude").exists())
+        subprocess.run(command, capture_output=True, text=True, check=True)
+        names = {p.name for p in (target / ".claude/agents").iterdir()}
+        self.assertEqual(
+            names,
+            {"aiwf-volt-context-manager.md", "aiwf-volt-security-auditor.md"},
+        )
 
     def test_web_and_3d_install_with_unique_ids(self):
         self.assertEqual(packs.install("web", offline=True), 0)

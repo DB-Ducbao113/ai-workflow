@@ -57,7 +57,8 @@ Run `python3 scripts/validate-skill-registry.py --resolve <selected-skill-id> ..
 | Situation | Specialist contribution | Core owner |
 | --- | --- | --- |
 | Web frontend / Flutter Web | frontend-developer | developer |
-| Public site design inspiration or DESIGN.md token references | GetDesign reference inventory, when explicitly selected; no autonomous external download or brand replication | ui-ux-design (Gate 3); developer implements; qa-tester checks actual rendered UI |
+| Public site design inspiration or DESIGN.md token references | getdesign-reference-workflow (packs/web; if installed); no autonomous external download or brand replication | ui-ux-design (Gate 3); developer implements; qa-tester checks actual rendered UI |
+| Scoped Claude Code subagent selection and source-verified profile installation | voltagent-subagent-profiles (packs/ai-research; if installed); eight profiles remain delegated contributors | solution-architect (Gate 2); orchestrator-intake controls dispatch and checks |
 | Scroll animation / parallax / drawn paths / horizontal web narratives | scrolltide-ai-studio (if installed) | ui-ux-design; developer implements; QA verifies live screenshots |
 | Video narration, character voices, Vietnamese accents, voice auditions and TTS rights | voice-casting-direction (if installed) | ui-ux-design; independent QA hears real candidate audio and checks release rights |
 | Flutter Android/iOS | flutter-developer | developer |

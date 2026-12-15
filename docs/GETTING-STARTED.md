@@ -42,6 +42,11 @@ references live under `design-references/`; they never overwrite the
 project's own `DESIGN.md`. The hosted getdesign.md MCP requires a separate
 user sign-in and is not enabled automatically.
 
+For a pack-scoped installation, select `web` to install
+`getdesign-reference-workflow`. Its self-contained CLI lives at
+`skills-it/skills/getdesign-reference-workflow/scripts/getdesign_reference.py`,
+so a consumer checkout does not depend on legacy root integration scripts.
+
 For georeferenced terrain, use `python3 scripts/packs.py install 3d` and its `blendergis-geospatial` skill. BlenderGIS is a separate GPLv3 add-on requiring a compatible installed Blender and any necessary optional geospatial Python dependencies; a successful source-pack install does not verify live GIS import functions.
 
 **Mandatory design loop**: a web UI must actually run, be captured at desktop and mobile browser sizes and be visually reviewed; a native mobile UI must actually run in a simulator/emulator, with screenshots of each changed screen. For scroll-linked animation, check scroll positions 0/25/50/75/100 on both viewports. Use `workflow/UI-RUN-SCREENSHOT-CONTRACT.md` and `scripts/verify-ui-evidence.py` to prepare a report. Missing runtime, image or visual review evidence blocks Gate 3/5/7, even when unit tests pass.
@@ -97,6 +102,10 @@ profiles. Read-only agents cannot edit; `test-automator` and `flutter-expert`
 have edit/test tools but must receive an authorized file-level assignment.
 These profiles are source-pinned adaptations, not a full import of 161+ upstream
 agents. See [source inventory and limitations](../integrations/voltagent/README.md).
+The pack-scoped entry is `voltagent-subagent-profiles` in `packs/ai-research`.
+Installing that pack adds one specialist with eight vendored profile templates
+and its own verified installation script; profiles are installed to a
+target project's `.claude/agents/` only after explicitly selecting them.
 The canonical GitHub repository, plugin ID and install URL are all
 `DB-Ducbao113/ai-workflow` / `ai-workflow`.
 

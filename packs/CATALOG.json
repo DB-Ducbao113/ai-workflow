@@ -21,7 +21,7 @@
     {
       "name": "ai-research",
       "branch": "packs/ai-research",
-      "commit": "13f419a508a8a00f14cff2f89260bd39a03473d7",
+      "commit": "34bce8fa0d5129081f982abeca4363ee3f791249",
       "purpose": "Scientific validation, RAG retrieval, LLM evaluation and trustworthy agent context",
       "skills": [
         "scientific-algorithm-engineer",
@@ -36,7 +36,8 @@
         "openai-platform-development",
         "retrieval-rag-engineer",
         "llm-evaluation-engineer",
-        "ai-context-engineer"
+        "ai-context-engineer",
+        "voltagent-subagent-profiles"
       ]
     },
     {
@@ -176,7 +177,7 @@
     {
       "name": "web",
       "branch": "packs/web",
-      "commit": "7e96933c8af2fc96b8f779ea8ca534eea621f0c0",
+      "commit": "4a31b3ee23938c9ca9188c0ea0b89b151daba0c4",
       "purpose": "UI design systems, browser automation, motion, responsive and visual regression QA",
       "skills": [
         "frontend-developer",
@@ -201,7 +202,8 @@
         "ui-animation",
         "motion-transition-director",
         "visual-regression-engineer",
-        "web-design-system-engineer"
+        "web-design-system-engineer",
+        "getdesign-reference-workflow"
       ]
     }
   ]
