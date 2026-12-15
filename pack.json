@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-design-media",
-  "pack_version": "0.5.0",
+  "pack_version": "0.5.1",
   "git_branch": "packs/design-media",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "maintained-pinned-specialist-pack",
@@ -81,18 +81,38 @@
       "gate": "3",
       "requires": [],
       "trigger": "Cast and direct appropriate Vietnamese or English narration, characters and voice-over for filmmaking and animation. Research verified TTS voices, compare regional accent and emotional delivery through actual auditions, control pronunciation and pacing, document usage rights and cloning consent, and block release until voice approval and audio QA."
+    },
+    {
+      "id": "2d-frame-animation",
+      "path": "skills-it/skills/2d-frame-animation/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [
+        "direct-video"
+      ],
+      "trigger": "Animate illustrated 2D characters, cutout puppets, facial expressions, body poses and networking props using genuine independent part motion, keyed poses, breakdowns, in-betweens, squash/stretch, arcs, follow-through and per-frame temporal verification. Use when motion graphics or valid unique frames do not make the actual subjects move."
     }
   ],
   "files_sha256": {
-    "skills-it/skills/direct-video/SKILL.md": "fc01ca1ef20c50925674ba8407e501b672d0db16574c2e71d9477da06f539672",
-    "skills-it/skills/direct-video/evals/evals.json": "0434ad10a8f188ec506eb3d305c3d93fd12156a0b472386fcb647477c8b4b665",
+    "skills-it/skills/2d-frame-animation/SKILL.md": "1a0f45a9ede64065c466bb5bed882ec18de22296f1b1eaad56acea56df83f98c",
+    "skills-it/skills/2d-frame-animation/evals/evals.json": "e82c53f36f67d5758162a25e97fbca5281f2a36030cbf912b34fed00949f4451",
+    "skills-it/skills/2d-frame-animation/references/2d-animation-fundamentals.md": "837d43a9ca7d06e16c2d3b8119738f10220dc4e2f362f1e1ee71e26f938315ea",
+    "skills-it/skills/2d-frame-animation/references/temporal-motion-qa.md": "e3ec5c5cf3a339e066ee155b5a0a7eab0caccf534473009a9d06eb981d1bc131",
+    "skills-it/skills/2d-frame-animation/scripts/check_motion.py": "2dbf05f29c42eea5e70cc232d81ad39fe54379bfdd45f3126659d56d9a4d50cb",
+    "skills-it/skills/direct-video/SKILL.md": "2918582f99faa977582317390f087c21367dae0faa7878cbd39758867e845e8f",
+    "skills-it/skills/direct-video/evals/evals.json": "82f764225d97091d2e390c789484a8fe1d722b63e9b3eb187fc60ca68fb631f5",
     "skills-it/skills/direct-video/references/continuity-contact.md": "4bdc16618ae4bd29aeeacd86496fafe859e07f1e9e5a1d36db3f67dbaf7ac040",
-    "skills-it/skills/direct-video/references/edit-review.md": "f48b16047cbc7873ded317f8e4de6aa17afa5e39ee08f7abbc4d1bc8fb2230d0",
+    "skills-it/skills/direct-video/references/edit-review.md": "8e6e8f254ecee2f3350cd2b9b6fd3c9c11b298d4ca8aaae6e7688d7a0db8b7e5",
     "skills-it/skills/direct-video/references/illustrated-style-and-voice.md": "31b98c8cbaa03964c617c5669f1cb94bf9461941eee5c28b0cf242becde0ae20",
+    "skills-it/skills/direct-video/references/iteration-learning-and-asset-cleanup.md": "a19c1723ea4973081604e82b14dc46cfc3bdb2ee3df83c017e3ae482b7c1e8e3",
     "skills-it/skills/direct-video/references/motion-sound-acceptance.md": "0adbac1c8acc4e3cdc088fe583f19dea885b11b01c757ce7b162b2bda84d84d6",
     "skills-it/skills/direct-video/references/shot-direction.md": "a60c761aacdc36b42ed44a8aea30045634f7bd991bbf3a0ae23ca002db56fd11",
     "skills-it/skills/direct-video/references/shot-production.md": "c8dc9ae2b3f938ab5a2ecaf86ec8f59704f3835e5351d34f3a112653a67c6b88",
+    "skills-it/skills/direct-video/references/transition-direction-and-cut-review.md": "09b67d9d4e67c1040476c9e556349b9d012c073cabcdadf1ec0191adf61f19c8",
     "skills-it/skills/direct-video/scripts/review_frames.py": "4a19af19d70b3bae2abd691fd105f9e2fe489ee2a255e7a26f9156e5999166d8",
+    "skills-it/skills/direct-video/scripts/test_verify_postflight.py": "e120b3bc98329135f850d269d05b13933eb0af730c90631fc4c96912b3e6ab7e",
+    "skills-it/skills/direct-video/scripts/verify_postflight.py": "9e47634bc63cb5aaf596f8e82acaf89d4c569c9bdfe7075011f3b30901e1e4f2",
     "skills-it/skills/director-performance/SKILL.md": "e1f4a8a7c70fc7331ec77466bfa63cc456965df479bc8f900fa4e62e0b2c58d0",
     "skills-it/skills/director-performance/references/SOURCE.md": "e2c5b855054c9b77513c008518e307bf482596720f3b9c43e7a358db061acee7",
     "skills-it/skills/director-performance/references/upstream-LICENSE.txt": "e4b84f53c67f93e2e143e35c7c12f7067e6dda5974751e2c0b9873caf0984ced",

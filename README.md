@@ -4,7 +4,7 @@
 
   <p><strong>Direct coherent stories, cast voices, animate shots, and review the final cut.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/design-media"><img src="https://img.shields.io/badge/BRANCH-packs%2Fdesign--media-d96c9d?style=flat-square" alt="Branch packs/design-media" /></a> <img src="https://img.shields.io/badge/SKILLS-08-d96c9d?style=flat-square" alt="8 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/tree/packs/design-media"><img src="https://img.shields.io/badge/BRANCH-packs%2Fdesign--media-d96c9d?style=flat-square" alt="Branch packs/design-media" /></a> <img src="https://img.shields.io/badge/SKILLS-09-d96c9d?style=flat-square" alt="9 specialist skills" /> <img src="https://img.shields.io/badge/DISTRIBUTION-source%20only-31415e?style=flat-square" alt="Source-only specialist pack" /> <a href="https://github.com/DB-Ducbao113/ai-workflow"><img src="https://img.shields.io/badge/CORE-AI%20Workflow-284968?style=flat-square" alt="AI Workflow core" /></a></p>
 
   <p><a href="#overview">Overview</a> · <a href="#use-cases">Use cases</a> · <a href="#skill-atlas">Skills</a> · <a href="#architecture">Architecture</a> · <a href="#install">Install</a> · <a href="#quality--boundaries">Quality</a></p>
 
@@ -35,11 +35,12 @@ Start with a concrete task; select the narrowest skill that supplies the evidenc
 
 ## Skill atlas
 
-**8 source specialists**, with canonical owner/gate. Select only what the task needs.
+**9 source specialists**, with canonical owner/gate. Select only what the task needs.
 
 | **Specialist** | **Focus** | **Primary gate** |
 | :--- | :--- | :--- |
 | **[direct-video](skills-it/skills/direct-video/SKILL.md)** | Film direction, continuity, shots and review | **G3** · Design |
+| **[2d-frame-animation](skills-it/skills/2d-frame-animation/SKILL.md)** | 2D character/object keyframes and temporal animation QA | **G3** · Design |
 | **[fframes-video](skills-it/skills/fframes-video/SKILL.md)** | Code-driven video, Rust/SVG motion and audio exports | **G3** · Design |
 | **[shot-director](skills-it/skills/shot-director/SKILL.md)** | Framing, lenses, blocking and camera movement | **G3** · Design |
 | **[storyboard-animatic](skills-it/skills/storyboard-animatic/SKILL.md)** | Shot panels, timed cut plans and animatic review | **G3** · Design |

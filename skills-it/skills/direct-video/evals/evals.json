@@ -61,6 +61,19 @@
         "Review full motion and text visibility at multiple timecodes, not only a cover or single still.",
         "Run full H.264/AAC technical validation and leave subjective motion and voice acceptance pending until observed."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "An illustrated YouTube Short has 1,011 valid distinct frames and audio perfectly synchronized, but the owner says its transitions are terrible. A 55-frame contact sheet reveals five unrelated diagonal streaks and nearly empty scene starts. A first crossfade attempt produces overlapping chapter titles. Repair the cut style and change the skill.",
+      "expected_output": "Inspect real professional video examples; repair direct-RGBA-alpha compositing defects; match subjects/actions through cuts with appropriate eye trace and frame cues, avoid double titles and verify all actual cut loops with sound.",
+      "files": [],
+      "expectations": [
+        "Ground the proposed editing method in actual observed video references from a credible motion design creator.",
+        "Recognize an RGBA compositing-to-RGB issue causing opaque blank sections.",
+        "Replace unrelated generic diagonal wipes and overlapping crossfades with action/subject-driven transitions.",
+        "Inspect each cut at multiple frames before and after and watch actual cut playback with sound.",
+        "Reconcile old and new SFX at scene boundaries and independently validate H.264/AAC without pretending it certifies creative quality."
+      ]
     }
   ]
 }

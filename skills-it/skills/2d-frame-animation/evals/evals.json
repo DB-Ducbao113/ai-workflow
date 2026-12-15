@@ -1,0 +1,46 @@
+{
+  "skill_name": "2d-frame-animation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A six-scene 2D chibi video is valid H.264 with 1011 distinct frames but the subject stands still. How should its animator change the scenes?",
+      "expected_output": "Identify painted art parts and key poses, add independent head/arm/body and device status movement through in-betweens, ground the action in story cues, then compare consecutive actor-only ROIs against the prior release and a frozen-subject control.",
+      "files": [],
+      "expectations": [
+        "Distinguish unique full video frames from real character acting.",
+        "Use original 2D drawings with meaningful pivots, anticipation, arcs, follow-through and squash/stretch.",
+        "Do not confuse 2D cutout animation with hand-drawn cel animation.",
+        "Use an actor-ROI test that fails on a frozen subject with animated ambient particles.",
+        "Check original hardware features and caption safety, plus encoded H264/AAC verification."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The owner rejected all older 2D chibi video edits, including V7. V7's subject ROI shows constant shaking and many changed pixels; a better V8 has annotated acting beats and quiet idle poses, so the old pixel-improvement test fails. The owner also explicitly asks to delete previous unapproved drafts. How should the editor and skill QA respond?",
+      "expected_output": "Preserve the first failure as a diagnostic, adopt beat-aware action versus idle temporal testing with a frozen-actor negative control and isolated head/arm checks rather than suppressing the failure. Verify V8 source and video, preserve approved original art and soundtrack in an independent package, and delete only the authorized rejected video drafts after independent rebuild verification.",
+      "files": [],
+      "expectations": [
+        "Explain that more pixels moving does not equal better animation and require natural idle holds.",
+        "Test near real authored keyframes versus rest intervals, while retaining negative static-subject control.",
+        "Inspect isolated puppet head/hand motion, neck and cuff seams, original hardware identity and audio cues.",
+        "Verify the new MP4 and its independently reproducible sources before deleting any prior versions.",
+        "Delete only the authorized old video/deliverable/cache scope, preserving original artwork and a deletion receipt.",
+        "Do not conflate technical PASS with user creative approval or publish without authorization."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The user likes the new V8 2D animated Wi-Fi Short, asks to clean everything, and requires that future video skills learn from each revision. The task contains a 152 MB frame sequence, duplicate audio, a 20 MB silent video, review PNGs and a reproducible ZIP; no YouTube upload is authorized. What should you keep, verify, update and delete?",
+      "expected_output": "Record the actual lessons and defects in direct-video/2d-frame-animation, add a failure-shaped evaluation, check the delivered MP4 SHA-256 and source ZIP CRC and a reproducible clean-frame smoke render, then use a strict task-local allowlist to remove throwaway full-frame renders, temporary codecs, extracted AAC samples and old review clips. Preserve the original approved drawings, hardware sprites, voice/master, source/tooling, only current film, captions, cover, QA, and immutable evidence of cleanup. Report verified bytes freed, do not claim aesthetic approval or publish.",
+      "files": [],
+      "expectations": [
+        "Use postflight to convert actual rejected-case feedback into a reusable test, not merely a slogan.",
+        "Preserve owner artwork and all dependencies required for independent source rerender.",
+        "Verify movie/hash, ZIP integrity and reproduction of representative frames before destructive cleanup.",
+        "Never delete through broad repository-wide globs or wipe unrelated worktree changes.",
+        "Keep compact cleanup receipt and only the minimum current release/review artifacts.",
+        "Distinguish technical QA, user creative review and any separate publication authorization."
+      ]
+    }
+  ]
+}
