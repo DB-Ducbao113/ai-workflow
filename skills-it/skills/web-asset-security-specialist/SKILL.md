@@ -8,7 +8,7 @@ description: Design and review defensive security for websites, frontend builds,
 
 # Website and asset security review
 
-For architecture, read [web defense layers](references/web-defense-layers.md). For public previews and restricted originals, read [asset delivery and acceptance](references/protected-asset-pipeline.md). When designing or reviewing Infisical secret management, read [Infisical secret management](references/infisical-secret-management.md).
+For architecture, read [web defense layers](references/web-defense-layers.md). For public previews and restricted originals, read [asset delivery and acceptance](references/protected-asset-pipeline.md). For crawler quotas, rate limiting and the restricted-source response, read [bot and source access policy](references/bot-and-source-access.md). When designing or reviewing Infisical secret management, read [Infisical secret management](references/infisical-secret-management.md).
 
 1. Identify environments, authorized audiences, and protected assets. Distinguish public assets, restricted originals, session data, and server secrets. Read [asset delivery controls](references/asset-delivery.md).
 2. For an authorized URL, observe normal public interactions with Chrome Playwright or a suitable capture. Record route, state, response type, HTTP status, relevant headers, and loading time. Use an existing frontend reconstruction profile where available. Do not probe hidden paths, submit payloads, change accounts, or issue commands outside the interface. Redact cookies, tokens, signed query values, and personal data.
@@ -28,3 +28,9 @@ For architecture, read [web defense layers](references/web-defense-layers.md). F
    Prioritize repository authorization, private origins and redacted
    deliverables; do not substitute watermark, minification or
    disabled context menus for access control.
+8. For bot access, choose separate quotas for public pages, authenticated
+   API callers and verified crawlers. Start with measured traffic and
+   report-only monitoring, then verify 429/retry behavior and legitimate
+   traffic before enforcing. Use the [bot and source access policy](references/bot-and-source-access.md)
+   as the initial profile; its numbers are tunable defaults, not an
+   observed production capacity. Never identify a bot by User-Agent alone.

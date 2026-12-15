@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-security",
-  "pack_version": "0.2.0",
+  "pack_version": "0.2.1",
   "git_branch": "packs/security",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "published-verified-source",
@@ -102,9 +102,13 @@
     "skills-it/skills/threat-modeling-engineer/SKILL.md": "0ba68b4c84746625d17343b5a20490388d9c66fa704270ae55228e7669b4b3ad",
     "skills-it/skills/threat-modeling-engineer/references/SOURCE-LOCK.json": "f4f5c3433f08ed3ac572e42987494400d2108f3a0d43728b4c07dcba604aaf81",
     "skills-it/skills/threat-modeling-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
-    "skills-it/skills/web-asset-security-specialist/SKILL.md": "e7ed8ed5a6f92efc88f2e8f3821bad466584c6d6030d301398388bfcf790b268",
+    "skills-it/skills/web-asset-security-specialist/SKILL.md": "c02484b62b89b1812812880cae10744b001bc69d7e5498a4bfd4be62b2bf2dc0",
     "skills-it/skills/web-asset-security-specialist/evals/evals.json": "2d5ee2057bea43135154f6dfa1e74f08fea8c06471c91167376011d72c742f53",
+    "skills-it/skills/web-asset-security-specialist/examples/source-denial-worker.mjs": "634253d368ededc5dec32eef9f449149b2df6d4eeca40159aadd40cdc63677e2",
+    "skills-it/skills/web-asset-security-specialist/examples/source-denial-worker.test.mjs": "c92db590cf7418ef239279b45f66a1cbf18299cd4c2d7ce5dd64cda59cc9c786",
+    "skills-it/skills/web-asset-security-specialist/examples/wrangler.toml.example": "25790d34623ad2f4fa038b92e5dc1143f502901704012ec1854ebcbad1270824",
     "skills-it/skills/web-asset-security-specialist/references/asset-delivery.md": "37989ad12c2acbc4627af9f3165daef4232246c0bca3920e0323f968e0b6cbe0",
+    "skills-it/skills/web-asset-security-specialist/references/bot-and-source-access.md": "7634593c1b44cb61b5263aa563e5fce4f215e6439ff400a5376a128abd245100",
     "skills-it/skills/web-asset-security-specialist/references/infisical-secret-management.md": "bf06455ada60cf83d2b0e88908fc214e2c469f851064186fc6f7936b481faf10",
     "skills-it/skills/web-asset-security-specialist/references/protected-asset-pipeline.md": "ae853227eb509538e53ff2f1fb2b19e7765134404c63caf4eacc8a7ed7957c8a",
     "skills-it/skills/web-asset-security-specialist/references/web-defense-layers.md": "f8ef9bd1ee62eafd26d054f0738856356a6634312e166f01c0a2fe3541cc126e"

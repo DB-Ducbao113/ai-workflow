@@ -1,0 +1,28 @@
+# Review the target route/origin and assign account-unique numeric namespace IDs.
+# No route is assigned automatically. Do not deploy to a production zone without review.
+name = "example-source-denial-guard"
+main = "./source-denial-worker.mjs"
+compatibility_date = "2026-12-14"
+workers_dev = false
+upload_source_maps = false
+
+[[ratelimits]]
+name = "PAGE_BURST_LIMIT"
+namespace_id = "31001"
+  [ratelimits.simple]
+  limit = 24
+  period = 60
+
+[[ratelimits]]
+name = "VERIFIED_BOT_BURST_LIMIT"
+namespace_id = "31002"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+[[ratelimits]]
+name = "PUBLIC_API_BURST_LIMIT"
+namespace_id = "31003"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
