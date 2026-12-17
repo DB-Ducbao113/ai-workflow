@@ -54,6 +54,8 @@ independent checker. Verify source hashes with
 
 ## Where to read
 
+- [Learning skills](workflow/SKILL-LEARNING.md) — durable pack destinations, source provenance, real tests and registered cleanup after actual acceptance. Preserve Aetron data and deferred legacy work.
+
 - [Usage](docs/GETTING-STARTED.md) — setup, agent prompts and pack examples.
 - [Routing](workflow/ROUTING-MATRIX.md) and [role chain](workflow/ROLE-CHAIN.md) — relevant gates and handoffs.
 - [Spec template](templates/SPEC.template.md), [status template](templates/STATUS.template.md) — persistent task evidence.

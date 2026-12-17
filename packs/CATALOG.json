@@ -60,7 +60,7 @@
     {
       "name": "cloud",
       "branch": "packs/cloud",
-      "commit": "b8debfa1e8407891d30be5451226ea323cd70bb1",
+      "commit": "39171e77b5654e944c23840c396c7d903ab60acd",
       "purpose": "Cloud platforms, network diagnostics, infrastructure as code, GitOps and SRE",
       "skills": [
         "google-cloud-engineering",
@@ -97,7 +97,7 @@
     {
       "name": "dev",
       "branch": "packs/dev",
-      "commit": "fd23abdcba5c521afd849d93474da4453cc93b1d",
+      "commit": "ac73d771f60ee21c5b61ef0e030861ae1e7f2cbe",
       "purpose": "Codebase graphs, modular refactoring, automated testing, safe shell, CI/CD and source-faithful prose editing",
       "skills": [
         "graphify-codebase",
@@ -116,7 +116,7 @@
     {
       "name": "game",
       "branch": "packs/game",
-      "commit": "9bb34d67f239ee004a6612b0370cbe1ad6e2d223",
+      "commit": "e7daaf099e25424844e68effdda5808f42af0462",
       "purpose": "Playable game design, 3D asset/card creation, Three.js runtime, camera/input, HUD/VFX, balance and manual QA",
       "skills": [
         "game-design-director",

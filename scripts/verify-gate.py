@@ -247,6 +247,7 @@ def main(argv):
     matched_controls = set()
     assessed_conditions = set()
     listed_conditions = set()
+    non_ui_controls_used = set()
     seen_items = set()
     if cov is not None:
         rows = table_rows(cov)
@@ -306,6 +307,7 @@ def main(argv):
                     else:
                         matched_controls.add(item)
                         assessed_conditions.add(condition)
+                        non_ui_controls_used.add(item)
             elif state == "PASS" and any(ref.upper().startswith("TC-SCOPE-") for ref in references):
                 problems.append(f"§4 '{label}': scope-assessment case cannot authorize a PASS control.")
             elif state != "PASS":
@@ -363,6 +365,11 @@ def main(argv):
                                                 (result.stdout.strip() or result.stderr.strip())[:1200])
                             else:
                                 oks.append(result.stdout.strip())
+                if target != "none" and non_ui_controls_used:
+                    problems.append(
+                        "Non-UI applicability cannot waive controls for a report declared web/mobile: "
+                        + ", ".join(sorted(non_ui_controls_used))
+                    )
 
     # --- §5 not tested ----------------------------------------------------------
     nt = section(text, r"^##\s*5\..*[Nn]ot tested")

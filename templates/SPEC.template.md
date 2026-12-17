@@ -5,6 +5,10 @@
 
 ## 1. Confirmed playback
 [5-7 lines + confirmation date]
+- Scope authority: [EXISTING_AUTHORIZATION / EXPLICIT_DECISION]
+- Authority evidence: [dated message/task record, exact authorized scope, and source locator]
+- Authority rationale: [why that source authorizes this task and these boundaries]
+- Pending material decisions: [NONE, or list the decision owner and blocking item]
 
 ## 2. Problem & Goal (WHY)
 - Real problem: · Goal: · If we don't do it: 
@@ -29,8 +33,37 @@
 - Layers/modules explicitly OUT of scope: [e.g. "Frontend — symptom is visible there, cause is in the billing module"]
 - Boundary evidence: [how the owning code was located — file/function/repro]
 
+**Decision-tree answers (all 12 required; give a substantive reason for each):**
+- Q01: [YES/NO] — [reason]
+- Q02: [YES/NO] — [reason]
+- Q03: [YES/NO] — [reason]
+- Q04: [YES/NO] — [reason]
+- Q05: [YES/NO] — [reason]
+- Q06: [YES/NO] — [reason]
+- Q07: [YES/NO] — [reason]
+- Q08: [YES/NO] — [reason]
+- Q09: [YES/NO] — [reason]
+- Q10: [YES/NO] — [reason]
+- Q11: [YES/NO] — [reason]
+- Q12: [YES/NO] — [reason]
+
+**Applicability assessments:** Add a line only for a specific conditional
+control genuinely absent from the approved task scope, then list that control
+as N/A in the later gate report:
+- Applicability [canonical condition ID]: OUT_OF_SCOPE — [specific absence and evidence locator]
+
 | Order | Role | Mandatory / Conditional / Skipped | Reason | Input → Output |
 |---|---|---|---|---|
+| 1 | orchestrator-intake | SELECTED | Required owner of intake, routing, and closure | User request → approved spec |
+| 2 | business-analyst | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 3 | solution-architect | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 4 | ui-ux-design | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 5 | security-engineer | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 6 | developer | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 7 | code-review | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 8 | integration-engineer | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 9 | qa-tester | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
+| 10 | release-devops | [SELECTED / SKIPPED] | [reason] | [input → deliverable or substitution] |
 ## 12. REQUIREMENT INVENTORY & SOURCE COVERAGE (mandatory for long/detailed input — Orchestrator Step 1b)
 | Segment | What the user asked (short) | Type | Handled at (REQ/section) | Status |
 |---|---|---|---|---|

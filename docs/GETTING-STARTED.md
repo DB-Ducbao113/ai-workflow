@@ -124,6 +124,8 @@ A correct file structure does not substitute for independent functional, visual,
 
 ## 6. Maintain or contribute
 
+For new learning sources, follow the [skill learning workflow](../workflow/SKILL-LEARNING.md) and [learning receipt](../templates/SKILL-LEARNING-RECEIPT.template.md). Separate curated pack sources from registered research/QA scratch and clean only after actual task acceptance and the next-task transition.
+
 Develop new domain skill content in its own `packs/<domain>` branch. The branches are separate source histories and must **not** be merged directly into the core. Include `SKILL.md`, optional references/tests and the refreshed `pack.json`. Review, pin and validate the new branch revision in `packs/CATALOG.json`. Only core orchestration, shared policy, templates, and installation logic belong on `main`.
 
 Run the repository checks before proposing changes and retain exact file and commit evidence.

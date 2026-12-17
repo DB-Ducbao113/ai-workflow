@@ -59,7 +59,21 @@ def metadata(path):
         matches = re.findall(r"^" + key + r":\s*(.+)$", fm, re.M)
         if len(matches) != 1 or not matches[0].strip().strip('"\''):
             raise ValueError("missing or ambiguous " + key)
-        fields[key] = matches[0].strip().strip('"\'')
+        value = matches[0].strip()
+        if value.startswith('"'):
+            try:
+                value = json.loads(value)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"invalid double-quoted {key}") from exc
+        elif value.startswith("'"):
+            if not re.fullmatch(r"'(?:[^']|'')*'", value):
+                raise ValueError(f"invalid single-quoted {key}")
+            value = value[1:-1].replace("''", "'")
+        elif key == "description" and re.search(r":(?:\s|$)", value):
+            raise ValueError(f"{key} contains a YAML mapping separator; quote the value")
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("missing or ambiguous " + key)
+        fields[key] = value
     return fields
 
 

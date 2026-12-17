@@ -387,36 +387,15 @@ class ExecutionLoopTests(unittest.TestCase):
         (self.task / "00-spec-and-routing.md").write_text("Fixture spec for source digest.")
 
     def write_canonical_qa_fixture(self):
-        """Adapt legacy fictional evidence to current non-UI structural gate controls.
+        """Install the shipped non-UI gate example as a verifiable fixture.
 
         This tests the ledger's evidence identity and invalidation; it is not
         independent browser screenshot QA or a real production gate approval.
         """
         fixture = ROOT / "examples/gate-verification"
         shutil.copytree(fixture / "evidence", self.task / "evidence")
-        text = (fixture / "good-report.md").read_text()
-        text = text.replace("Guest login screen (fictional example)",
-                            "Synthetic non-UI gate metadata (fictional fixture)")
-        text = text.replace(
-            "Verify the guest login screen against its acceptance criteria, including all five interface states and responsive behavior at the two spec viewports.",
-            "Mechanically verify synthetic QA evidence rows and provenance; no actual web/mobile UI or independent screenshot review is claimed.")
-        text = text.replace(
-            "| Responsive: no horizontal overflow at 390×844 and 1280×800 |",
-            "| Responsive checked at spec viewports |")
-        marker = "| Fixed bugs re-verified with reproducing cases | TC-07-10 | evidence/reverification.log | PASS |"
-        self.assertIn(marker, text)
-        text = text.replace(marker, marker + "\n"
-            "| Independent UI screenshot and simulator/browser review (or explicit non-UI classification) | "
-            "TC-07-07 | evidence/traceability.log | PASS |")
-        text = text.replace("## 9. Status\nCOMPLETE",
-            "UI review target: none\n"
-            "UI scope rationale: Unit-test metadata for a non-UI backend workflow; "
-            "this synthetic fixture modifies no browser or mobile interface.\n\n"
-            "## Assignment and evidence identity\n"
-            "- Author: synthetic-qa-author\n"
-            "- Independent checker: synthetic-independent-checker\n\n"
-            "## 9. Status\nCOMPLETE")
-        (self.task / "07-test-report.md").write_text(text)
+        shutil.copy2(fixture / "00-spec-and-routing.md", self.task / "00-spec-and-routing.md")
+        (self.task / "07-test-report.md").write_text((fixture / "good-report.md").read_text())
 
     def test_canonical_gate_refuses_fabricated_verification(self):
         self.prepare_canonical_qa_gate()
@@ -439,7 +418,7 @@ class ExecutionLoopTests(unittest.TestCase):
 
         # A referenced log changing invalidates the accepted gate even when
         # the report's own bytes and its independent review receipt are intact.
-        (self.task / "evidence/normal-state.log").write_text("")
+        (self.task / "evidence/headless-traceability.log").write_text("")
         self.assertEqual(self.actions(), {("gate-7", "INVALIDATE")})
         self.transition("gate-7", "INVALIDATE")
         self.assertEqual(loop.load(self.task / "loop-state.json")["nodes"]["gate-7"]["state"],
@@ -458,7 +437,7 @@ class ExecutionLoopTests(unittest.TestCase):
         self.write_canonical_qa_fixture()
         self.transition("gate-7", "SUBMIT", proof="07-test-report.md")
         self.transition("gate-7", "ACCEPT")
-        (self.task / "evidence/normal-state.log").write_text(
+        (self.task / "evidence/headless-traceability.log").write_text(
             "A changed, forged log still contains nonempty data.\n")
         self.assertEqual(self.actions(), {("gate-7", "INVALIDATE")})
 

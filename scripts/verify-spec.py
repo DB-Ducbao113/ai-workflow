@@ -161,8 +161,24 @@ def main(argv):
 
 
     # 6. measurable success criteria
-    if not re.search(r"\d|%|<|>", sec_text(8)):
-        problems.append("§8 Success criteria contain nothing measurable (no number, threshold or percentage).")
+    criteria = [
+        (line.strip(), line)
+        for line in (sections[8] or [])
+        if line.strip().startswith(("- ", "* "))
+    ]
+    if not criteria:
+        problems.append("§8 requires at least one explicit success criterion bullet.")
+    for criterion, raw in criteria:
+        measured = re.sub(
+            r"^(?:[-*]\s+)?(?:\[[ xX]\]\s*)?(?:SC-\d+\s*:\s*)?",
+            "", criterion, flags=re.I
+        )
+        if not re.search(r"\d|%|<|>", measured):
+            problems.append(
+                f"§8 criterion is not mechanically measurable (exclude its SC identifier): {criterion[:100]}"
+            )
+        elif substantive_words([measured]) < 4:
+            problems.append(f"§8 criterion needs a measurable condition: {criterion[:100]}")
 
     # 7. TBC owner + date
     for ln in (sections[10] or []):
@@ -236,7 +252,31 @@ def main(argv):
             elif any(not re.search(r"\|[ \t]*mapped[ \t]*\|[ \t]*$", row, re.I) for _, row in segment_rows):
                 problems.append("§12 inventory rows must record mapped status.")
             else:
-                oks.append("§12 coverage: tally matches unique mapped inventory rows; Unmapped: 0.")
+                req_defined = set(re.findall(r"\bREQ-\d+\b", sec_text(5)))
+                row_issues = []
+                for key, row in segment_rows:
+                    cells = [cell.strip() for cell in row.split("|")]
+                    # The first split cell is the text following the S-ID.
+                    description = cells[0] if len(cells) > 0 else ""
+                    handled = cells[2] if len(cells) > 2 else ""
+                    kind = cells[1] if len(cells) > 1 else ""
+                    if substantive_words([description]) < 2 or substantive_words([kind]) < 1:
+                        row_issues.append(f"{key} has no substantive source description or type")
+                        continue
+                    if not handled or handled in {"-", "—", "none", "n/a"}:
+                        row_issues.append(f"{key} has no handled-at destination")
+                        continue
+                    destinations = set(re.findall(r"\bREQ-\d+\b", handled))
+                    if destinations - req_defined:
+                        row_issues.append(
+                            f"{key} maps to undefined requirement(s): {', '.join(sorted(destinations - req_defined))}"
+                        )
+                    elif not destinations and substantive_words([handled]) < 2:
+                        row_issues.append(f"{key} has no substantive handled-at destination")
+                if row_issues:
+                    problems.extend("§12 coverage: " + issue + "." for issue in row_issues)
+                else:
+                    oks.append("§12 coverage: tally, mapped source rows, destinations and REQ references reconcile.")
     elif unmapped_mentions or gate_ready:
         problems.append("§12 requires one consistent numeric segment/mapped/unmapped tally and inventory.")
     elif "Not applicable" not in s12:

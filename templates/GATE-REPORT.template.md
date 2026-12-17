@@ -54,3 +54,13 @@ NOT STARTED / IN PROGRESS / AWAITING APPROVAL / COMPLETE
 ## Assignment and evidence identity
 
 Record task ID, worker ID, dispatch ID, author, independent checker, UTC observation time, source/input digests, output/report digests, and verifier commands/exit codes in the task ledger. Observe [worker guards](../workflow/WORKER-GUARDS.md). Changed inputs invalidate affected PASS results. A role report or worker completion claim alone does not unlock handoff.
+
+- Task ID: [task ID]
+- Worker ID: [actual worker ID]
+- Dispatch ID: [actual dispatch ID]
+- Author: [actual author identity]
+- Independent checker: [different checker identity]
+- UTC observation time: [timestamp]
+- Input/source digest: [SHA-256 or documented source identity]
+- Output/report digest: [SHA-256]
+- Verifier commands and exit codes: [exact commands and results]
