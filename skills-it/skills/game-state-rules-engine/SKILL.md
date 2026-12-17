@@ -1,6 +1,6 @@
 ---
 name: game-state-rules-engine
-description: Implement deterministic gameplay and turn/event systems: state transitions, action validity, dice and card resolution, interrupt windows, authoritative resource ownership, replayable RNG and exact-once effects. Use when games have complex cards, evolving abilities, phase order, races or duplicated rewards.
+description: "Implement deterministic gameplay and turn/event systems: state transitions, action validity, dice and card resolution, interrupt windows, authoritative resource ownership, replayable RNG and exact-once effects. Use when games have complex cards, evolving abilities, phase order, races or duplicated rewards."
 license: MIT
 metadata: {version: "1.0.0"}
 ---

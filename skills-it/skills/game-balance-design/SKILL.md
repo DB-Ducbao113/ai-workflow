@@ -1,6 +1,6 @@
 ---
 name: game-balance-design
-description: Design and validate numeric game balance: card/dice probabilities, health and victory resources, energy economy, risk versus reward, progression pacing and dominant strategy detection. Use for board games, deckbuilders, combat games and 3D game economy without assuming fairness from one synthetic match.
+description: "Design and validate numeric game balance: card/dice probabilities, health and victory resources, energy economy, risk versus reward, progression pacing and dominant strategy detection. Use for board games, deckbuilders, combat games and 3D game economy without assuming fairness from one synthetic match."
 license: MIT
 metadata: {version: "1.0.0"}
 ---

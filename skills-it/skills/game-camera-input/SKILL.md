@@ -1,6 +1,6 @@
 ---
 name: game-camera-input
-description: Implement camera rigs and minimum-input 3D game controls: instant view cycling, WASD navigation, orbit/pan/zoom, focus/occlusion correction, mouse/touch/gamepad mapping, key rebinding and lifecycle-safe input. Use when camera shortcuts wait for another click or camera angles obscure gameplay.
+description: "Implement camera rigs and minimum-input 3D game controls: instant view cycling, WASD navigation, orbit/pan/zoom, focus/occlusion correction, mouse/touch/gamepad mapping, key rebinding and lifecycle-safe input. Use when camera shortcuts wait for another click or camera angles obscure gameplay."
 license: MIT
 metadata: {version: "1.0.0"}
 ---

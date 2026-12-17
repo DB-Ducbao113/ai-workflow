@@ -1,6 +1,6 @@
 ---
 name: game-performance-gate
-description: Measure and verify real-time 3D game performance: target frame times/FPS, frame pacing, GPU/CPU bottlenecks, asset/model load, memory growth, draw calls, shadow budgets and mobile thermals. Use for slow Three.js/Godot/Unity/Unreal games or heavy cinematic/card VFX.
+description: "Measure and verify real-time 3D game performance: target frame times/FPS, frame pacing, GPU/CPU bottlenecks, asset/model load, memory growth, draw calls, shadow budgets and mobile thermals. Use for slow Three.js/Godot/Unity/Unreal games or heavy cinematic/card VFX."
 license: MIT
 metadata: {version: "1.0.0"}
 ---

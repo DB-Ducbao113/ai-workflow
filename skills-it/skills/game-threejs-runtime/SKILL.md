@@ -1,6 +1,6 @@
 ---
 name: game-threejs-runtime
-description: Implement and diagnose browser-based 3D games in Three.js: scene graph, WebGL/WebGPU renderer, glTF model import, PBR material/light correctness, animation clocks, render-loop invalidation, picking and device fallback. Use when browser game assets disappear, animation breaks or GPU rendering is unstable.
+description: "Implement and diagnose browser-based 3D games in Three.js: scene graph, WebGL/WebGPU renderer, glTF model import, PBR material/light correctness, animation clocks, render-loop invalidation, picking and device fallback. Use when browser game assets disappear, animation breaks or GPU rendering is unstable."
 license: MIT
 metadata: {version: "1.0.0"}
 ---

@@ -1,6 +1,6 @@
 ---
 name: game-3d-card-system
-description: Build physical 3D card objects and collectible/game card interaction in a running 3D scene: extruded cards, bevels, card face materials, holographic/foil layers, tilt, flip, inspect, drag, target and event-driven effects. Use when cards must be modeled in 3D rather than flat image overlays.
+description: "Build physical 3D card objects and collectible/game card interaction in a running 3D scene: extruded cards, bevels, card face materials, holographic/foil layers, tilt, flip, inspect, drag, target and event-driven effects. Use when cards must be modeled in 3D rather than flat image overlays."
 license: MIT
 metadata: {version: "1.0.0"}
 ---

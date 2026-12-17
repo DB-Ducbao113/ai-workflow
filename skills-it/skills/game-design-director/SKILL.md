@@ -1,6 +1,6 @@
 ---
 name: game-design-director
-description: Design a playable game from goals and player verbs: game design document (GDD), core loop, clear rules, decisions, failures, feedback, progression and lowest-cost prototype. Use for new 3D games, card/tabletop conversions, game mechanics and design reviews without claiming a document proves fun.
+description: "Design a playable game from goals and player verbs: game design document (GDD), core loop, clear rules, decisions, failures, feedback, progression and lowest-cost prototype. Use for new 3D games, card/tabletop conversions, game mechanics and design reviews without claiming a document proves fun."
 license: MIT
 metadata: {version: "1.0.0"}
 ---
