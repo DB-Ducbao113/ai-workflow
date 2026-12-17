@@ -1,6 +1,6 @@
 ---
 name: site-reliability-engineer
-description: Design and verify production reliability practices: service level indicators and objectives, error budgets, observability, incident readiness, capacity, load, backups, disaster recovery and safe rollout. Use for running an operational service with reliability requirements; release-devops keeps Gate 8 authority and incident triage stays with the existing Orchestrator responders.
+description: "Design and verify production reliability practices: service level indicators and objectives, error budgets, observability, incident readiness, capacity, load, backups, disaster recovery and safe rollout. Use for running an operational service with reliability requirements; release-devops keeps Gate 8 authority and incident triage stays with the existing Orchestrator responders."
 ---
 
 > Agent Company OS unified policy: this is a specialist owned by `release-devops` (Gate 8). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
