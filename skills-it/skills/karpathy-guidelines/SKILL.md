@@ -1,6 +1,6 @@
 ---
 name: karpathy-guidelines
-description: Apply a lightweight, evidence-driven coding discipline inspired by Andrej Karpathy: examine assumptions, choose minimal solutions, edit surgically, and verify against explicit outcomes. Use for implementation, refactoring and code review where agent overengineering, scope drift or untested claims are risks, under the canonical Developer and independent QA gates.
+description: "Apply a lightweight, evidence-driven coding discipline inspired by Andrej Karpathy: examine assumptions, choose minimal solutions, edit surgically, and verify against explicit outcomes. Use for implementation, refactoring and code review where agent overengineering, scope drift or untested claims are risks, under the canonical Developer and independent QA gates."
 ---
 
 > Agent Company OS: this is a specialist owned by `developer` (Gate 5). It is optional task guidance under the canonical workflow and cannot replace the Orchestrator, security requirements, code review or QA gates. See [UNIFIED-SKILLS.md](../../../workflow/UNIFIED-SKILLS.md).
