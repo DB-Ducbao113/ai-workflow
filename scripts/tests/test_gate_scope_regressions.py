@@ -91,6 +91,21 @@ class GateScopeRegressionTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_frontend_coverage_cannot_be_silently_omitted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(GOOD_GATE.parent / "evidence", root / "evidence")
+            shutil.copy2(GOOD_GATE.parent / "00-spec-and-routing.md", root / "00-spec-and-routing.md")
+            report = root / "report.md"
+            report.write_text("\n".join(line for line in GOOD_GATE.read_text().splitlines()
+                                        if not line.startswith("| Frontend coverage:")) + "\n")
+            result = subprocess.run(
+                [sys.executable, str(GATE_VERIFIER), str(report), "--gate", "qa-tester"],
+                capture_output=True, text=True, cwd=ROOT,
+            )
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn("Frontend coverage", result.stdout)
+
     def test_real_ui_still_requires_real_evidence_even_with_non_ui_scope_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
             report_root = Path(tmp)

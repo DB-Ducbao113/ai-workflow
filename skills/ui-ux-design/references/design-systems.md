@@ -57,12 +57,12 @@ Decision rules when naming gets argued:
 
 ## 2. Typography System
 
-- **One scale ratio, applied mechanically.** Pick a ratio (1.25 major third for dense product UI, 1.333–1.5 for marketing/editorial) and derive every size from a base of 16px. Hand-picked sizes are how systems rot.
+- **Use the approved semantic type scale.** For a new system choose sizes/ratios for content, platform and reading conditions; the sample below is illustrative, not a required 16px base or universal scale. Verify actual font metrics, supported glyphs, fallback and loading failure.
 - **Line-height by role:** headings 1.1–1.25, body 1.45–1.6, captions/labels 1.3–1.4. Line-height is unitless in code (multiplier), never a fixed px.
 - **Measure (line length):** 45–75 characters for body text. Wider text gets multi-column or a max-width container — never full-bleed paragraphs.
 - **Tabular numbers** (`font-variant-numeric: tabular-nums`) are mandatory anywhere numbers align vertically or update live: tables, prices, timers, stats. Proportional figures in a price column are a defect.
-- **Weights:** ship at most 3 (regular, medium/semibold, bold). A fourth weight is a new token decision, not a local choice.
-- **Never set type in px in product code** — rem/em so user font-size settings work; that is an accessibility requirement, not a preference.
+- **Weights:** limit downloads to the approved roles and measured budget; variable fonts and existing platform fonts may support more roles without extra files. Check real weight rendering rather than imposing a universal count.
+- **Scaling:** prefer relative web type units and scalable native styles consistent with the existing system; verify 200% text resizing, reflow and user settings. A unit choice alone neither proves nor disproves accessibility.
 
 Sample type scale (ratio 1.25, base 16):
 
@@ -78,10 +78,10 @@ Sample type scale (ratio 1.25, base 16):
 
 ## 3. Spacing & Layout Grid
 
-- **Base unit 4px; rhythm on 8.** All spacing tokens are multiples of 4: `space.1`=4, `space.2`=8, `space.3`=12, `space.4`=16, `space.6`=24, `space.8`=32, `space.12`=48, `space.16`=64. Values like 13px or 22px in a spec mean the layout was eyeballed — send it back.
+- **Example foundation: 4px spacing with an 8px rhythm.** Reuse the project scale; optical corrections and platform geometry can justify other tokens. Example values: `space.1`=4, `space.2`=8, `space.3`=12, `space.4`=16, `space.6`=24, `space.8`=32, `space.12`=48, `space.16`=64. Record deviations with their design reason; arbitrary untracked values remain defects.
 - **Inset vs. stack vs. inline:** name spacing by relationship (padding inside a container = inset; vertical gap between blocks = stack; horizontal gap = inline). Same numbers, clearer intent.
 - **Containers:** define max content widths per content type (reading ~720px, app shell ~1280px, data-dense ~1440px or fluid with a cap) — "full width" is not a layout decision.
-- **Grid:** 12 columns on desktop, 4 on mobile, gutters = `space.6` desktop / `space.4` mobile, margins = gutter. Components span columns; they never invent their own widths.
+- **Composition:** choose grid, list-detail, reading column or another layout for the task. A 12-column desktop/4-column mobile grid is one option. Specify gutters, alignment, intrinsic sizing and container limits using project tokens; do not force every product into that option.
 - **Breakpoint strategy:** content-driven, not device-driven. Add a breakpoint where the layout actually breaks. Name them by range (`compact`, `medium`, `expanded`), never by device (`iphone`, `ipad`) — devices change, ranges don't.
 
 ## 4. Component Specification Anatomy — The 12 Required Parts
@@ -96,8 +96,8 @@ A component is not specified until all 12 exist. A spec missing any row is incom
 | 4 | States | Default, hover, focus-visible, active, disabled, loading, error — every state the variant can be in |
 | 5 | Sizes | Size tokens and when each applies |
 | 6 | Props/API | Name, type, default, required? — written so a developer can build the interface without asking |
-| 7 | Content rules | Max label length, truncation behavior, empty/missing content behavior, localization expansion allowance (+30% length) |
-| 8 | Accessibility | Role/element semantics, focus order, keyboard interaction, target size (≥44px touch, ≥24px pointer minimum), contrast of every state |
+| 7 | Content rules | Max label length, truncation behavior, empty/missing content behavior, supported locale strings, plural/format rules and expansion stress cases (no fixed percentage guarantees fit) |
+| 8 | Accessibility | Role/element semantics, focus order, keyboard interaction, actual hit regions and spacing; distinguish WCAG 2.2 AA target-size criterion (24 CSS px with its exceptions) from larger project/platform touch goals, contrast of every applicable state |
 | 9 | Motion | Which transitions, which motion tokens (Section 7), what happens under reduced-motion |
 | 10 | Responsive behavior | What changes at each range: stack, hide, truncate, scroll — explicitly, per range |
 | 11 | Do / Don't | At least 2 of each, with visuals or concrete examples |
@@ -121,12 +121,12 @@ Contrast pair table (minimums, WCAG 2.2 AA):
 | Icon conveying meaning (not decorative) | 3:1 | Status icons failing on tinted backgrounds |
 | Disabled state | Exempt from WCAG, but must stay legible as "present but unavailable" | Disabled text so faint it reads as missing |
 
-- **Theme QA rule:** every new semantic token ships with both theme values in the same change. A token with only a light value is an unfinished token.
+- **Theme QA rule:** every new semantic token defines all supported appearances in the same change. Do not mandate dark mode for a product that does not support it.
 
 ## 6. Icon System Construction
 
 - **Derive icons from the product's own brand mark and visual language** — its geometry, angles, and metaphors. Generic emoji-style or mixed-stock icons break identity and are never acceptable as a system.
-- **One construction grid:** 24×24 viewBox, 2px keylines/padding safe area, all icons drawn on the same grid at the same optical size.
+- **One coherent construction system:** reuse the project icon family/grid, stroke and optical size conventions. A 24×24 viewBox with keylines is a useful example, not permission to replace platform assets.
 - **One stroke rule:** single stroke weight across the set (1.5px or 2px at 24px grid — pick one), same corner radius on strokes and shapes, same cap/join style. Mixing filled and outline styles is allowed only as a deliberate active/inactive pair.
 - **Optical correction beats mathematical sameness:** circles and triangles are drawn slightly larger than squares to *look* the same size.
 - **Icons are components, not images:** they consume `color.icon.*` tokens, scale by token sizes (16/20/24), and every meaning-bearing icon has a text label or accessible name — icon-only controls get an `aria-label` in the spec.
@@ -145,8 +145,8 @@ Motion is tokenized like color. Durations and easings are chosen by distance and
 | `motion.duration.emphasis` | 600ms+ | spring/custom | Rare, brand moments only — needs explicit justification |
 
 Rules:
-- **Exits are shorter than entrances** (roughly 70–80%): leaving should never feel slower than arriving.
-- **Animate transform and opacity only** in product UI; animating layout properties (width, top, margins) causes jank and layout thrash.
+- **Choose timings by function:** exits often benefit from being shorter, but direction, distance, gesture continuity and the approved motion character decide. Table timings are starting examples, not universal acceptance thresholds.
+- **Prefer transform/opacity when suitable.** Layout/height and other properties may be needed for correct continuity; measure rendering cost, clipping and focus behavior on target environments instead of banning them. Avoid repeated forced layout and conflicting animation owners.
 - **Reduced motion is a spec item, not a dev afterthought:** under `prefers-reduced-motion`, replace slides/springs with fades or instant changes; remove parallax and auto-playing motion entirely.
 - **Data-driven motion exception:** motion that visualizes real data changing (a value counting, a live position moving) is functional, and follows the data's own timing — but still respects reduced-motion by simplifying, not by faking data.
 
@@ -167,7 +167,7 @@ Developer's side of the contract: build from tokens and specs; where the spec is
 ## 9. Design QA — Comparing Build vs. Design
 
 - **Compare at the same viewport, same data, same state.** Most "design bugs" reported are state mismatches (comparing an empty build against a full-data mock).
-- **Tolerance rules:** spacing/size deviation ≤2px = pass (rendering noise); 3–4px = log as minor; ≥5px or any wrong token (color, type size, radius) = defect. Color is exact — a near-miss hex is the wrong token, full stop.
+- **Tolerance rules:** agree tolerances by property, DPR, font rendering, platform and effect before comparison. Wrong semantic tokens and obscured actions are defects regardless of pixel count. Antialiasing and composited colors need appropriate evidence; no universal 2px tolerance proves quality.
 - **Check in this order:** layout/spacing → typography (size, weight, tabular numbers where required) → color tokens → states (force hover/focus/disabled/error, don't wait to stumble on them) → motion (duration feel + reduced-motion) → responsive at each range boundary ±1px.
 - **Evidence:** side-by-side screenshots with the deviation annotated; "looks off" without a marked screenshot is not a QA finding.
 - Findings route back by ownership: wrong token/value in code → Developer; wrong value in the spec → UI/UX fixes the spec first, then Dev re-implements. Never patch the build to differ from the spec silently.

@@ -68,6 +68,15 @@ not exempt. Non-UI backend changes are out of scope.
 
 ## Model checkable artifact
 
+For the actual in-scope UI, carry the design owner's
+[frontend coverage, compatibility and motion contract](../skills/ui-ux-design/references/frontend-quality.md)
+into the existing page-level coverage matrix. Include the applicable
+[UX writing](../skills/ui-ux-design/references/ux-writing.md) and
+[Android design](../skills/ui-ux-design/references/android-design.md) decisions.
+The widths above and the UI evidence manifest are minimum capture evidence,
+not a substitute for declared browsers/OS versions, breakpoint boundaries,
+zoom/text settings, supported locales or interaction/recovery states.
+
 For UI tasks, use
 `templates/UI-UX-PAGE-REVIEW.template.json` to create a review ledger,
 then run:

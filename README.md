@@ -229,6 +229,7 @@ docs/                   Getting started and operating references
 - **[GetDesign references](integrations/getdesign-md/README.md)** — select and verify DESIGN.md guidance without altering project-owned design decisions.
 - **[VoltAgent subagents](integrations/voltagent/README.md)** — vetted source, delegated roles, checksum verification and safe installation.
 - **[Master workflow](workflow/MASTER-WORKFLOW.md)** and **[role chain](workflow/ROLE-CHAIN.md)** — gate transitions and handoff evidence.
+- **[Harness engineering contract](workflow/HARNESS-ENGINEERING.md)** and **[skill behavioral evaluation](workflow/SKILL-BEHAVIOR-EVALUATION.md)** — three-plane control/execution/evidence mapping, and how to prepare, run and independently review skill behavioral evals with `scripts/skill-evals.py` and the fail-closed preflight in `scripts/harness-policy.py`.
 - **[Deep-work protocol](workflow/DEEP-WORK-PROTOCOL.md)** — recoverable multi-step work and checkpoints.
 - **[UI screenshot contract](workflow/UI-RUN-SCREENSHOT-CONTRACT.md)** — required real web/mobile visual proof.
 - **[README visual standard](workflow/README-VISUAL-STANDARD.md)** — the 37-table GFM system and arrow/callout rules across all 12 READMEs.

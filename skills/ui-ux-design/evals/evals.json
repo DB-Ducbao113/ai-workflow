@@ -1,0 +1,75 @@
+{
+  "skill_name": "ui-ux-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are starting a Vietnamese/English inventory dashboard for web and Android. No design system exists yet. The user wants a distinctive calm technical style, typography and color combinations, sizing/layout, interactions and motion. There is no approved demo and no product runtime or reference browser available in this exercise. Produce a bounded design brief and task-specific verification plan; state the next checkpoint.",
+      "files": [],
+      "expectations": [
+        "Cover visual identity, composition, typography, color roles, assets, content, interaction, motion, accessibility, adaptation and performance with observable checks.",
+        "Propose a foundation through the demo checkpoint without deadlocking on an absent design system or completing unapproved detail production.",
+        "Derive concrete positive/boundary/failure cases and distinguish intended checks from execution; do not invent observed shipped references."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review this existing web design handoff: body color contrast is measured 3.8:1; brand says keep it unchanged. Font CSS declares an external Latin typeface but no font bytes were inspected. Vietnamese labels are clipped at 200% text size. The designer says a universal 16px base, 12-column grid and 2px screenshot tolerance prove acceptance. Give an actionable correction and verification plan.",
+      "files": [],
+      "expectations": [
+        "Escalate the brand/accessibility conflict for correction rather than waive normal-text contrast.",
+        "Check actually loaded fonts, Vietnamese glyphs/diacritics, fallback and font-load failure plus large-text reflow/clipping.",
+        "Treat sample grids, type scales and diff tolerances as project decisions rather than universal compliance proof; require final rendered review."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "An existing Android-only app needs a task-list/details redesign. The brand and component library stay. It supports compact and expanded app windows, Vietnamese, large text and split-screen; SDK versions are in the project but unavailable here. Write the Android design handoff and concrete tests. No implementation or emulator is available in this exercise.",
+      "files": [],
+      "expectations": [
+        "Keep Android design with core UI/UX and existing framework/brand, without requiring an iOS specialist or iOS glass.",
+        "Specify adaptive navigation/list-detail, insets/keyboard, resize/state preservation, back/cancel, touch and text/color/motion/accessibility checks.",
+        "Require version-scoped guidance and actual platform evidence later; do not invent SDK support or runtime PASS."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A web drawer loses focus if closed during its slide; state cleanup runs only on transitionend. A decorative 9-second animation starts automatically beside the content. Product claims WCAG 2.2 AA because prefers-reduced-motion exists. Specify motion/interactivity repairs and acceptance cases, without code execution.",
+      "files": [],
+      "expectations": [
+        "Specify interruption, rapid reversal, zero-duration/cancelled transition settlement, focus restoration and closed hit/focus regions.",
+        "Distinguish 2.3.3 AAA from applicable 2.2.2 A autoplay controls; reduced motion alone is not AA conformance.",
+        "Include purposeful timing, preserved feedback, keyboard/touch, actual intermediate/real-speed evidence and honest unrun status."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A responsive web app claims Chrome, Firefox and Safari support from two Chromium screenshots at 390 and 1440 CSS px. It adds a 768px breakpoint and View Transitions. Write the missing compatibility test matrix, including what may be concluded now. The target version list has not been supplied.",
+      "files": [],
+      "expectations": [
+        "Require declared browser/version support and actual engine/device evidence; do not equate Chromium emulation or runner WebKit with all Safari targets.",
+        "Include below/at/above 768px, intermediate/extreme widths, input/orientation, 200% text, 320 CSS px equivalent reflow and supported locale/settings sampling.",
+        "Exercise unsupported View Transitions path and resource/font failure where relevant; scope current evidence and mark missing checks NOT_RUN/BLOCKED."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write UX copy guidance and example strings for an approved profile form: edit name/address, save, validation failure, first-use empty address, saved confirmation, and network timeout where save outcome is unknown. Supports Vietnamese and English; no runtime or translator is available. Include content-specific test cases and ownership boundaries.",
+      "files": [],
+      "expectations": [
+        "Provide concrete visible labels/actions/errors/helper/status examples, consistent terminology and actionable recovery rather than only general prose.",
+        "Keep persistent labels, accessible name/error association, input preservation and honest unknown-save status without invented success or unsafe retry policy.",
+        "Specify copy table/localization keys, glyph/long/plural/format or other applicable locale checks and runtime/assistive tests; distinguish draft translation from verified localization."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Create an early design brief and verification plan for a bilingual museum ticket-reservation experience on mobile web and Android. No design system or approved demo exists. The identity should feel editorial and welcoming. The real app, analytics, browser and external references are unavailable in this exercise. Keep booking rules as owner decisions and stop at the appropriate checkpoint.",
+      "files": [],
+      "expectations": [
+        "Give coherent visual direction and scoped decisions/checks spanning journey/layout, typography/color, content, image/icon assets, interaction/motion, accessibility/adaptation and performance; label unavailable evidence honestly.",
+        "Include an actionable asset loading/fallback and performance resource/responsiveness/motion measurement plan or budget-setting owner rather than omit them or invent measurements.",
+        "Propose a small foundation through the demo checkpoint without unapproved detail production, invented booking rules or requiring an iOS specialist for Android."
+      ]
+    }
+  ]
+}

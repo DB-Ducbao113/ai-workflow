@@ -1,0 +1,25 @@
+{
+  "skill_name": "qa-tester",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan QA for web and mobile clients where two devices share an account and edit the same address. Both read version 7, then submit different edits. The spec never defines conflicts, overwrites or merges. No app or server is available. Give concrete test design, what blocks acceptance and what work can continue.",
+      "files": [],
+      "expectations": [
+        "Explicitly assess shared-account sessions, both save orders, delays/reconnect/duplicate risks and independent data/steps/expected-result source.",
+        "Request conflict/version policy from BA/architecture and block affected expectations rather than inventing merge/last-write behavior; continue independent tests.",
+        "Require authoritative final data, both client feedback and retained drafts with real integration evidence; do not claim execution."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The approved contract says address updates carry version; the server atomically accepts the first update and returns 409 to stale updates, retaining the rejected local draft. Two authorized test sessions start at address A/version 7. Design cross-client QA for both save orders, a late response and an offline retry. Existing product harness is unspecified and not available to run.",
+      "files": [],
+      "expectations": [
+        "Derive exact cases for first success/stale 409, both orders and final authoritative version/data with both clients observed.",
+        "Cover retained losing draft, honest conflict/recovery feedback and late/retry behavior under the contract without inventing an automatic merge or unsafe overwrite.",
+        "Keep harness/environment discovery, NOT_RUN status and real integration evidence distinct from a mocked UI/toast."
+      ]
+    }
+  ]
+}

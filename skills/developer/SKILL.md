@@ -142,6 +142,8 @@ The detailed cycle and when TDD may be waived: `references/playbook.md`.
 behavior the BA/design described — never collapse every error into "Something went wrong".
 4.4. Check basic keyboard/focus behavior and rendering at the in-scope screen sizes (per design/PROJECT-PROFILE).
 4.5. Never leave fake (mock) data in a submission without declaring it clearly in the dev notes.
+4.6. Consume the design owner's frontend coverage, copy and browser/OS/window/input/settings matrices. For each changed surface derive independent positive, boundary and failure/recovery cases before implementation; use [frontend quality](../ui-ux-design/references/frontend-quality.md), [UX writing](../ui-ux-design/references/ux-writing.md) and, for Android, [Android design](../ui-ux-design/references/android-design.md). Preserve the approved direction and complete supported-locale strings. Check font loading/fallback, reflow/large text, feature fallbacks and transition cancellation/zero duration on the appropriate runtime; report untested combinations rather than generalizing a PASS.
+4.7. For shared editable data, implement the specified conflict/version and retry policy. Exercise two independent sessions saving from one baseline in both orders, checking final server data and both clients. If conflict behavior is undefined, return that decision to BA/architecture while continuing independent work; do not invent silent overwrite or claim a mock-only test proves data integrity.
 
 ### Step 5 — Backend specifics (if applicable)
 5.1. Validate every input on the server (type, length, value range, format) — never trust that the client validated.

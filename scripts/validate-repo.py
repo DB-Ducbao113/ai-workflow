@@ -13,8 +13,8 @@ Checks (all mechanical, all must pass):
      latest CHANGELOG.md entry version.
   3. workflow/gate-checklists.json parses and has an entry for every skill.
   4. No Vietnamese normative prose in canonical OS files or imported skill
-     packages. Historical user records, one quoted UI label, and three pinned
-     vi-VN audition data examples are scoped exceptions.
+     packages. Verbatim task intake records, one quoted UI label, and three
+     pinned vi-VN audition data examples are scoped exceptions.
 
 Exit codes: 0 = valid · 1 = violations · 2 = usage error.
 Pure standard library; run by CI (.github/workflows/ci.yml) on every push.
@@ -43,6 +43,11 @@ LOCALE_DATA_HASHES = {
 
 def reviewed_locale_data(relative_path: str, contents: bytes) -> bool:
     return hashlib.sha256(contents).hexdigest() == LOCALE_DATA_HASHES.get(relative_path)
+
+
+def is_verbatim_task_idea_record(relative_path: str) -> bool:
+    parts = Path(relative_path).parts
+    return len(parts) == 3 and parts[0] == "tasks" and parts[2] == "00-idea.md"
 
 
 def frontmatter(text):
@@ -126,8 +131,10 @@ def main():
                     os.path.join("tasks", "2026-03-16-skills-it-integration", "00-idea.md"),
                     os.path.join("tasks", "2026-03-16-skills-it-integration", "00-spec-and-routing.md"),
                 }
-                # Preserve verbatim user requests in these historical intake records.
+                # Preserve source-language content in verbatim task intake records.
                 if rel in original_request_records or rel == os.path.join("chat", "CHATGPT-SETUP.md"):
+                    continue
+                if is_verbatim_task_idea_record(rel):
                     continue
                 parts = Path(rel).parts
                 if parts[0] in ("skills-it", "workspace-import"):

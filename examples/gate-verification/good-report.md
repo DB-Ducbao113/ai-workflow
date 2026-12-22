@@ -36,6 +36,7 @@ UI scope rationale: The approved task changes an offline command-line function; 
 | UI state: error | TC-SCOPE-UI-SURFACE | 00-spec-and-routing.md | N/A |
 | UI state: success | TC-SCOPE-UI-SURFACE | 00-spec-and-routing.md | N/A |
 | Responsive checked at spec viewports | TC-SCOPE-UI-SURFACE | 00-spec-and-routing.md | N/A |
+| Frontend coverage: design/content, compatibility, interaction/motion and recovery | TC-SCOPE-UI-SURFACE | 00-spec-and-routing.md | N/A |
 | Mandatory security tests run in full | TC-SCOPE-SECURITY-VALIDATION | 00-spec-and-routing.md | N/A |
 | Open P0/P1 bugs = 0 at conclusion | TC-QA-02 | evidence/headless-bug-count.log | PASS |
 | Fixed bugs re-verified with reproducing cases | TC-QA-03 | evidence/headless-reverification.log | PASS |

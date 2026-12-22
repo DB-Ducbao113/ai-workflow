@@ -17,8 +17,9 @@ Non-negotiable principles:
 
 1. **The project's design system is law.** Every outside source is only a reference. When "good taste"
    conflicts with the existing system, the existing system wins — unless the task itself is to change that system.
-2. **Research before drawing.** Never design from the model's memory. Every major decision (layout,
-   interaction pattern, information density) must trace back to at least one real, shipped product.
+2. **Research before drawing.** Every major decision (layout, interaction pattern, information density)
+   must trace to relevant observed product evidence, project requirements or an applicable standard.
+   Record unavailable sources honestly; distinguish observations from proposed design judgments.
 3. **Layout before detail.** Layout → information hierarchy → flow → only then color, typography, motion.
    Reversing this order is the most common cause of redesigns having to be redone.
 4. **All 5 states.** A screen that only has a "nice data" state is a screen that is not finished being designed.
@@ -40,7 +41,7 @@ Non-negotiable principles:
 
 **Do NOT use when:**
 - The task is purely backend/API/data and changes nothing the user sees → Architect / Developer.
-- Only text content or numbers change, with no change in presentation → Developer + QA source verification.
+- Only a typo or verified text/number correction changes, without meaning, comprehension, interaction or presentation changes → Developer + QA source verification. Meaningful labels, action copy and recovery language use this role's UX writing guidance.
 - There is no BA output yet (business rules still ambiguous) or no Architect frame when the task changes
   structure → go back to the earlier gate.
 - A business decision is needed (which steps a flow has, who may do what) → that is the BA's job;
@@ -53,7 +54,7 @@ Non-negotiable principles:
 | Approved spec (scope, out of scope, success criteria) | Gate 0 — `00-spec-and-routing.md` | Stop; send back to the Orchestrator |
 | User stories + Acceptance Criteria | Gate 1 or approved condensed BA | Use the documented Gate 0 substitute when BA is skipped; return only genuinely missing acceptance criteria to the owner. |
 | FE architecture frame: layout system, shared components, what may / may not be broken | Gate 2 — `02-arch-fe.md` | **Conditional:** required when the Architect ran. When the Routing Decision skipped the Architect (prototype/demo, or FE-only with no structural change), the Gate 0 spec's UI sketch stands in as the frame — record the substitution at the top of `03-design.md` and proceed. Never deadlock a routed task over a skipped role's artifact; send back to the Architect only when the Architect ran and the file is missing |
-| Existing design system, brand, tokens, icon system | `constitution/PROJECT-PROFILE.md` + the project repo | Ask the user; never invent a new system |
+| Existing design system, brand, tokens, icon system | `constitution/PROJECT-PROFILE.md` + the project repo | Inspect available sources first. For authorized greenfield design propose a foundation in the demo; ask only for unresolved identity decisions. |
 | Routing Decision confirming UI/UX is in scope for this task | Gate 0 | Do not expand the scope yourself |
 
 ## 4. What To Do — Step-by-Step Workflow
@@ -65,6 +66,7 @@ Non-negotiable principles:
 in use. New design may only be created when the inventory has no equivalent.
 1.3. If the spec/BA is still ambiguous about a flow (missing steps, missing business states) → stop, write
 the questions down, and send them back to the BA/Orchestrator. Never invent a flow just to make it pretty.
+1.3a. For web/mobile work, read [frontend quality](references/frontend-quality.md) and map applicable areas to task-specific cases before implementation. Define the target browser/OS/window/input/locale/settings matrix, expected outcomes and evidence; do not equate two screenshot widths with complete compatibility. Read [UX writing](references/ux-writing.md) for changed content and [Android design](references/android-design.md) for Android surfaces. Retain the core owner when optional specialists are absent.
 1.4. **Design IP gate (every preview):** read
     [DESIGN-IP-PROTECTION.md](../../docs/DESIGN-IP-PROTECTION.md).
     Classify the deliverable as private, shareable redacted or production;
@@ -91,6 +93,7 @@ the exact product type and the project's stack, and record the lookup results in
 3.2. If the `frontend-design` skill is available, use it to force a clear aesthetic commitment before drawing detail.
 3.3. Check whether the chosen direction conflicts with the project's brand/DS. On conflict → change the
 direction, not the brand.
+3.3a. State the visual thesis and recognizable choices in composition, density, type, assets and motion. Review distinctiveness and usability in the representative rendered screen; adding fashionable effects is not a substitute for a coherent identity.
 3.4. **Mandatory color-combination preflight:** read
     [color-composition-playbook.md](references/color-composition-playbook.md)
     and the matching role sets in
@@ -151,6 +154,7 @@ For each screen, describe or draw all five: **default, loading, empty, error, su
 - Error: state what went wrong in user language + how to recover (retry, fix input); preserve entered data.
 - Success: clearly confirm the action completed and what the next step is.
 Detailed per-state specs: see `references/playbook.md`.
+Also specify applicable offline, permission, stale/partial/conflict, session-expiry and unsaved-work states. Keep a copy table for changed labels, actions, feedback and recovery; verify supported-language strings in their real layout. For shared edits, obtain the product conflict policy rather than inventing a silent overwrite or merge.
 
 ### Step 7 — Motion & responsive (if in scope)
 7.1. Motion serves only: signaling a state change, preserving spatial continuity between screens, or
@@ -166,10 +170,12 @@ guiding attention. Keep durations short, easing natural, and respect `prefers-re
 option (reduced effects, optimized images, no heavy effects running continuously in the background).
 7.3. Responsive: define breakpoints per the DS; check content priority order on narrow screens — core
 content must not be pushed away or overlapped.
+7.4. Apply the compatibility and motion cases in [frontend quality](references/frontend-quality.md): breakpoint boundaries, zoom/reflow, actual font loading/fallback, supported engines/OS versions, interrupted/zero-duration transitions and applicable autoplay controls. Scope PASS to executed combinations and distinguish WCAG requirements from project preferences.
 
 ### Step 8 — Self-audit before submitting
 8.1. Run the audit checklist in `references/playbook.md`: NN/g 10 heuristics, the condensed WCAG AA table,
 anti-AI-slop, DS consistency.
+8.1a. Before submitting even a design brief or verification plan, reconcile every applicable row of the frontend coverage table with a concrete decision and check. In particular, name image/icon/asset treatment and loading failure, plus performance budgets or the owner/method for establishing them (resources/fonts, responsiveness and motion/frame cost as applicable). If no runtime exists, specify planned measurements and NOT_RUN; do not silently omit an area or invent measured numbers. Keep absent surfaces justified and creative detail within the approved demo phase.
 8.2. If the `impeccable` skill is available, run its audit/critique commands and detector on the artifact;
 record the results in the file.
 8.3. If the `web-design-guidelines` skill is available, cross-check against its accessibility/UX rule set.
@@ -206,11 +212,10 @@ decisions need approval, and what is still [TBC].
 **The 3-tier source system (priority order when sources conflict):**
 
 - **Tier 1 — Deciding standards (beat every lower tier):**
-  - The project's own design system + brand (PROJECT-PROFILE) — answers: which tokens, components, identity
-    colors, icons, and logo apply here. This is the highest law inside the project.
+  - The project's own design system + brand (PROJECT-PROFILE) decides tokens, components, identity, icons and logo. If it conflicts with mandatory accessibility or product requirements, route a documented correction to the owner; brand never waives those requirements.
   - WCAG 2.2 (AA level) — answers: required contrast ratios, focus visibility, target size, and whether
     information may be conveyed by color alone.
-  - WCAG 3.0 is a W3C Working Draft referenced by no law — do not design or audit against it; build to WCAG 2.2 AA.
+  - Use the project's declared standard/version/level, with WCAG 2.2 AA as this role's default web floor. Do not assert draft status or legal coverage from memory; verify such claims against current official sources when relevant.
   - Nielsen Norman Group, 10 Usability Heuristics — answers: whether a flow is self-auditable for system
     status, consistency, error prevention, and recovery.
   - Apple Human Interface Guidelines — Liquid Glass era (iOS 26+, 2025) — answers: iOS/macOS platform patterns (navigation, touch areas, dynamic type). In the Liquid Glass era the glass material belongs to the control/navigation layer only, never the content layer; designs must be tested with Reduce Transparency on and at both clarity extremes (clear ↔ opaque).
@@ -235,8 +240,7 @@ decisions need approval, and what is still [TBC].
 - Every major decision in `03-design.md` must cite its source and which tier it belongs to. A decision based
   only on Tier 3 must be marked as a judgment call requiring the approver's confirmation.
 - Platform guideline citations must carry a version/date (e.g. "iOS 26 HIG", "Material 3 Expressive, 2025") and be re-verified at each major platform release — platform design languages now change yearly, and an undated citation silently goes stale.
-- When two sources conflict, apply the tier order: Tier 1 standards beat Tier 2 lookup data, Tier 2 beats
-  Tier 3 inspiration — and the project's DS beats all three.
+- When sources conflict, binding accessibility/product constraints take priority; reconcile the project's DS with its owner before implementation. Within those constraints, Tier 1 guidance beats Tier 2 lookup data and Tier 2 beats Tier 3 inspiration.
 - When uncertain about a platform behavior, search the platform's own guideline (HIG / Material) for that
   exact component or pattern — not blog summaries of it.
 
@@ -250,6 +254,7 @@ decisions need approval, and what is still [TBC].
   4. The 5-state notes for every screen/component.
   5. The self-audit results (heuristics + WCAG + anti-slop) and a list of anything not yet passing, with
      a plan to fix it.
+  6. Applicable frontend coverage, copy and compatibility matrices; component/interaction/motion contracts; task-specific positive, boundary and failure cases with expected results and evidence ownership. Use the existing task artifacts rather than duplicate ledgers.
 - Submit Gate 3 evidence and the recorded design-direction decision to the Orchestrator for technical evaluation.
 
 Never submit "ideas in chat" instead of a file. The approver must be able to open the artifact without asking again.
@@ -299,6 +304,8 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 | TC-03-07 | Brand integrity: icons and logo come from the project's system only | Inspect the board/prototype for emoji icons, foreign icon sets, or a redrawn logo/wordmark | Zero emoji/foreign icons; logo/wordmark used as-is, referencing the original brand asset |
 | TC-03-08 | Motion and responsive behavior respect the project constraints | Check each animation for a stated purpose and reduced-motion behavior; view the design at the DS breakpoints, including narrow screens | Motion list with purpose + reduced-motion note; breakpoint check results recorded; light option noted when weak devices are in scope |
 | TC-03-09 | Live web/mobile UI screenshot verification is complete | Run the real web site at desktop + phone sizes, or launch the native mobile simulator. Capture actual screen PNGs and inspect final changed states; for scroll motion cover all five checkpoints per viewport | Successful run log, review notes, screenshots and valid `UI evidence manifest` from `workflow/UI-RUN-SCREENSHOT-CONTRACT.md` |
+| TC-03-10 | Frontend decisions and content are testable | Apply the frontend quality and UX writing references to affected surfaces; inspect actual supported-locale copy and meaningful variants | Coverage/copy tables, independent expected results, visual thesis and scoped review evidence; genuinely absent surfaces justified |
+| TC-03-11 | Compatibility and interruption cases are defined and executed at the applicable phase | Map supported engines/OS/window/input/settings, breakpoint boundaries, reflow/large type, font fallback, cancellation and recovery to cases | Final runtime evidence per combination or explicit BLOCKED/NOT_RUN; no generalized platform PASS |
 
 ## 10. Common Failures & Anti-Patterns
 
@@ -351,6 +358,9 @@ QA later uses your design as the visual reference when verifying the built UI.
   table, the research method, the audit checklist, the anti-AI-slop list).
 - `references/ai-feature-ux.md` — read whenever the feature being designed CONTAINS AI (chat, generation, recommendations, copilots): the AI UX pattern checklist, autonomy tiers, the AI component states, and AI disclosure as a design deliverable.
 - `references/design-systems.md` — read when creating, extending, or auditing a design system: token architecture, typography/spacing systems, the 12-part component spec, theming & dark mode, icon construction, motion tokens, design-to-code handoff, and design QA tolerances.
+- `references/frontend-quality.md` — read for web/mobile product design and changed frontend surfaces: coverage, compatibility, interactions, motion, shared edits and task-specific test derivation.
+- `references/ux-writing.md` — read for meaningful user-facing copy, localization, error/status/recovery and content acceptance.
+- `references/android-design.md` — read for Android design/adaptation; core UI/UX owns this work without requiring an iOS specialist.
 - `templates/` in this repo — the SPEC/BA templates that define your inputs; the `03-design.md` output
   follows the structure in section 7.
 - `skills-index/SKILLS-INDEX.md` — the curated external skills with install commands and safety warnings.

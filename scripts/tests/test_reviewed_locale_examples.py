@@ -15,6 +15,17 @@ SPEC.loader.exec_module(VALIDATOR)
 
 
 class ReviewedLocaleExamplesTests(unittest.TestCase):
+    def test_verbatim_task_idea_records_preserve_source_language(self):
+        self.assertTrue(VALIDATOR.is_verbatim_task_idea_record(
+            "tasks/2026-12-22-sample/00-idea.md",
+        ))
+        self.assertFalse(VALIDATOR.is_verbatim_task_idea_record(
+            "tasks/2026-12-22-sample/00-spec-and-routing.md",
+        ))
+        self.assertFalse(VALIDATOR.is_verbatim_task_idea_record(
+            "tasks/00-idea.md",
+        ))
+
     def test_reviewed_locale_hashes_match_published_pack(self):
         self.assertEqual(len(VALIDATOR.LOCALE_DATA_HASHES), 3)
         # Actual installed examples are optional in core-only checkouts.
