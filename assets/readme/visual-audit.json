@@ -82,16 +82,6 @@
       ],
       "source": "V6 unified paper-layer layout"
     },
-    "hackathon": {
-      "sha256": "c035d1b59d5ae1d4436307d8246de1433a442cd49a900df5064363514f6e58b1",
-      "width": 1600,
-      "height": 540,
-      "motif_optical_error": [
-        0.0,
-        -0.582096032931986
-      ],
-      "source": "V6 unified paper-layer layout"
-    },
     "mobile": {
       "sha256": "9ba5d6ae23b671925f173808c11d09b1e2bad4d7b732ea332f9cbb0716f81486",
       "width": 1600,

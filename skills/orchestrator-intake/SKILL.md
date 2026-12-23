@@ -70,15 +70,6 @@ Non-negotiable principles:
 
 ## Mandatory worker supervision
 
-For a timeboxed hackathon with 3–5 teammates, route
-[`hackathon-delivery`](https://github.com/DB-Ducbao113/ai-workflow/blob/5c0c8900feada0efa39e3d3fce55ea774ebbd6d7/skills-it/skills/hackathon-delivery/SKILL.md)
-inside this same Gate 0 and apply
-[`HACKATHON-24H.md`](../../workflow/HACKATHON-24H.md).
-Prioritize a small demonstrable MVP without bypassing mandatory
-Security, independent Code Review and QA. Treat unannounced sponsor
-themes, AI/reusable-code rules and submission requirements as UNKNOWN,
-not as permission to prebuild and submit a contest product.
-
 **Context/learning discipline:** For heavy or recurring work, use the
 [selective ECC adaptation](../../workflow/ECC-ADAPTATION.md).
 First narrow source retrieval with Graphify and read only active

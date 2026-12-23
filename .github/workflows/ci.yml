@@ -33,7 +33,6 @@ jobs:
             refs/heads/packs/cloud:refs/heads/packs/cloud \
             refs/heads/packs/design-media:refs/heads/packs/design-media \
             refs/heads/packs/dev:refs/heads/packs/dev \
-            refs/heads/packs/hackathon:refs/heads/packs/hackathon \
             refs/heads/packs/mobile:refs/heads/packs/mobile \
             refs/heads/packs/security:refs/heads/packs/security \
             refs/heads/packs/web:refs/heads/packs/web

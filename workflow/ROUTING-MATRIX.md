@@ -29,7 +29,6 @@ Apply the [selective allocation policy](UNIFIED-SKILLS.md#selective-routing-and-
 
 | Task type | BA | Arch | UI/UX | Sec | Dev | Integ | QA | Release |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 24-hour student hackathon MVP | ◐ actual sponsor/business constraints | ◐ new app structure | ◐ UI demo checkpoint | ◐ keys/data/AI | ✅ scoped implementation | ◐ multiple parts | ✅ actual checks | ◐ authorized contest submission |
 | UI redesign | ◐ if flows change | ✅ FE first | ✅ | ◐ auth/data screens | ✅ FE | ◐ API usage changes | ✅ | ◐ |
 | New feature, FE+BE | ✅ | ✅ | ✅ | ◐ Q6 | ✅ | ✅ | ✅ | ◐ Q9 |
 | FE-only feature (existing API) | ◐ | ◐ FE | ✅ | — | ✅ FE | ◐ | ✅ | ◐ |

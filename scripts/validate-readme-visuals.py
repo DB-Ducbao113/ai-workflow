@@ -29,7 +29,7 @@ HEADERS = {
 }
 IMAGE_NAMES = (
     "main", "3d", "ai-research", "backend-data", "cloud",
-    "design-media", "dev", "game", "hackathon", "mobile", "security", "web",
+    "design-media", "dev", "game", "mobile", "security", "web",
 )
 
 

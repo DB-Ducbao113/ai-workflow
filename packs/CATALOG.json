@@ -135,15 +135,6 @@
       ]
     },
     {
-      "name": "hackathon",
-      "branch": "packs/hackathon",
-      "commit": "5c0c8900feada0efa39e3d3fce55ea774ebbd6d7",
-      "purpose": "Hackathon delivery",
-      "skills": [
-        "hackathon-delivery"
-      ]
-    },
-    {
       "name": "mobile",
       "branch": "packs/mobile",
       "commit": "52961a21994163ccbdbb96cb754b399de79d0f47",

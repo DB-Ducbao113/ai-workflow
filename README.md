@@ -4,7 +4,7 @@
 
   <p><strong>A modular engineering workflow for agents that must finish, verify and explain their work.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-116-5dcba5?style=flat-square" alt="116 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-115-5dcba5?style=flat-square" alt="116 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
 
   <p><a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#specialist-packs">Specialist packs</a> · <a href="#core-roles">Core roles</a> · <a href="#proof--quality">Quality</a> · <a href="#documentation">Documentation</a></p>
 
@@ -136,7 +136,6 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 | **[Design & Media](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/design-media)** | Direction, 2D frame animation, storyboard, fframes, voice casting and video QA | **9** | `python3 scripts/packs.py install design-media` |
 | **[Developer Tools](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev)** | Graphify, Archify, clean coding, humanizer and Meta APIs | **11** | `python3 scripts/packs.py install dev` |
 | **[Game Design & 3D](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/game)** | GDD, rules, 3D cards/assets, Three.js, camera, HUD, VFX, manual playtests | **13** | `python3 scripts/packs.py install game` |
-| **[Hackathon](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/hackathon)** | Focused 24-hour MVP delivery and demo readiness | **1** | `python3 scripts/packs.py install hackathon` |
 | **[Mobile](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile)** | Flutter, iOS design, simulator testing, accessibility and stability | **8** | `python3 scripts/packs.py install mobile` |
 | **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source protection, web assets and external skill/supply-chain review | **7** | `python3 scripts/packs.py install security` |
 | **[Web Experiences](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web)** | React, browser QA, Stitch, Scrolltide, motion and accessibility | **24** | `python3 scripts/packs.py install web` |

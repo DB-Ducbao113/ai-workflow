@@ -16,7 +16,7 @@ that a Claude, Codex, Antigravity or ChatGPT host installed the skill.**
 
 | Gate / role | Main skills required by real scope | Existing capabilities retained | Newly filled gap |
 | --- | --- | --- | --- |
-| 0 — Orchestrator / Delivery Manager | Intake, spec coverage, selective routing, incident/hackathon mode, recovery and worker control | `orchestrator-intake`, `hackathon-delivery`, `web-incident-responder`, `mobile-incident-responder`, relevant Spec Kit tools | None; a second Orchestrator is prohibited. |
+| 0 — Orchestrator / Delivery Manager | Intake, spec coverage, selective routing, incident mode, recovery and worker control | `orchestrator-intake`, `web-incident-responder`, `mobile-incident-responder`, relevant Spec Kit tools | None; a second Orchestrator is prohibited. |
 | 1 — Business Analyst / Product | User research, process and state modelling, acceptance criteria, literature/dataset research when needed | `business-analyst`, `scientific-literature-researcher` | None for currently defined work. |
 | 2 — Solution / Data / Backend Architect | System design, codebase impact, database/contracts, scientific model review, agent runtime | `solution-architect`, `backend-system-design`, `graphify-codebase`, `scientific-method-reviewer`, `agent-runtime-architecture`, Spec Kit planning tools | None for architecture; DB **implementation** belongs to Gate 5. |
 | 3 — UI/UX, Art Direction & Storyboarding | Product design, iOS presentation, moving-image story and shot approval | `ui-ux-design`, `ios-mobile-design`, `stitch-design-integration`, `direct-video` | None: don't duplicate `direct-video` when adding 3D rendering. |
