@@ -118,14 +118,6 @@ def foreground(name,colors):
         g.line(path+[path[0]],fill=white,width=5,joint='curve')
         g.line([(123,132),(150,159),(200,104)],fill=white,width=15,joint='curve')
 
-    elif name=='hackathon':
-        # Centered timebox + podium, not a floating clock off-axis.
-        g.ellipse((99,47,221,169),fill=(*b,255),outline=white,width=5)
-        g.line((160,109,160,66),fill=(*a,255),width=8)
-        g.line((160,109,198,126),fill=ink,width=8)
-        g.rounded_rectangle((132,173,188,191),radius=6,fill=(*a,255))
-        g.rounded_rectangle((113,193,207,205),radius=6,fill=(*c,255))
-
     elif name=='web':
         g.rounded_rectangle((62,58,258,201),radius=16,fill=white,outline=(*a,255),width=6)
         g.rounded_rectangle((71,67,249,90),radius=7,fill=(*a,255))

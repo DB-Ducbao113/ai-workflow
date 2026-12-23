@@ -31,7 +31,6 @@ THEMES={
  'design-media':('#EC6F8E','#F0BD65','#8F84E9','#59B7B1'),
  'dev':('#4860DC','#F68E6C','#8D7EE9','#91C681'),
  'game':('#6157B9','#88BBA5','#E3B567','#879ED5'),
- 'hackathon':('#F08552','#D9E47B','#638CE6','#D68CD8'),
  'mobile':('#EE856A','#F6C667','#A68AE4','#53BCAE'),
  'security':('#D96576','#F0B76C','#667EE1','#7EBEAD'),
  'web':('#526DEE','#AECD6B','#EF8B71','#9B8CED')
@@ -170,10 +169,6 @@ def shape_theme(d,box,key,theme):
   pts=[(x+155,y+58),(x+239,y+89),(x+227,y+177),(x+155,y+214),(x+87,y+177),(x+73,y+89)]
   d.polygon(pts,fill=(*cols[0],215),outline=(255,255,255,235),width=5)
   d.line([(x+122,y+143),(x+148,y+166),(x+191,y+117)],fill=(255,255,255,255),width=12,joint='curve')
- elif key=='hackathon':
-  d.ellipse((x+99,y+79,x+227,y+206),fill=(*cols[1],232),outline=(255,255,255,255),width=5)
-  d.line((x+160,y+146,x+160,y+93),fill=(*cols[0],255),width=9)
-  d.line((x+160,y+146,x+201,y+165),fill=(*cols[2],255),width=9)
 
 
 def curved_bg(im,color,from_xy,to_xy,phase=0):
