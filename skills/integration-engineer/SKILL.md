@@ -379,6 +379,6 @@ QA will send the work back if:
 - `templates/API-CONTRACT.template.md` — the immutable contract template; the deviation log belongs to Integration.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision question 7).
 
-## Unified role integration
+## Global rules
 
-Inventory actual API, event, file and service boundaries, including contract version, authentication context, environment, producer/consumer and timeout/retry/cancellation. Record feature flags, fake data, stub endpoint location, simulated portion, owner and replacement conditions. Test partial failures and compatibility. Hand off exact evidence and unresolved dependencies without changing the owning module.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.

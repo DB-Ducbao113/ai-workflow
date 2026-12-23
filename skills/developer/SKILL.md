@@ -338,6 +338,6 @@ yourself. After approval, Integration (Gate 6) receives the work together with y
 - `templates/API-CONTRACT.template.md`, `templates/SECURITY.template.md` — the frames of the inputs you must obey.
 - `workflow/MASTER-WORKFLOW.md` — Gate 5's position and the common gate rules.
 
-## Test/build artifact ownership
+## Global rules
 
-Build/test commands must direct disposable logs, screenshots, result JSON, QA fixtures, benchmark traces and extraction outputs into the assigned `tasks/<task-id>/_qa/` or a fresh external directory pre-registered under `scripts/task-artifact-cleanup.py`. Keep actual source, committed regression tests, reusable goldens, and user-approved deliverables in the designated project/final destination, not a disposable QA folder. Report any unregistered paths to the Orchestrator before handoff. Never run broad `git clean`, `rm -rf` or delete prior QA evidence during an active gate; post-acceptance cleanup happens only at a verified transition to a different task.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.

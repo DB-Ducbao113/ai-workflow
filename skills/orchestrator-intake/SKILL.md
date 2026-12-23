@@ -59,6 +59,15 @@ Non-negotiable principles:
 - **The original wording is evidence.** The original request is stored word for word; all interpretation lives in separate sections and is never edited back into the original.
 - **The spec says WHAT + WHY, never HOW.** Technology, architecture, and libraries are the Architect's decisions at a later gate.
 
+## Load policy — read this before opening any skill
+
+- Always load this skill + `workflow/SKILL-SELECTION.md`. Do not read every skill.
+- Load a specialist only when its gate is SELECTED in the Routing Decision; load a tool skill only when the task actually uses that tool.
+- Default cap for a standard task: this skill + **2 specialists** + **2 tools**. If more are genuinely needed, split the task or use Deep Work; record the reason instead of loading a large stack.
+- One skill = one worker slot. The canonical owner keeps gate authority; specialists contribute evidence inside that gate.
+- Read only the selected sections; open `references/` on demand. An unselected skill is not read, summarized, or treated as a blocker — use the recorded substitution/applicability rule.
+- Resolve IDs with `python3 scripts/validate-skill-registry.py --resolve <id> ...`; before dispatch use `--verify-dispatch-plan <path>`.
+
 ## Mandatory worker supervision
 
 For a timeboxed hackathon with 3–5 teammates, route
@@ -181,7 +190,7 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 7.3. Record conditional-control applicability and specific evidence in §11 before execution; missing applicability remains required. For each team, the Routing Decision must state: SELECTED / SKIPPED with exact canonical role ID, resolved applicability and reason + the running order + which teams may run in parallel + each team's input→output.
 7.4. **Fast lane:** only when the task changes no behavior, changes no layout, and touches no auth/money/personal data → shortened route: Dev → independent review/QA cross-check. Record "LANE: FAST" and which conditions allow this lane.
 7.5. Default order: BA → Architect → UI/UX → Security → Dev → Integration → QA → Release. Any change to this order needs a recorded reason in the Routing Decision.
-7.5a. Apply the selective allocation policy in `workflow/UNIFIED-SKILLS.md`: filter the request by requirement, owner and dependency, choose the minimum sufficient executable skill set, and create `dispatch-plan.json`. Keep one dedicated worker slot per selected skill, with the prime as the sole Orchestrator. Resolve candidate owners and prerequisites explicitly; do not spawn the resolver output. Run `python3 scripts/validate-skill-registry.py --verify-dispatch-plan <path>` before any dispatch. Send each worker only its scoped work packet and applicable references. Start only ready independent work; revalidate on scope change.
+7.5a. Apply the selective allocation policy in `workflow/UNIFIED-SKILLS.md`: filter the request by requirement, owner and dependency, choose the minimum sufficient executable skill set, and create `dispatch-plan.json`. Keep one dedicated worker slot per selected skill, with the prime as the sole Orchestrator. Resolve candidate owners and prerequisites explicitly; do not spawn the resolver output. Load only the selected IDs per `workflow/SKILL-SELECTION.md`; never load unselected skills. Run `python3 scripts/validate-skill-registry.py --verify-dispatch-plan <path>` before any dispatch. Send each worker only its scoped work packet and applicable references. Start only ready independent work; revalidate on scope change.
 7.5c. Before deciding that FE, BE, DB, Security, SRE or 3D capabilities are missing, consult the [role capability roster](../../workflow/ROLE-CAPABILITY-COVERAGE.md) and use `python3 scripts/role-capabilities.py --role <canonical-id>` when available. Select `database-engineer`, `3d-environment-artist`, `3d-cinematic-production`, `3d-scene-qa` or `site-reliability-engineer` only if the task needs their distinct deliverables. The existing canonical 10 Gate owners retain all approvals; no new department, duplicate core skill, or specialist fan-out is allowed.
 7.5d. For character requests, distinguish original model (`3d-character-artist`) from armature/skin/face animation (`3d-character-rigger`); use existing video and QA skills only when needed. Do not represent a stylized 23-bone/8-Blink-morph demo as photoreal, FACS-complete, IK locomotion, mocap-retarget or production approval.
 7.5b. **Per-task capability recommendations:** For every new task, apply [TASK-TOOL-RECOMMENDATIONS.md](../../workflow/TASK-TOOL-RECOMMENDATIONS.md) after selecting the applicable skill IDs. Compare the actual registered skills and host availability; recommend relevant **existing** skills, only evidenced missing capabilities, up to three beneficial native commands (`/goal`, `/plan`, `/review`, etc. when supported), and a task-appropriate model/effort from the host-aware policy. Record this as `TASK-TOOL-RECOMMENDATIONS.md` in the task folder using [TASK-TOOL-RECOMMENDATIONS.template.md](../../templates/TASK-TOOL-RECOMMENDATIONS.template.md); summarize the useful findings once near the task kickoff. If no extra skill/command is needed, explicitly say so, not a forced `/goal`. Reassess on follow-up only when scope or host capability changes. Recommendations do not add workers, install skills, change model settings, or defer authorized execution.
@@ -196,103 +205,18 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 
 ### Handling hard cases
 
-**Step 9 — Run the entire task to verified closure (mandatory skill behavior).**
-This rule is part of this SKILL.md. It works with ordinary file and command tools; no
-Chat On Steroids, Stop hook, scheduler, separate worker process, or other specific
-host integration is required to follow the workflow. `workflow/EXECUTION-LOOP.md`
-defines the detailed ledger transitions and optional runtime integrations.
+**Step 9 — Run the entire task to verified closure (summary; authoritative detail in `workflow/EXECUTION-LOOP.md` and `docs/HOOKS-RUNTIME.md`).**
 
-9.1. **Enumerate the entire finish line.** Translate every authorized requirement,
-selected role, required gate, regression, handoff, and final audit into an explicit
-node in `loop-plan.json`. Include a `closure` check that depends transitively on
-ALL nodes. The end of a subtask, worker assignment, phase, checklist, or chat
-message is NEVER the end of the parent task. If a task is decomposed into child
-tasks, the parent closure depends on the verified completion of every in-scope
-child. Do not silently recategorize remaining requirements as future backlog.
-
-9.2. **Resume before dispatching.** Read the existing task folder, `STATUS.md`,
-`dispatch-plan.json`, `loop-plan.json`, ledger and evidence. Reconcile reserved,
-running and submitted attempts with actual outcomes before starting new work.
-Initialize the ledger only once. Preserve already accepted, still-current work;
-never restart Gate 0 or duplicate irreversible operations just because the
-conversation or an agent was interrupted.
-
-9.2a. **Bind the real prime session to the task for lifecycle hooks.** In a
-hook-capable host, follow [lifecycle hook instructions](../../docs/HOOKS-RUNTIME.md)
-and bind the actual session ID with the included script. Codex users can arm
-the next session event if the session ID is not exposed at the command line.
-Only one explicit active task owns a session at a time; an unrelated/unbound
-session remains unaffected. A skill hook is optional runtime reinforcement;
-perform the loop even if the host does not support it or the binding is absent.
-
-9.3. **Execute a repeatable action loop, not a one-shot plan:**
-
-```text
-while task is not independently verified COMPLETE:
-    persist observations and the current checkpoint
-    get next decision from execution-loop.py TASK next
-    if CONTINUE: execute each dependency-ready action, then loop again
-    if worker result: verify the exact handoff; ACCEPT or route REWORK; loop again
-    if worker failed: isolate the old attempt; replace or execute the role safely; loop again
-    if an input/evidence changed: invalidate affected work; rerun checks; loop again
-    if CHECKPOINT: pursue remaining independent work; record real blocker and resume action
-    if COMPLETE: perform the final coverage and evidence audit; assert-complete
-    exit successfully only after the complete audit and assert-complete both pass
-```
-
-9.4. **Never stop at an intermediate success.** After every tool result, worker
-report, accepted gate, correction or test run, persist the outcome and immediately
-identify and execute the next ready action. A worker saying DONE only means its
-assigned deliverable is submitted. A gate PASS only unlocks the next applicable
-gate. A successful command, green test count, or partial report does not certify
-any requirement that its evidence does not cover. The Orchestrator owns the
-entire queue until the last applicable node has been verified.
-
-9.5. **Recover without discarding progress.** Send precise rework to a responsive
-worker. When it has demonstrably failed or cannot recover, record WORKER_FAILED,
-cancel or safely isolate its old attempt, and create a replacement for the SAME
-skill and scoped assignment with a new dispatch ID. Retain independently accepted
-checkpoints and reject late results from the retired attempt. If the environment
-has no worker feature, perform the authorized owner-role steps directly and
-record actual independent verification where available. Never fabricate worker
-identities or checker evidence. Retry with an evidenced correction or changed
-recovery method; do not spin forever on the same failure.
-
-9.6. **Handle blockers honestly and keep the rest moving.** If a reserved user
-decision, unavailable tool, uncertain external side effect, or host/context
-limit prevents further work, finish other independent authorized nodes first.
-Record the precise `blockedAtStage`, `resumeStage`, owner, evidence, pending
-attempts, recovery performed, and `nextAction`. Mark the task CHECKPOINT,
-BLOCKED, or WAITING_USER, never COMPLETE. On the next invocation load this
-checkpoint and continue from `resumeStage`. A skill alone cannot force a closed
-host session to restart itself; do not claim unattended background execution.
-
-9.7. **Final-task-only completion gate.** Reconcile the original requirement
-inventory against current artifacts, accepted child tasks, complete gate
-coverage matrices, independently checked evidence, mandatory regression and
-publication conditions where applicable. Confirm there are ZERO in-scope
-PENDING, RESERVED, RUNNING, SUBMITTED, REWORK, STALE, BLOCKED, WAITING_USER,
-or unverified nodes. Run `python3 scripts/execution-loop.py TASK assert-complete`
-and require exit code **0**, plus successful canonical gate verifiers and
-independent final audit. Exit **2** means unfinished; exit **1** means invalid
-ledger/error requiring recovery. Only then report the parent task COMPLETE.
-Explicit user cancellation or documented terminal impossibility follows the
-separate STOP law; it is never a successful completion.
-
-9.7a. **Post-user-acceptance evidence cleanup.** While a task is open, write disposable QA output only inside the initialized `tasks/<id>/_qa/` or a pre-registered external QA-only path. Record paths and block final closure on stray unowned artifacts. At the NEXT task intake (never merely after Gate 7 PASS), reconstruct the preceding task's actual user approval and verified `assert-complete`, run `scripts/task-artifact-cleanup.py plan OLD --next-task NEW`, then `transition OLD --next-task NEW --apply --confirm-user-approval` only when actual user approval for the exact task has been observed independently of editable files. Keep source, deliverables, reusable tests, and minimal text receipt. An incomplete/unapproved predecessor is `CLEANUP_PENDING`, not silently purged; see `workflow/ARTIFACT-LIFECYCLE.md`. Do not invent approval or recover missing evidence from a purged task.
-
-9.8. **Host hook contract.** This skill bundles lifecycle hooks for Claude Code
-when installed as an Agent Company OS plugin. Codex loads equivalent hook
-definitions from the plugin manifest. The handler is
-`scripts/lifecycle_hook.py` (relative to this skill) and its documented events
-are Stop, SessionStart, PreCompact, PostCompact, SubagentStop, SessionEnd and
-StopFailure (the last is Claude-only). Stop consults the persistent task queue,
-blocks early completion for a bounded number of unchanged attempts, and allows
-a truthful incomplete checkpoint or verified closure. SessionStart restores
-context; PreCompact and session-end events write a diagnostic checkpoint;
-SubagentStop requires independent reconciliation. Hooks **never** accept gate
-evidence, dispatch workers, approve irreversible actions, or reawaken a closed
-session. The agent must obey the full loop independently of hook execution.
+- The unit of completion is the entire authorized task, not a worker, tool response, gate, progress report, or chat turn.
+- Enumerate every requirement/gate/regression/handoff/final audit as a node in `loop-plan.json`; the `closure` check depends transitively on all of them. A subtask/phase/checklist/chat turn is never the end.
+- Resume before dispatching: read the task folder, `STATUS.md`, `dispatch-plan.json`, `loop-plan.json`, ledger, and evidence; reconcile RESERVED/RUNNING/SUBMITTED attempts; initialize the ledger once; preserve accepted work; never restart Gate 0 or repeat irreversible actions after an interruption.
+- Loop: persist checkpoint → get the next decision from `execution-loop.py TASK next` → execute each dependency-ready action → verify the exact handoff → ACCEPT or REWORK → on changed inputs invalidate affected evidence and recheck → CHECKPOINT if needed → COMPLETE only after the final coverage/evidence audit and `assert-complete` exits 0.
+- Never stop at intermediate success. A worker DONE is not a gate PASS; a green test or partial report is not coverage. Own the queue until the last applicable node is independently verified.
+- Recover without discarding progress: send precise rework; if the worker demonstrably fails/cannot recover, record WORKER_FAILED, isolate the old attempt, and create a replacement for the SAME skill/scoped assignment with a new dispatch ID. Retain accepted checkpoints; reject late results from the retired attempt. Without a worker feature, perform the owner-role steps directly and record actual independent verification. Never fabricate identities/evidence; retry with an evidenced correction, not forever.
+- Blockers: finish independent nodes first; record `blockedAtStage`/`resumeStage`/owner/evidence/pending attempts/recovery/nextAction; mark CHECKPOINT/BLOCKED/WAITING_USER, never COMPLETE. A skill cannot force a closed host session to restart; do not claim unattended execution.
+- Final closure: reconcile the requirement inventory against artifacts/accepted children/gate matrices/evidence/regression/publication conditions; require ZERO in-scope PENDING/RESERVED/RUNNING/SUBMITTED/REWORK/STALE/BLOCKED/WAITING_USER/unverified nodes; `execution-loop.py TASK assert-complete` exit 0 plus canonical verifiers and an independent final audit. Exit 2 = unfinished; exit 1 = invalid ledger/error. User cancellation/terminal impossibility follows the STOP law, never success.
+- Cleanup: disposable QA only in the registered scope; preserve evidence; only the prime cleans at a verified transition; `CLEANUP_PENDING` without actual user approval. See `workflow/ARTIFACT-LIFECYCLE.md`.
+- Hooks: optional reinforcement. Handler `scripts/lifecycle_hook.py`; events Stop/SessionStart/PreCompact/PostCompact/SubagentStop/SessionEnd/StopFailure (last Claude-only). Stop consults the queue and allows a truthful checkpoint/closure; SessionStart restores context; PreCompact/session-end write diagnostics; SubagentStop reconciles. Hooks never accept gate evidence, dispatch workers, approve irreversible actions, or reawaken a closed session. The agent must obey the full loop without hooks. See `docs/HOOKS-RUNTIME.md`.
 
 | Situation | How to handle it |
 |---|---|
@@ -466,6 +390,6 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - `workflow/ROUTING-MATRIX.md` — the 12-question decision tree + routing table by task type.
 - `workflow/MASTER-WORKFLOW.md` — the gate rules for the whole company.
 
-## Unified role integration
+## Global rules
 
-Use one scoped assignment ledger: objective, role, allowlist, exclusions, real dependencies, acceptance, check plan, currentStage, resumeStage, and expected handoff. Record user-reported defects verbatim with expected/actual and evidence; triage unknown ownership, return failures to the owning module, and close only after final-source regression and recheck. Resume from authoritative task records rather than chat; invalidate affected evidence when inputs change. Select the SDD mode and specialist IDs under the unified policy; do not run another Orchestrator.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's Gate 0 sections above remain authoritative for orchestration/intake.

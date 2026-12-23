@@ -375,16 +375,6 @@ data, or evidence — treat that as a failed handoff and complete the record.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision questions
   8 and 10).
 
-## Unified role integration
+## Global rules
 
-For web/mobile acceptance, use the design owner's [frontend coverage contract](../ui-ux-design/references/frontend-quality.md) and [UX writing cases](../ui-ux-design/references/ux-writing.md). Derive task-specific cases before implementation from AC, changed surfaces and risk: positive, boundary, negative, interruption and recovery paths with concrete data, steps, expected results, environment and evidence. Audit supported browser/OS/window/input/locale/settings coverage explicitly, including actual breakpoint boundaries, text scale/reflow, font/asset failure and progressive feature fallbacks as applicable. Minimum screenshots do not establish full compatibility, motion quality or content usability.
-
-When a feature edits shared data, explicitly assess simultaneous sessions/tabs/devices, including a shared account if supported. Have both read one baseline then save distinct values in both orders; include slow/out-of-order responses, reconnect and duplicate submission when relevant. Assert authoritative final data, both clients' conflict/recovery feedback and preservation of unsaved work. Expected conflict/merge/overwrite policy must come from BA/architecture: undefined policy blocks only affected acceptance, never becomes a guessed expected result. A frontend toast or mocked save alone is insufficient cross-system evidence.
-
-Keep repository validation, skill behavioral evaluations and actual product runtime as separate result categories. Use [skill behavior evaluation](../../workflow/SKILL-BEHAVIOR-EVALUATION.md) when evaluating the skills themselves; a prompt response about testing is not an executed product test.
-
-Use independent expected results, existing runners and fixtures. Report unit, integration, native browser, visual/motion, simulator, device and user-acceptance evidence separately; a test double never proves real browser/device behavior. Scope the pass rate to executed checks and list flaky, untested and blocked coverage.
-
-## Disposable evidence retention and cleanup handoff
-
-During testing, output logs, screenshots, videos, perf traces, test-result JSON, fixture binaries, and temporary proof **only** inside the Orchestrator-assigned, registered QA scope: `tasks/<task-id>/_qa/` or an approved empty registered QA-only external directory. Do not scatter QA artifacts in source, final deliverables, other task folders, or system user directories. A reusable regression test or golden asset must be integrated into the project test tree before accepting the gate; it is not ephemeral evidence. In the Gate 7 handoff, enumerate every produced QA scope and any unmanaged output. Preserve raw evidence through technical verification, user acceptance and the next-task transition. Only the prime may run the scoped cleanup described in `workflow/ARTIFACT-LIFECYCLE.md`; QA may never delete evidence to conceal failures.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.

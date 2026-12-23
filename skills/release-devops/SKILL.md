@@ -426,6 +426,6 @@ The gate approver will send the work back if:
 - `templates/RELEASE.template.md` — the release record template.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision question 9).
 
-## Unified role integration
+## Global rules
 
-For developer documentation and packages, reconcile authoritative behavior, manifests, versions, included/excluded files, dependencies, licenses, checksums, installation/removal, migration and troubleshooting. Run link/format/package checks and smoke tests where possible; report limits, rollback and outstanding publication authorization.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.

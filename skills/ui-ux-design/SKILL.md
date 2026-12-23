@@ -365,6 +365,6 @@ QA later uses your design as the visual reference when verifying the built UI.
   follows the structure in section 7.
 - `skills-index/SKILLS-INDEX.md` — the curated external skills with install commands and safety warnings.
 
-## Unified role integration
+## Global rules
 
-Record in-scope screen/flow invariants and map each acceptance criterion to the exact interaction or screen. Handoff responsive, keyboard/focus and accessibility constraints, with design direction and technical acceptance recorded separately.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.

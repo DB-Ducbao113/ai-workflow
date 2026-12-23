@@ -333,6 +333,6 @@ if the flaw is in the design).
 - `templates/SECURITY.template.md` — the frame for `04-security.md`.
 - Primary sources: OWASP Top 10 (2025), OWASP ASVS 5.0.0, OWASP API Security Top 10, Threat Modeling Manifesto, NIST SSDF, NIST SP 800-63B-4.
 
-## Unified role integration
+## Global rules
 
-Record authorized targets, accounts, environments and allowed data before active verification. Avoid exposing secrets or personal data in evidence; distinguish hypotheses from reproduced findings. Route web-asset-security-specialist for scoped CDN, asset or secret protection.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.

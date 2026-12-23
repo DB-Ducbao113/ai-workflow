@@ -293,6 +293,6 @@ and fixes it for re-review.
   comments (the origin of the order and the labels).
 - `templates/` in this repo — the artifact templates used as references when reviewing.
 
-## Unified role integration
+## Global rules
 
-Bind the review base and final diff; trace callers and state transitions through lifecycle, cancellation, retries, concurrency, compatibility and cleanup. Report trigger, impact, location and fix direction with independently reproducible evidence. Keep review read-only and route security-specific findings to Security.
+Assignment ledger, evidence/acceptance, execution closure, artifact cleanup, SDD/specialist boundaries, and handoff rules are shared by every core skill: see `workflow/SKILL-BASELINE.md`. This skill's gate sections above remain authoritative for this role.
