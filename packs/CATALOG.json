@@ -168,7 +168,7 @@
     {
       "name": "web",
       "branch": "packs/web",
-      "commit": "4af490e3e8b595e1ea07415ebf54afbd04fe1c8e",
+      "commit": "f4c575dd2955895212e461a6d8f3e7c8387311b4",
       "purpose": "UI design systems, browser automation, motion, responsive and visual regression QA",
       "skills": [
         "frontend-developer",
@@ -194,6 +194,7 @@
         "motion-transition-director",
         "visual-regression-engineer",
         "web-design-system-engineer",
+        "frontend-design-system",
         "getdesign-reference-workflow"
       ]
     }
