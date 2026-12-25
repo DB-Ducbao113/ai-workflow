@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-web",
-  "pack_version": "0.7.1",
+  "pack_version": "0.7.2",
   "git_branch": "packs/web",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
   "source_state": "published-verified-source",
@@ -230,6 +230,15 @@
       "gate": "3",
       "requires": [],
       "trigger": "Use source-pinned GetDesign DESIGN.md references for web UI research, design systems, typography, colors, layout, motion guidance and verified design-to-code handoff under the existing UI/UX gate."
+    },
+    {
+      "id": "frontend-design-system",
+      "path": "skills-it/skills/frontend-design-system/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Select frontend page anatomy, layout patterns, color palettes, visual materials, iconography, animation libraries, accessible component sizing and design QA before building or redesigning web interfaces. Use as design guidance with existing Gate 3/5/7 owners."
     }
   ],
   "files_sha256": {
@@ -357,7 +366,26 @@
     "skills-it/skills/web-performance-engineer/references/checklist.md": "c168cb624abf6d6d6d4f01ff67605f035820c5525d2063956f9075c613236656",
     "skills-it/skills/web-test-automation-engineer/SKILL.md": "821c7c94a8db60d934da3ac4ce89070e1584974f4d89ed7745bc880483404939",
     "skills-it/skills/web-test-automation-engineer/evals/evals.json": "0ee01c21178e5663631233498a91233b484036278a9840c37f043d1fe9fa5bec",
-    "skills-it/skills/web-test-automation-engineer/references/checklist.md": "c2b9c7073c5b4bf1bf53c5a7dc49b9592ba73d477c87c7b3cd06cb217623c119"
+    "skills-it/skills/web-test-automation-engineer/references/checklist.md": "c2b9c7073c5b4bf1bf53c5a7dc49b9592ba73d477c87c7b3cd06cb217623c119",
+    "skills-it/skills/frontend-design-system/SKILL.md": "aa5d8e736a460adb960fbd1d1c7f47eaeb248caf5faa22cbd7b5c91637c1e3e9",
+    "skills-it/skills/frontend-design-system/references/art-direction-and-visual-composition.md": "6dedbf605ae8c5c59f4fdae917de41125bb178b9000669f34c2266200ebf2d40",
+    "skills-it/skills/frontend-design-system/references/assets-performance-and-delivery.md": "60ceadf00320e64f6761d465bfa108b22fdb79fd3627bbc238460ffe919d4bf7",
+    "skills-it/skills/frontend-design-system/references/color-system-and-palette-selection.md": "b4b46fc5adba430ef221ef3f2ebfb0cd84d0988052a5aed115f865d2228e21b1",
+    "skills-it/skills/frontend-design-system/references/content-strategy-and-user-flows.md": "8a7033bf85a2d7aeee7af29e3fe80f71e5410935e8daf3357184b4790c39a10b",
+    "skills-it/skills/frontend-design-system/references/design-decision-gates-and-coverage.md": "76e5268115a6872f9f7ce0a9a8d8b3ebc48e521410c08bcc43c35ea428f83759",
+    "skills-it/skills/frontend-design-system/references/design-tokens-and-components.md": "5fc094713a88884311b779235b43649e0b376eefeb1569fe393e1ff5eee20df5",
+    "skills-it/skills/frontend-design-system/references/effect-implementation-recipes.md": "0021cd2055af26f9112c9f040b04405a1bb072e3b475e3c71bbe20d46a265ea1",
+    "skills-it/skills/frontend-design-system/references/frontend-workflow-and-qa.md": "5d109c8b951bd2afc044ce0faf3a7e6263228f5503deba6bf4091bff0a011303",
+    "skills-it/skills/frontend-design-system/references/icon-acquisition-and-use-cases.md": "c3c9d1f3a2ed6f510975a29b53c0dc6f0be0e9f38d4154a22d54a1d3d035350a",
+    "skills-it/skills/frontend-design-system/references/iconography-system-and-libraries.md": "611bc3a7fc30944c84d8de68f0e8ebdc8b6c5e351e869e13b1d8e7fe08c9f075",
+    "skills-it/skills/frontend-design-system/references/library-ecosystem-and-selection.md": "19d3087fe293aee3b5a4135a8aa5529515f062c4f4adc22d6f2fe149d1ae0b2b",
+    "skills-it/skills/frontend-design-system/references/motion-catalog-and-selection.md": "c72215197ec69bdd12423354e3c96bdb328156d95818793af3d9a9b3cf9ac4e3",
+    "skills-it/skills/frontend-design-system/references/page-anatomy-and-composition.md": "b9636ebb656c22caa3996935fe085aca7388913835d3c05d0875d48e4f974dfc",
+    "skills-it/skills/frontend-design-system/references/page-types-and-section-library.md": "486cc7404a5cee691ae5887db631e9fa14d36b9658a5221ea5ac368e72b18585",
+    "skills-it/skills/frontend-design-system/references/pattern-selection-and-spacing.md": "b465578aa4e06b2464154c2145bd3844776ce18ade792fd126162cc009224c15",
+    "skills-it/skills/frontend-design-system/references/reference-analysis-and-fidelity.md": "515ac7bd05843755f17fcc0371cba3417aa3a12a18152e123e5d6a62b85467cb",
+    "skills-it/skills/frontend-design-system/references/responsive-accessibility.md": "511bcf77c55740643d371ff31afc4ec07b4241273c98359cb9b1066b5e13e784",
+    "skills-it/skills/frontend-design-system/references/visual-materials-and-effects.md": "e4046573799a094b20f08197d53c6161d667c3958def170c4f80c61e87bf732f"
   },
   "upstream_sources": [
     {
