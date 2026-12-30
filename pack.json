@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-security",
-  "pack_version": "0.2.1",
+  "pack_version": "0.3.0",
   "git_branch": "packs/security",
-  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_baseline": "d406a8394eff05a806df744a6d91a52aa14c8e00",
   "source_state": "published-verified-source",
   "release_status": "PUBLISHED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
@@ -72,9 +72,46 @@
       "gate": "4",
       "requires": [],
       "trigger": "Harden container workloads, admission, RBAC, network policy and runtime boundaries in Kubernetes."
+    },
+    {
+      "id": "web-asset-protection",
+      "path": "skills-it/skills/web-asset-protection/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Plan and verify access and distribution controls for web game images, textures, 3D models and audio, separating private editable masters from public runtime derivatives. Use for asset exposure, protected origin/CDN delivery, expiring access and asset rights review. Client-delivered bytes remain copyable."
+    },
+    {
+      "id": "server-authoritative-security",
+      "path": "skills-it/skills/server-authoritative-security/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Plan and verify server authority for multiplayer or adversarial web games: actor/match/turn/action validation, private state, trusted randomness, replay rejection, idempotency and concurrent resolution. Use when game outcomes or resources must resist client tampering; an offline demo cannot prove server authority."
+    },
+    {
+      "id": "anti-scraping-abuse",
+      "path": "skills-it/skills/anti-scraping-abuse/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Plan and verify abuse controls for web/game APIs and asset delivery using measured account/session/token/IP and global byte, cost and concurrency budgets. Use for scraping, bulk/range downloads, resource exhaustion and fair rate limits, including shared-NAT legitimate traffic."
+    },
+    {
+      "id": "secure-release-gate",
+      "path": "skills-it/skills/secure-release-gate/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Reconcile security readiness of an exact web/game release artifact: source/master/secret/map exposure, asset rights, environment/CDN controls and independent final-build tests. Use before release handoff; this specialist contributes evidence and cannot approve gates or publish."
     }
   ],
   "files_sha256": {
+    "skills-it/skills/anti-scraping-abuse/SKILL.md": "3c13bc58309842d24b60c9d93aa5883adadd08e30edc8d6913a90f22a57f6f0e",
     "skills-it/skills/container-platform-security-engineer/SKILL.md": "47a7f5049b4e96fdfb85bac560346257e68aab19231726303b63b7c255a96cc6",
     "skills-it/skills/container-platform-security-engineer/references/SOURCE-LOCK.json": "e5e5b7a18e258879769f31d822142d7b1caae720e5da45de01028dfda5de98c9",
     "skills-it/skills/container-platform-security-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
@@ -82,6 +119,8 @@
     "skills-it/skills/identity-secrets-engineer/SKILL.md": "4807af3bfb24c4a60f07751b969a202b0260613b277ffd8af288eb940b3b1363",
     "skills-it/skills/identity-secrets-engineer/references/SOURCE-LOCK.json": "64b66bb38fbfee3af71eeda1c28cc21004b7480d476025291858ac47714fb306",
     "skills-it/skills/identity-secrets-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/secure-release-gate/SKILL.md": "4ed70058459631944d0ae774df64c54c089c154b39802c1994d6d4696917758e",
+    "skills-it/skills/server-authoritative-security/SKILL.md": "2852a4422b484c7e9f95206c068812bab09c54cdc74ab8229df979146656f675",
     "skills-it/skills/software-supply-chain-engineer/SKILL.md": "59c90e464a8ce1c7c1fadedceef6fa9a87c1b545e72336b409c16cfac2ac1294",
     "skills-it/skills/software-supply-chain-engineer/references/SOURCE-LOCK.json": "dc790944d78ac1753f578f38c9d99f8b7728ca0e301d8a81f78313b47be6cdfa",
     "skills-it/skills/software-supply-chain-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
@@ -102,6 +141,7 @@
     "skills-it/skills/threat-modeling-engineer/SKILL.md": "0ba68b4c84746625d17343b5a20490388d9c66fa704270ae55228e7669b4b3ad",
     "skills-it/skills/threat-modeling-engineer/references/SOURCE-LOCK.json": "f4f5c3433f08ed3ac572e42987494400d2108f3a0d43728b4c07dcba604aaf81",
     "skills-it/skills/threat-modeling-engineer/references/UPSTREAM-LICENSE.txt": "357f82a894379fc9fc0a5528d94c54ab23dbab87e3c1d6721dac3d4a9ecce525",
+    "skills-it/skills/web-asset-protection/SKILL.md": "3da0ccb7bcf730d92dd2b27b1177b981ffe72ae921c324c28773588c3481d0f1",
     "skills-it/skills/web-asset-security-specialist/SKILL.md": "c02484b62b89b1812812880cae10744b001bc69d7e5498a4bfd4be62b2bf2dc0",
     "skills-it/skills/web-asset-security-specialist/evals/evals.json": "2d5ee2057bea43135154f6dfa1e74f08fea8c06471c91167376011d72c742f53",
     "skills-it/skills/web-asset-security-specialist/examples/source-denial-worker.mjs": "634253d368ededc5dec32eef9f449149b2df6d4eeca40159aadd40cdc63677e2",
