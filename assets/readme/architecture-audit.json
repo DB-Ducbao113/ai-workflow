@@ -3,7 +3,7 @@
   "title": "AI Workflow V6 desktop and mobile architecture diagrams",
   "images": {
     "main": {
-      "sha256": "90347a4d470f04e1221e749be4c4516d654010236f108e39c420e7230a916c03",
+      "sha256": "9163d58aa11190d67b7bdb8a9e4f6c220982093549ea87d2a86e0e3dde9edf88",
       "width": 1920,
       "height": 960,
       "stages": 4,
@@ -1391,7 +1391,7 @@
   },
   "mobile_images": {
     "main": {
-      "sha256": "b6a0ce7f2b9cdda7a6694e6a2a42f512f72f0fbb5b7acfd353ee979e65b942c0",
+      "sha256": "ba72f88d1a19eb022a3115581a60a768ceee3389ffb217f22f0bf1bcadda5f7b",
       "width": 900,
       "height": 1920,
       "stages": 4,

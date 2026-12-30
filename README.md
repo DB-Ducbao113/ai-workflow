@@ -6,7 +6,7 @@
 
 A practical workflow for coding agents: plan the task, choose the right skills, build within scope, and verify the result before calling it done.
 
-[![Core CI](https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml) ![10 core roles](https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square) ![9 Spec Kit tools](https://img.shields.io/badge/SPEC%20KIT-9-6c9ad5?style=flat-square) ![116 optional specialists](https://img.shields.io/badge/SPECIALISTS-116-5dcba5?style=flat-square) [![Core license MIT](https://img.shields.io/badge/LICENSE-MIT-97a4c5?style=flat-square)](LICENSE)
+[![Core CI](https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml) ![10 core roles](https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square) ![9 Spec Kit tools](https://img.shields.io/badge/SPEC%20KIT-9-6c9ad5?style=flat-square) ![120 optional specialists](https://img.shields.io/badge/SPECIALISTS-120-5dcba5?style=flat-square) [![Core license MIT](https://img.shields.io/badge/LICENSE-MIT-97a4c5?style=flat-square)](LICENSE)
 
 [**Quick start**](#quick-start) · [Explore the packs](#specialist-packs) · [How it works](#architecture) · [Documentation](#documentation)
 
@@ -102,7 +102,7 @@ See the [master workflow](workflow/MASTER-WORKFLOW.md) and [role chain](workflow
 
 ## Specialist packs
 
-**10 optional packs · 116 specialist skills.** Select the pack that matches your work; browse its README for individual skills. Each pack is a separate source distribution pinned by the [catalog](packs/CATALOG.json).
+**10 optional packs · 120 specialist skills.** Select the pack that matches your work; browse its README for individual skills. Each pack is a separate source distribution pinned by the [catalog](packs/CATALOG.json).
 
 | **Pack** | **Focus** | **Skills** | **Install** |
 | :--- | :--- | ---: | :--- |
@@ -114,7 +114,7 @@ See the [master workflow](workflow/MASTER-WORKFLOW.md) and [role chain](workflow
 | **[Developer Tools](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/dev)** | Graphify, Archify, clean coding, humanizer and Meta APIs | **11** | `python3 scripts/packs.py install dev` |
 | **[Game Design & 3D](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/game)** | GDD, rules, 3D cards/assets, Three.js, camera, HUD, VFX, manual playtests | **13** | `python3 scripts/packs.py install game` |
 | **[Mobile](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile)** | Flutter, iOS design, simulator testing, accessibility and stability | **8** | `python3 scripts/packs.py install mobile` |
-| **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source protection, web assets and external skill/supply-chain review | **7** | `python3 scripts/packs.py install security` |
+| **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source/assets, game authority, abuse controls and release evidence | **11** | `python3 scripts/packs.py install security` |
 | **[Web Experiences](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web)** | React, browser QA, Stitch, Scrolltide, motion and accessibility | **25** | `python3 scripts/packs.py install web` |
 
 <details>

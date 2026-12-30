@@ -4,7 +4,7 @@
 
 A web game release or resource-protection request activates existing `security-engineer`: Gate 4 planning/mandatory QA handoff and Gate 7 final-artifact security recheck. The Orchestrator remains the sole coordinator and gate-state owner; QA independently tests; `release-devops` retains Gate 8 publication. Specialists contribute evidence, including `secure-release-gate`; no new core or approval authority is created.
 
-Resolve candidate IDs against the live registry and verify their local SKILL.md before dispatch. The four IDs below are local security-pack additions under `local_only`, not distributed by the pinned published pack. Select only distinct applicable deliverables, never the whole pack by default.
+Resolve candidate IDs against the live registry and verify their local SKILL.md before dispatch. The four IDs below are optional specialists distributed by the pinned security pack; a core-only checkout does not install them. Select only distinct applicable deliverables, never the whole pack by default.
 
 | Concern | Contributor and bounded output |
 |---|---|
@@ -14,7 +14,7 @@ Resolve candidate IDs against the live registry and verify their local SKILL.md 
 | Exact final artifact, leakage/rights/configuration and current independent evidence | `secure-release-gate`: readiness reconciliation for canonical owners |
 | Proprietary source, repository exposure, credentials, maps and source scanning | Existing `source-code-protection-specialist` under Core Security; read [source-code-protection.md](source-code-protection.md) |
 
-The historical source specialist remains cataloged but is not installed in this checkout. Keep its scope distinct and resolve it again before future dispatch; a required missing capability is BLOCKED. Do not silently install a pack, copy a replacement or claim that catalog presence means availability. The published `web-asset-security-specialist` overlaps asset review: choose one asset reviewer for the same deliverable and record the boundary; do not assign it alongside `web-asset-protection` for duplicate work. A source-only concern does not activate asset/game/abuse contributors.
+The existing source specialist is also distributed by the security pack. Keep its scope distinct and resolve its current registry entry and local file before each dispatch; a required missing capability is BLOCKED. Do not silently install a pack, copy a replacement or claim that catalog presence means availability. The published `web-asset-security-specialist` overlaps asset review: choose one asset reviewer for the same deliverable and record the boundary; do not assign it alongside `web-asset-protection` for duplicate work. A source-only concern does not activate asset/game/abuse contributors.
 
 ## Before code and after implementation
 

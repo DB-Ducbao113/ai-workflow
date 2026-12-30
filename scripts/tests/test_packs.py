@@ -63,7 +63,7 @@ class PackInstallTests(unittest.TestCase):
         # A different worktree may advance a pack branch concurrently.
         # Exercise *reviewed catalog commits*, not mutable local branch tips.
         catalog = json.loads((self.root / "packs/CATALOG.json").read_text())
-        for name in ("3d", "dev", "design-media", "game", "web", "ai-research"):
+        for name in ("3d", "dev", "design-media", "game", "web", "ai-research", "security"):
             pinned = next(p["commit"] for p in catalog["packs"] if p["name"] == name)
             subprocess.run([
                 "git", "fetch", "-q", "--no-tags", str(SOURCE),
@@ -78,6 +78,52 @@ class PackInstallTests(unittest.TestCase):
         packs.CATALOG = self.root / "packs/CATALOG.json"
         packs.REGISTRY = self.root / "skills-index/SKILL-REGISTRY.json"
         packs.MARKETPLACE = self.root / ".claude-plugin/marketplace.json"
+
+    def test_security_pack_installs_game_specialists_and_is_idempotent(self):
+        original_core = json.loads(packs.REGISTRY.read_text())["skills"]
+        self.assertEqual(packs.install("security", offline=True), 0)
+        current = json.loads(packs.REGISTRY.read_text())["skills"]
+        self.assertEqual(current[:19], original_core)
+        self.assertEqual(len(current), 30)
+        indexed = {skill["id"]: skill for skill in current[19:]}
+        self.assertEqual(len(indexed), 11)
+        for name in (
+            "web-asset-protection", "server-authoritative-security",
+            "anti-scraping-abuse", "secure-release-gate",
+        ):
+            skill = indexed[name]
+            self.assertEqual(
+                (skill["kind"], skill["owner"], skill["gate"]),
+                ("specialist", "security-engineer", "4"),
+            )
+            base = (self.root / skill["path"]).parent
+            self.assertTrue(
+                (base / "../../../skills/security-engineer/references/game-web-protection.md").is_file()
+            )
+        pack = next(item for item in packs.catalog()["packs"] if item["name"] == "security")
+        _, files = packs.pinned_manifest(pack, offline=True)
+        for path, expected in files.items():
+            self.assertEqual((self.root / path).read_bytes(), expected)
+        paths = [self.root / path for path in files] + [packs.REGISTRY, packs.MARKETPLACE]
+        before = {path: path.read_bytes() for path in paths}
+        self.assertEqual(packs.install("security", offline=True), 0)
+        self.assertEqual({path: path.read_bytes() for path in paths}, before)
+        plugin_paths = json.loads(packs.MARKETPLACE.read_text())["plugins"][0]["skills"]
+        self.assertEqual(len(plugin_paths), 30)
+        self.assertEqual(len(set(plugin_paths)), 30)
+
+    def test_security_pack_reinstall_preserves_modified_specialist(self):
+        self.assertEqual(packs.install("security", offline=True), 0)
+        target = self.root / "skills-it/skills/web-asset-protection/SKILL.md"
+        self.assertTrue(target.is_file())
+        target.write_text(target.read_text() + "\nLocal work in progress.\n")
+        pack = next(item for item in packs.catalog()["packs"] if item["name"] == "security")
+        _, files = packs.pinned_manifest(pack, offline=True)
+        paths = [self.root / path for path in files] + [packs.REGISTRY, packs.MARKETPLACE]
+        before = {path: path.read_bytes() for path in paths}
+        with self.assertRaisesRegex(packs.PackError, "refusing overwrite"):
+            packs.install("security", offline=True)
+        self.assertEqual({path: path.read_bytes() for path in paths}, before)
 
     def test_pack_3d_install_is_verified_and_registered(self):
         self.assertEqual(packs.install("3d", offline=True), 0)

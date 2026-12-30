@@ -157,8 +157,8 @@
     {
       "name": "security",
       "branch": "packs/security",
-      "commit": "bf52b387867bde27fdae70aa302ed3a5325aa38d",
-      "purpose": "Threat modeling, authentication, supply-chain defense and Kubernetes hardening",
+      "commit": "2267d1a48ff0a4ae682bfbd73dc8495c32cd5f99",
+      "purpose": "Threat modeling, source and asset protection, server authority, abuse controls and release evidence",
       "skills": [
         "source-code-protection-specialist",
         "web-asset-security-specialist",
@@ -166,7 +166,11 @@
         "threat-modeling-engineer",
         "software-supply-chain-engineer",
         "identity-secrets-engineer",
-        "container-platform-security-engineer"
+        "container-platform-security-engineer",
+        "web-asset-protection",
+        "server-authoritative-security",
+        "anti-scraping-abuse",
+        "secure-release-gate"
       ]
     },
     {

@@ -37,6 +37,7 @@ Non-negotiable principles:
 - There are file uploads, data imports, webhooks, third-party integrations, or public APIs.
 - There is a secret/API key/credential anywhere in the flow.
 - A periodic security review, or a review after an incident.
+- A web game release or resource-protection request: apply the [game/web protection contract](references/game-web-protection.md) for selective specialists, pre-code QA handoff, final-build recheck and rights blockers.
 
 **Do NOT use when:**
 - The task is purely presentational (layout/text changes) touching no data, permissions, or auth flows →
@@ -122,6 +123,7 @@ When the task requires a separate specialist deliverable or portable
 scanning code, route the registered
 [source-code-protection-specialist](https://github.com/DB-Ducbao113/ai-workflow/blob/bf52b387867bde27fdae70aa302ed3a5325aa38d/skills-it/skills/source-code-protection-specialist/SKILL.md)
 under this Security owner at Gate 4, not as a second Security authority.
+Resolve its live registry entry/local file before dispatch; catalog presence is not installation. Missing required capability is BLOCKED, without silent pack installation.
 
 #### Step 6 — Write the security requirements + hand the tests to QA
 6.1. Consolidate into a numbered SEC-REQ-xx list: each requirement must be verifiable
