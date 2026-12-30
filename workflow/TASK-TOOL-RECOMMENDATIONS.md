@@ -1,5 +1,7 @@
 # Per-task skill, command, model and effort recommendations
 
+Scope follows [proportionate execution](PROPORTIONATE-EXECUTION.md). Informational answers create no recommendation artifact. Eligible FAST needs at most an inline useful recommendation in its existing record; do not query model pickers, suggest commands or create a file by habit. The standalone artifact below is the Standard/Deep form. No lane authorizes changing the user's model, effort, permissions or installations.
+
 Apply this short assessment to **each new task** during Gate 0 routing, and
 revisit it on a **follow-up** only if the task's scope, host or available tools
 materially changes. It is an advisory step inside the single Orchestrator,

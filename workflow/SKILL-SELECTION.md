@@ -1,10 +1,11 @@
 # SKILL SELECTION — load only what the task needs
 
+Read only sections needed for the request. [Proportionate execution](PROPORTIONATE-EXECUTION.md) sets artifact form first: informational answers create no scaffolding; eligible FAST uses one concise record; Standard/Deep retains full planning/gate verification. Native default discovery may expose only core roles; an installed specialist remains available by its exact registered path.
 **Authority:** `orchestrator-intake` is the only entry point and skill loader. This file is the human/agent index. `skills-index/SKILL-REGISTRY.json` is the machine-readable manifest; `workflow/ROUTING-MATRIX.md` is the routing law. If this file and the registry disagree, the registry wins for IDs/paths; if this file and the routing matrix disagree on a gate, the stricter applicable risk rule wins and the reason is recorded.
 
 ## 1. Load policy (non-negotiable)
 
-1. **Always load:** `orchestrator-intake` + this file. Nothing else is loaded by default.
+1. **Always load for work routing:** the concise `orchestrator-intake` entrypoint + relevant sections of this file. Nothing else is loaded by default. Informational questions use minimum relevant context and create no task artifacts; the full procedure is for Standard/Deep or an actual escalation.
 2. **Load a specialist only when its gate is SELECTED** in the Routing Decision (§11 of `00-spec-and-routing.md`). A skill that exists is not a skill to load.
 3. **Load a tool skill only when the task actually uses that tool** (Spec Kit stage, Orca operation, browser run, game work, 3D reconstruction). Do not load a tool "for later".
 4. **One skill = one worker slot.** Do not put two skills in the same slot as co-owners. The canonical owner keeps gate authority; specialists contribute evidence inside that gate.
@@ -20,7 +21,7 @@ These are deliberately separate gates, not overlapping roles. Do not merge them 
 
 | ID | Gate | Load when | Skip / substitute when | Size (SKILL.md) |
 | :--- | :--- | :--- | :--- | :--- |
-| `orchestrator-intake` | 0 | Every new/changed task, scope change, or resume | Never skip for a work task; a pure informational question may use a reduced answer, not a full gate | 47 KB |
+| `orchestrator-intake` | 0 | Every new/changed task, scope change, or resume | Never skip for a work task; a pure informational question may use a reduced answer, not a full gate | ≤12 KB entrypoint; full procedure on demand |
 | `business-analyst` | 1 | Business logic is ambiguous/multi-actor/stateful, or money/quotas/approvals/workflows are involved; needs stories, rules, AC, state model, permission matrix | Clear, narrow change with no new business rules; Gate 0 spec substitutes the BA artifact per the substitution rule | 24 KB |
 | `solution-architect` | 2 | System/structure/layout/shared components/routing/state change, or an existing architecture/design system must be complied with; API/data/ADR decisions | Local change with no structural or contract impact; use verified current-state evidence instead | 29 KB |
 | `ui-ux-design` | 3 | User-facing design, interaction, presentation, motion, or a new creative direction changes; a demo/prototype checkpoint is required | Text/content-only correction with no layout/interaction change; fast lane + QA source check | 34 KB |
@@ -75,6 +76,10 @@ one `integrations/<id>/workspace`; registered paths cannot lie beneath or alias
 into it. Unknown skills elsewhere still fail. Git ignore and nested Git identity
 alone never exempt a source, including locally installed specialist skills.
 
+### Game and web security specialists
+
+Web game release/resource protection activates Core Security. Use the [game/web protection contract](../skills/security-engineer/references/game-web-protection.md) to choose distinct `web-asset-protection`, `server-authoritative-security`, `anti-scraping-abuse` and `secure-release-gate` work; these four are local additions, not part of the pinned published inventory. Keep source/repository/secrets/map work with existing source coverage and resolve required live capability before dispatch; missing means BLOCKED without silent installation. Do not assign both historical and new asset specialists to the same review. Gate 4 planning/QA handoff precedes Developer; Gate 7 verifies the actual final build. Keep Critical/High, missing/stale/unrun checks and unconfirmed distribution-rights blockers; canonical gate ownership is unchanged.
+
 ### Workspace maintenance specialist
 
 Load `workspace-maintenance` only for repository/folder audits, semantic consolidation of ambiguously named or overlapping directories, restructuring, deduplication or cleanup. Architect owns structural decisions, developer applies scoped changes, and QA independently verifies. This does not override `workflow/ARTIFACT-LIFECYCLE.md` or permit deletion of active/unaccepted tasks. Resolve it with `python3 scripts/validate-skill-registry.py --resolve workspace-maintenance`.
@@ -105,6 +110,8 @@ Load `workspace-maintenance` only for repository/folder audits, semantic consoli
 - Using a tool skill as a second orchestrator or as a substitute for the canonical gate owner.
 
 ## 6. Verify the selection
+
+These maintenance/dispatch commands apply when registry or worker-plan changes are in scope. Do not run the whole catalog/test suite or create a dispatch-plan file merely for an informational answer or eligible FAST source check. The [profile guide](../docs/CODEX-SKILL-PROFILES.md) covers native discovery, retained sources and safe recovery.
 
 ```bash
 python3 scripts/validate-skill-registry.py

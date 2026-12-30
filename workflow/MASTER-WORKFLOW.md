@@ -1,5 +1,9 @@
 # MASTER WORKFLOW — The company's gate flow
 
+## Choose the applicable execution form first
+
+[Proportionate execution](PROPORTIONATE-EXECUTION.md) governs artifact form: informational answers create zero task scaffolding; eligible FAST uses one concise scope/check/evidence record; Standard/Deep and existing ledger-backed tasks retain full spec/gate/loop rules below. Source checks, independent review, actual UI evidence, security and publication authority remain required. Read only selected skill sections/references.
+
 ```
 Raw task → GATE 0 Orchestrator (clarify → spec → routing)
   → GATE 1 BA → GATE 2 Architect → GATE 3 UI/UX → GATE 4 Security
@@ -103,7 +107,7 @@ Before any code is written, the complete planning set gets one cross-check as a 
 5. What is the biggest remaining risk — and is it acceptable?
 
 ## Fast lane (small, low-risk work)
-Fixing public content/typos or display-only config: shortened Orchestrator (0–2 genuine missing questions) → scoped maker (Developer for changes to code/configuration; documentation/content maker for prose only) → independent review/QA verifies against the source. Pure prose work does not require a fictional development build; runnable product edits retain their applicable build and regression checks. Retain Gate 0 readiness, scope and required review, but keep artifacts proportionate.
+Fixing public content/typos or display-only config: shortened Orchestrator (0–2 genuine missing questions) → scoped maker (Developer for changes to code/configuration; documentation/content maker for prose only) → independent review/QA verifies against the source. Pure prose work does not require a fictional development build; runnable product edits retain their applicable build and regression checks. Retain Gate 0 scope/authority substance and actual independent review in the single concise record under [proportionate execution](PROPORTIONATE-EXECUTION.md). Separate 14-section specs, dispatch plans, loop ledgers and per-role reports are not required for this eligible lane; required evidence remains available.
 Conditions: no behavior/layout change, no auth, sensitive data, or money impact. Outside those conditions → applicable standard gates.
 
 ## Deep Work (heavy tasks — the fast lane's opposite)

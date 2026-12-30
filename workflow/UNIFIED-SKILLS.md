@@ -1,10 +1,12 @@
 # Unified skill system
 
+Use [proportionate execution](PROPORTIONATE-EXECUTION.md) to choose informational, FAST or Standard/Deep forms before their detailed rules. Native default discovery is not the installed library: resolve selected optional skills by exact registered local path even when disabled in the native list. A missing native mention never authorizes an implicit pack installation.
+
 ## Authority and discovery
 
 The root AGENTS.md, MASTER-WORKFLOW.md, ROUTING-MATRIX.md, ROLE-CHAIN.md, and WORKER-GUARDS.md govern all work routed through AI Workflow, including imported packages. The only coordinator is `orchestrator-intake`. Only the Orchestrator may record technical gate verdicts, dispatch or accept workers, or advance dependencies. User decisions and publication permissions remain distinct.
 
-At each user command use the lightweight [SKILL-REGISTRY.json](../skills-index/SKILL-REGISTRY.json) metadata index to identify exact matching skill IDs and paths. Read **only the selected skills' SKILL.md files**, and only the references needed for the current task; never bulk-read all skills. Registry validation and repository-wide discovery are maintenance operations (skill addition, removal, upgrade, registry drift investigation), not prerequisites for every task. Do not route an unknown, duplicated, or unregistered entry. Use exact registry IDs and paths in every assignment.
+When work requires skill routing, use the lightweight [SKILL-REGISTRY.json](../skills-index/SKILL-REGISTRY.json) metadata index to identify exact matching skill IDs and paths. Read **only the selected skills' SKILL.md files**, and only the references needed for the current task; never bulk-read all skills. Registry validation and repository-wide discovery are maintenance operations (skill addition, removal, upgrade, registry drift investigation), not prerequisites for every task. Do not route an unknown, duplicated, or unregistered entry. Use exact registry IDs and paths in every assignment.
 
 There are three kinds of active capability:
 

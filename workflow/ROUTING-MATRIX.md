@@ -1,5 +1,6 @@
 # ROUTING MATRIX — Route to the right roles, and enough of them
 
+Apply [proportionate execution](PROPORTIONATE-EXECUTION.md) first. Informational questions need no routing artifacts or role-worker dispatch. Eligible FAST records its maker/checker and negative risk/eligibility assessment in one note; the full 12-row decision tree and ten-role table are Standard/Deep forms. Any actual risk trigger still selects its canonical owner; uncertainty does not make a task FAST.
 **Precedence rule:** apply scope and risk predicates first. When both tools apply to the actual work, the stricter applicable requirement wins. A visible symptom, existing unrelated feature, or text-only edit does not activate an unrelated role. Never use the fast lane to skip a required security, design, or integration check.
 
 **Module scope (Scope containment law):** routing decides roles; the Routing Decision in the spec (§11) must ALSO name the owning module(s)/domain and the layers explicitly out of scope. A visible symptom does not activate the layer it appears in — evidence about the cause does (symptom ≠ cause).
@@ -23,6 +24,12 @@ Apply the [selective allocation policy](UNIFIED-SKILLS.md#selective-routing-and-
 | 12 | Open creative work (video, 3D, motion, brand)? | UI/UX research first + a prototype approved before production |
 
 **Trigger — AI features:** does the product include AI features that interact with users or generate content? → Security (Gate 4) must apply the AI/LLM checklist, and the spec must include AI disclosure items: users are told they are interacting with AI, and AI-generated content is marked as such. Classify the feature during intake (see the AI rows of the NFR catalog in `skills/orchestrator-intake/references/elicitation-deep-dive.md`): does it consume a third-party model or provide/host one, and is the use case high-risk (e.g. hiring, credit, education)?
+
+## Web game release and resource protection
+
+Activate existing Core Security for either concern. Apply the [game/web protection contract](../skills/security-engineer/references/game-web-protection.md): route `web-asset-protection`, `server-authoritative-security`, `anti-scraping-abuse` or `secure-release-gate` only for distinct applicable deliverables. Preserve existing source-code specialist scope and resolve live registration/local availability before dispatch; a missing mandatory capability is BLOCKED without implicit installation. Choose one asset reviewer when historical `web-asset-security-specialist` overlaps the new asset skill.
+
+Require independently accepted Gate 4 planning and mandatory QA cases before Developer, then Gate 7 tests of the actual final build/configuration. Freeze accepted planning and record runtime findings separately. Unresolved Critical/High or failed/missing/stale/blocked/unrun mandatory checks prevents release; King of Tokyo `check:distribution` remains BLOCKED while rights are unconfirmed. Contributors cannot approve gates or publish; Core Security, QA, Orchestrator and Gate 8 Release retain their existing authority.
 
 ## Tool B — Routing by task type
 ✅ mandatory · ◐ conditional · — skipped (state the reason in the Routing Decision)

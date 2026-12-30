@@ -1,5 +1,9 @@
 # SKILL BASELINE — rules shared by every core skill
 
+## Applicable artifact form
+
+Apply [proportionate execution](PROPORTIONATE-EXECUTION.md) before the Standard/Deep file/ledger rules below. Informational answers create no scaffolding. Eligible FAST uses one record for applicable scope/spec/status/handoff/checker substance; separate named Standard files and a loop ledger are not prerequisites. This sets artifact form, never an exemption from risk controls, independent review, changed-input checks or stronger project instructions.
+
 Every core skill inherits these rules. A skill's `SKILL.md` remains authoritative for its own gate specifics; if a global rule and a gate-specific rule conflict, the stricter applicable risk/safety rule wins, and the conflict is recorded. This file replaces the repeated tail blocks in the core skills.
 
 ## 1. Assignment ledger

@@ -9,7 +9,7 @@ BASELINE = ROOT / "workflow/SKILL-BASELINE.md"
 REGISTRY = ROOT / "skills-index/SKILL-REGISTRY.json"
 
 BUDGETS = {
-    "orchestrator-intake": 46_000,
+    "orchestrator-intake": 12_000,
     "business-analyst": 26_000,
     "solution-architect": 31_000,
     "ui-ux-design": 36_000,
@@ -72,6 +72,18 @@ class SkillSelectionTests(unittest.TestCase):
     def test_step9_is_a_summary_not_the_full_execution_loop(self):
         self.assertIn("summary; authoritative detail in `workflow/EXECUTION-LOOP.md`", self.orchestrator)
         self.assertIn("assert-complete", self.orchestrator)
+
+    def test_standard_intake_remains_reachable_without_loading_it_for_questions(self):
+        directory = ROOT / "skills/orchestrator-intake"
+        procedure = directory / "standard-intake.md"
+        self.assertTrue(procedure.is_file())
+        self.assertIn("standard-intake.md", self.orchestrator)
+        self.assertIn("Standard", self.orchestrator)
+        self.assertIn("Informational", self.orchestrator)
+        original_header = procedure.read_bytes().split(b"\n---\n", 1)[0]
+        entry_header = (directory / "SKILL.md").read_bytes().split(b"\n---\n", 1)[0]
+        self.assertEqual(entry_header, original_header)
+        self.assertIn("## 9. Gate Checklist", procedure.read_text())
 
     def test_baseline_is_shared_and_linked(self):
         self.assertTrue(BASELINE.is_file())

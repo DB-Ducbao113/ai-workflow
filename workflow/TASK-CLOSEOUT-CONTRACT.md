@@ -1,5 +1,7 @@
 # Mandatory closeout report after every task
 
+This contract covers execution tasks. Informational answers are not task closeouts and need no status matrix/report. For eligible FAST, the four facts below fit in its single record and a brief final response; no separate FINAL-REPORT file or formal headings are required. Standard/Deep durable reports retain the template/verifier below. See [proportionate execution](PROPORTIONATE-EXECUTION.md).
+
 Every task ends with an evidence-backed four-part final response in the user's
 language, even when incomplete. Do not equate ending a chat turn with ending
 the work, or a successful commit with a fully tested product.

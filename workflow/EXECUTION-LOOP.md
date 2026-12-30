@@ -1,9 +1,11 @@
 # Orchestrator execution loop
 
+Scope: [proportionate execution](PROPORTIONATE-EXECUTION.md) gives informational answers zero scaffolding and eligible FAST an explicit completion checklist in its concise record. Do not initialize this queue solely for those lanes. Preserve and complete an existing Standard ledger on resume; a follow-up cannot discard it or waive checks.
+
 The unit of completion is the entire authorized task, not an individual worker,
 tool response, gate, progress report, or chat turn. Apply this protocol together
 with Step 9 of `skills/orchestrator-intake/SKILL.md`, MASTER-WORKFLOW.md,
-UNIFIED-SKILLS.md and WORKER-GUARDS.md. The loop is mandatory skill behavior
+UNIFIED-SKILLS.md and WORKER-GUARDS.md. The loop is mandatory for Standard/Deep and existing ledger-backed tasks
 regardless of the agent host; host-specific hooks and adapters are optional.
 It does not change
 their evidence, scope, approval or publication requirements.
