@@ -113,11 +113,34 @@ def pinned_manifest(pack: dict, *, offline: bool = False) -> tuple[dict, dict[st
     return manifest, files
 
 
+def installation_files(pack: dict, manifest: dict, files: dict[str, bytes]) -> dict[str, bytes]:
+    """Repair the verified web release's metadata without modifying the Git payload."""
+    if pack["commit"] != "f4c575dd2955895212e461a6d8f3e7c8387311b4":
+        return files
+    entry = next(s for s in manifest["skills"] if s["id"] == "frontend-design-system")
+    path = entry["path"]
+    # The pinned entrypoint predates the authority header and has an older trigger.
+    # Retire this adapter when the upstream pin is replaced.
+    source = files[path].decode("utf-8")
+    _, body = source.split("\n---\n", 1)
+    header = (
+        "---\nname: frontend-design-system\n"
+        f'description: {json.dumps(entry["trigger"])}\n---\n\n'
+        "> AI Workflow unified policy: this is a specialist owned by `ui-ux-design` "
+        "(Gate 3). The core owner and Orchestrator retain gate authority.\n"
+    )
+    corrected = (header + body).encode("utf-8")
+    if hashlib.sha256(corrected).hexdigest() != "97824c10a15fbab2887290b6f70eb2d555187c2e9ff88f44268d21b880c870c6":
+        raise PackError("Unexpected frontend-design-system installation digest")
+    return {**files, path: corrected}
+
+
 def install(name: str, *, offline: bool = False) -> int:
     matches = [p for p in catalog()["packs"] if p["name"] == name]
     if not matches:
         raise PackError(f"Unknown pack: {name}")
     manifest, files = pinned_manifest(matches[0], offline=offline)
+    files = installation_files(matches[0], manifest, files)
     current = json.loads(REGISTRY.read_text(encoding="utf-8"))
     marketplace = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
     existing_by_id = {skill["id"]: skill for skill in current["skills"]}

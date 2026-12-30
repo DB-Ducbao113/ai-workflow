@@ -4,14 +4,14 @@
 
   <p><strong>A modular engineering workflow for agents that must finish, verify and explain their work.</strong></p>
 
-  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-115-5dcba5?style=flat-square" alt="116 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
+  <p><a href="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml"><img src="https://github.com/DB-Ducbao113/ai-workflow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI" /></a> <img src="https://img.shields.io/badge/CORE%20ROLES-10-38bdf8?style=flat-square" alt="10 core roles" /> <img src="https://img.shields.io/badge/TOOLS-09-6c9ad5?style=flat-square" alt="9 Spec Kit tools" /> <img src="https://img.shields.io/badge/SPECIALISTS-116-5dcba5?style=flat-square" alt="116 optional specialist skills" /> <a href="LICENSE"><img src="https://img.shields.io/badge/CORE%20LICENSE-MIT-97a4c5?style=flat-square" alt="Core license MIT" /></a></p>
 
   <p><a href="#quick-start">Quick start</a> · <a href="#architecture">Architecture</a> · <a href="#specialist-packs">Specialist packs</a> · <a href="#core-roles">Core roles</a> · <a href="#proof--quality">Quality</a> · <a href="#documentation">Documentation</a></p>
 
 </div>
 
 > [!IMPORTANT]
-> **One canonical orchestrator, ten core roles, eleven optional source packs.** Specialists contribute expertise to an existing gate; they do not create independent authority to merge, deploy or publish. A tool output and a completed worker message are not acceptance evidence on their own.
+> **One canonical orchestrator, ten core roles, ten optional source packs.** Specialists contribute expertise to an existing gate; they do not create independent authority to merge, deploy or publish. A tool output and a completed worker message are not acceptance evidence on their own.
 
 ## Why AI Workflow?
 
@@ -138,13 +138,14 @@ Install a pack only when its skill applies. Each branch is a **self-contained so
 | **[Game Design & 3D](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/game)** | GDD, rules, 3D cards/assets, Three.js, camera, HUD, VFX, manual playtests | **13** | `python3 scripts/packs.py install game` |
 | **[Mobile](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/mobile)** | Flutter, iOS design, simulator testing, accessibility and stability | **8** | `python3 scripts/packs.py install mobile` |
 | **[Security & Trust](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/security)** | Source protection, web assets and external skill/supply-chain review | **7** | `python3 scripts/packs.py install security` |
-| **[Web Experiences](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web)** | React, browser QA, Stitch, Scrolltide, motion and accessibility | **24** | `python3 scripts/packs.py install web` |
+| **[Web Experiences](https://github.com/DB-Ducbao113/ai-workflow/tree/packs/web)** | React, browser QA, Stitch, Scrolltide, motion and accessibility | **25** | `python3 scripts/packs.py install web` |
 
 <details>
 <summary><strong>How specialist packaging is kept safe</strong></summary>
 
 - Pack metadata lives in [`packs/CATALOG.json`](packs/CATALOG.json), including exact SHA-1 Git commits and specialist ownership.
 - Each branch provides `pack.json`, `README.md`, and source skill files with SHA-256 checksums. External upstream software or licensed media is not silently bundled.
+- For web revision `f4c575d`, the installer verifies the original files, aligns the trigger and gate header of `frontend-design-system` with the manifest, then checks a separate SHA-256 digest before writing. This compatibility step applies only to the installer.
 - Changing a pack requires updating the pinned commit in the core catalog and rerunning the core validators. A branch may have source work newer than the version approved by the catalog.
 - The [28 reviewed Antigravity-informed specialists](docs/reviews/antigravity-28-integration.md) include independent source QA with 55 resolved findings. Production/provider end-to-end validation remains separately BLOCKED.
 - The installer rejects unsafe Git entries, unexpected files, duplicated skills, incorrect IDs and conflicting local content.
@@ -205,7 +206,7 @@ skills-it/.github/      9 Spec Kit integration tools
 skills-index/           Active role/tool registry
 workflow/               Routing, handoffs, Gate evidence and closeout contracts
 templates/              Plans, task records and verification reports
-packs/CATALOG.json      Pin and integrity inventory for 11 specialist branches
+packs/CATALOG.json      Pin and integrity inventory for 10 specialist branches
 scripts/packs.py        Safe specialist installer and SHA verifier
 packs/web               Pinned GetDesign reference workflow specialist
 packs/ai-research       Pinned VoltAgent subagent profiles specialist

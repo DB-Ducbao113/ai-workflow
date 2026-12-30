@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 
@@ -55,11 +56,13 @@ class ReadmeVisualRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "directional"):
             VISUAL.validate_markdown(broken, "main")
 
-    def test_twelve_reviewed_image_checksums_and_arrows(self):
-        self.assertEqual(VISUAL.validate_assets(), 12)
+    def test_reviewed_image_checksums_and_arrows(self):
+        packs = json.loads((ROOT / "packs/CATALOG.json").read_text())["packs"]
+        self.assertCountEqual(VISUAL.IMAGE_NAMES, ["main"] + [p["name"] for p in packs])
+        self.assertEqual(VISUAL.validate_assets(), 1 + len(packs))
 
     def test_ai_workflow_architecture_dashboards_and_source(self):
-        self.assertEqual(VISUAL.validate_architecture_assets(), 12)
+        self.assertEqual(VISUAL.validate_architecture_assets(), len(VISUAL.IMAGE_NAMES))
 
     def test_ai_workflow_brand_is_primary(self):
         self.assertIn("AI Workflow", self.core)

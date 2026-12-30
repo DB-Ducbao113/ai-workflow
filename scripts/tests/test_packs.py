@@ -102,6 +102,25 @@ class PackInstallTests(unittest.TestCase):
         self.assertEqual(packs.install("web", offline=True), 0)
         self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), self.expected_skill_count("web"))
 
+    def test_web_adapter_rejects_changed_output(self):
+        pack = next(p for p in packs.catalog()["packs"] if p["name"] == "web")
+        manifest, files = packs.pinned_manifest(pack, offline=True)
+        entry = next(s for s in manifest["skills"] if s["id"] == "frontend-design-system")
+        files[entry["path"]] += b"unexpected change"
+        with self.assertRaisesRegex(packs.PackError, "installation digest"):
+            packs.installation_files(pack, manifest, files)
+
+    def test_web_installs_verified_frontend_metadata_and_preserves_edits(self):
+        self.assertEqual(packs.install("web", offline=True), 0)
+        entry = next(s for s in json.loads(packs.REGISTRY.read_text())["skills"]
+                     if s["id"] == "frontend-design-system")
+        path = self.root / entry["path"]
+        self.assertIn("owned by `ui-ux-design` (Gate 3)", path.read_text())
+        path.write_text("local edit")
+        with self.assertRaisesRegex(packs.PackError, "refusing overwrite"):
+            packs.install("web", offline=True)
+        self.assertEqual(path.read_text(), "local edit")
+
     def test_getdesign_reference_adapter_is_installed_and_lists_pinned_designs(self):
         self.assertEqual(packs.install("web", offline=True), 0)
         root = self.root / "skills-it/skills/getdesign-reference-workflow"
