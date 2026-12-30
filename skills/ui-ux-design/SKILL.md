@@ -171,6 +171,7 @@ option (reduced effects, optimized images, no heavy effects running continuously
 7.3. Responsive: define breakpoints per the DS; check content priority order on narrow screens — core
 content must not be pushed away or overlapped.
 7.4. Apply the compatibility and motion cases in [frontend quality](references/frontend-quality.md): breakpoint boundaries, zoom/reflow, actual font loading/fallback, supported engines/OS versions, interrupted/zero-duration transitions and applicable autoplay controls. Scope PASS to executed combinations and distinguish WCAG requirements from project preferences.
+7.5. For cinematic scroll, scrollytelling, scroll-scrubbed media or pinned scene narratives, read [cinematic scroll](references/cinematic-scroll.md). Define story purpose, scene beats, subject/text-safe areas, scroll and reading-hold intervals, usable CTA, responsive alternatives and media/performance constraints. Keep the existing demo checkpoint. Story pacing uses progress windows; do not apply microinteraction durations to an entire narrative or force cinematic effects into ordinary product flows.
 
 ### Step 8 — Self-audit before submitting
 8.1. Run the audit checklist in `references/playbook.md`: NN/g 10 heuristics, the condensed WCAG AA table,

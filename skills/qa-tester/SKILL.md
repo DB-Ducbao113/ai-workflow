@@ -112,6 +112,7 @@ early, but the report must state clearly that the results are preliminary. If Se
      the slow state (weak network), and different permissions.
 4.4. A test that cannot run (blocked by another bug/the environment) → record
      BLOCKED + the reason; never leave it blank and never guess the result.
+4.5. Scroll stories: use [cinematic QA](../ui-ux-design/references/cinematic-scroll.md#5-verify-the-actual-experience).
 
 ### Step 5 — Manage bugs
 5.1. One record per bug: a title stating the symptom, numbered reproduction steps,
