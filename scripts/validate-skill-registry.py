@@ -3,6 +3,7 @@
 from collections import Counter
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -77,13 +78,71 @@ def metadata(path):
     return fields
 
 
-def discover(root):
-    return {
-        p.relative_to(root).as_posix()
-        for p in root.rglob("SKILL.md")
-        if not EXCLUDED.intersection(p.relative_to(root).parts)
-        and p.is_file()
-    }
+def external_workspace_roots(root, registered_paths=()):
+    """Validate explicit external checkouts before either scanner skips them."""
+    root = Path(root)
+    config = root / "skills-index/REPOSITORY-BOUNDARIES.json"
+    if config.is_symlink() or config.parent.is_symlink():
+        raise ValueError("repository boundary declaration must not be symlinked")
+    if not config.exists():
+        return ()
+    data = json.loads(config.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict)
+            or set(data) != {"schema_version", "external_workspaces"}
+            or type(data["schema_version"]) is not int
+            or data["schema_version"] != 1
+            or not isinstance(data["external_workspaces"], list)):
+        raise ValueError("invalid repository boundary schema")
+    roots = []
+    for item in data["external_workspaces"]:
+        if (not isinstance(item, dict) or set(item) != {"path", "reason"}
+                or not isinstance(item["path"], str)
+                or not re.fullmatch(r"integrations/[a-z0-9]+(?:-[a-z0-9]+)*/workspace", item["path"])
+                or not isinstance(item["reason"], str) or not item["reason"].strip()):
+            raise ValueError("external boundary must name one integrations/<id>/workspace with a reason")
+        relative = Path(item["path"])
+        if relative in roots:
+            raise ValueError(f"duplicate external workspace: {relative}")
+        candidate = root
+        for part in relative.parts:
+            candidate /= part
+            if candidate.is_symlink() or (candidate.exists() and not candidate.is_dir()):
+                raise ValueError(f"external workspace must be an unsymlinked directory: {relative}")
+        if not candidate.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"external workspace escapes repository: {relative}")
+        roots.append(relative)
+    for registered in registered_paths:
+        relative = Path(registered)
+        for boundary in roots:
+            resolved = (root / relative).resolve()
+            excluded = (root / boundary).resolve()
+            # Filesystem identity also catches case and normalization aliases.
+            if (relative.is_relative_to(boundary) or resolved.is_relative_to(excluded)
+                    or (excluded.exists() and any(
+                        ancestor.exists() and ancestor.samefile(excluded)
+                        for ancestor in (resolved, *resolved.parents)
+                    ))):
+                raise ValueError(f"registered path overlaps external workspace: {registered}")
+    return tuple(roots)
+
+
+def in_external_workspace(relative, roots):
+    return any(Path(relative).is_relative_to(boundary) for boundary in roots)
+
+
+def discover(root, *, external_roots=None, filename="SKILL.md", require_file=True):
+    root = Path(root)
+    if external_roots is None:
+        external_roots = external_workspace_roots(root)
+    found = set()
+    for current, directories, files in os.walk(root, followlinks=False):
+        base = Path(current)
+        directories[:] = [name for name in directories
+                          if name not in EXCLUDED
+                          and not in_external_workspace((base / name).relative_to(root), external_roots)]
+        if filename in files and (not require_file or (base / filename).is_file()):
+            found.add((base / filename).relative_to(root).as_posix())
+    return found
 
 
 def validate(root, registry, marketplace):
@@ -115,7 +174,12 @@ def validate(root, registry, marketplace):
     paths = Counter(x["path"] for x in entries)
     errors.extend(f"duplicate skill ID: {x}" for x, n in ids.items() if n != 1)
     errors.extend(f"duplicate skill path: {x}" for x, n in paths.items() if n != 1)
-    actual = discover(root)
+    try:
+        external_roots = external_workspace_roots(root, [x["path"] for x in entries]
+                                                   + [x["path"] for x in retired if isinstance(x.get("path"), str)])
+    except (OSError, ValueError) as exc:
+        return errors + [f"invalid repository boundaries: {exc}"]
+    actual = discover(root, external_roots=external_roots)
     errors.extend(f"unregistered skill: {p}" for p in sorted(actual - paths.keys()))
     errors.extend(f"missing skill path: {p}" for p in sorted(paths.keys() - actual))
     by_id = {x["id"]: x for x in entries}
@@ -216,11 +280,8 @@ def validate(root, registry, marketplace):
         if former in aliases and aliases[former] != owner:
             errors.append(f"ambiguous retired alias: {former}")
         aliases[former] = owner
-    observed_retired = {
-        p.relative_to(root).as_posix()
-        for p in root.rglob("ROLE-REFERENCE.md")
-        if not EXCLUDED.intersection(p.relative_to(root).parts)
-    }
+    observed_retired = discover(root, external_roots=external_roots,
+                                filename="ROLE-REFERENCE.md", require_file=False)
     if retired_paths != observed_retired:
         errors.append("retired role inventory differs from registry")
 

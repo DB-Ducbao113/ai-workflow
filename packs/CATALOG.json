@@ -82,6 +82,7 @@
       "branch": "packs/design-media",
       "commit": "1538a3194fe28bf1af4386383831544ff96e807d",
       "purpose": "Video direction, 2D frame animation, voice casting, storyboards, sound, picture lock and delivery QA",
+      "local_only": ["presentation-design-engineer"],
       "skills": [
         "direct-video",
         "fframes-video",
@@ -111,6 +112,9 @@
         "safe-shell-engineer",
         "developer-experience-engineer",
         "humanizer"
+      ],
+      "local_only": [
+        "workspace-maintenance"
       ]
     },
     {

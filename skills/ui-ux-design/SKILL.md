@@ -86,6 +86,7 @@ information density, navigation pattern.
 2.3. Fill the research table: `Product | Pattern learned | Applied where | What we do NOT copy + why`.
 2.4. If the `ui-ux-pro-max` skill is installed, look up styles/palettes/font pairings/UX guidelines for
 the exact product type and the project's stack, and record the lookup results in the decision table.
+2.5. **Fragma UI reference (optional, targeted):** when the task benefits from interactive component, work-app, loading, 404, product-card or motion examples, consult [Fragma UI design reference](references/fragma-ui-design-reference.md). Select at most a few relevant examples by UI function and user flow; do not read/import the full catalogue or treat gallery demos as production-ready components. Adapt the interaction and composition to the project's brand and accessibility/performance contract.
 
 ### Step 3 — Lock the visual direction
 3.1. Propose ONE main direction (do not submit three equally vague directions): descriptive adjectives
@@ -177,6 +178,13 @@ content must not be pushed away or overlapped.
 8.1. Run the audit checklist in `references/playbook.md`: NN/g 10 heuristics, the condensed WCAG AA table,
 anti-AI-slop, DS consistency.
 8.1a. Before submitting even a design brief or verification plan, reconcile every applicable row of the frontend coverage table with a concrete decision and check. In particular, name image/icon/asset treatment and loading failure, plus performance budgets or the owner/method for establishing them (resources/fonts, responsiveness and motion/frame cost as applicable). If no runtime exists, specify planned measurements and NOT_RUN; do not silently omit an area or invent measured numbers. Keep absent surfaces justified and creative detail within the approved demo phase.
+     For motion work, carry the [frontend motion contract](references/frontend-quality.md#motion-and-interaction-contract)
+     into the response itself: purpose, proposed duration/easing or justified
+     timing direction (or immediate behavior), interruption/state/focus behavior,
+     and the visible feedback that remains when movement is reduced or removed.
+     Include real-speed and intermediate-frame checks with actual run status.
+     Correct cleanup alone does not define timing or equivalent presentation;
+     identifying an existing bad duration does not propose its replacement.
 8.2. If the `impeccable` skill is available, run its audit/critique commands and detector on the artifact;
 record the results in the file.
 8.3. If the `web-design-guidelines` skill is available, cross-check against its accessibility/UX rule set.

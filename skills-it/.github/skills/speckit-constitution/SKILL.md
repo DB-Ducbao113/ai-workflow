@@ -21,8 +21,11 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Scope Guard
 
-This command's own work is limited to updating the project constitution itself. Dependent templates
-and commands read the constitution at runtime and are not modified here.
+This command's own writes are limited to the project constitution itself. Every amendment,
+including non-semantic corrections, requires a read-only consistency review of relevant dependent
+wording, references, and guidance. Templates and commands consuming the constitution at runtime do
+not replace that review. Keep dependent templates, commands, and application source read-only;
+route any required changes to their owning follow-up.
 
 - Classify every part of the user input as either constitution content or a separate,
   non-governance intent.
@@ -118,6 +121,10 @@ Follow this execution flow:
    - List of modified principles (old title → new title if renamed)
    - Added sections
    - Removed sections
+   - Dependent-text review: checked paths and justified unchanged or impact outcomes, with the
+     owning follow-up for any required changes outside the constitution.
+   - Review limits: unavailable project or dependency inputs and the checks still needed; do not
+     present uninspected material as unchanged.
    - Follow-up TODOs if any placeholders intentionally deferred.
 
 5. Validation before final output:
@@ -125,11 +132,19 @@ Follow this execution flow:
    - Version line matches report.
    - Dates ISO format YYYY-MM-DD.
    - Principles are declarative, testable, and free of vague language ("should" → replace with MUST/SHOULD rationale where appropriate).
+   - Inspect relevant project-local templates, commands, and governance guidance against the
+     amendment for inconsistent wording or references, regardless of the version bump type.
+     Record each checked path and its justified outcome in the Sync Impact Report without
+     editing dependent files.
+   - If project or dependency inputs are unavailable, record the limit, planned checks, and
+     responsible follow-up instead of claiming a completed review or no impact.
 
 6. Write the completed constitution back to `.specify/memory/constitution.md` (overwrite).
 
 7. Output a final summary to the user with:
    - New version and bump rationale.
+   - Dependent-text consistency outcome, checked paths, and any unavailable-input limits or
+     owning follow-up.
    - Any TODO placeholders or deferred items requiring manual follow-up.
    - Suggested commit message (e.g., `docs: amend constitution to vX.Y.Z (principle additions + governance update)`).
    - A `Next Actions` section for any deferred non-governance intents.

@@ -11,9 +11,56 @@ Use when testing skill decisions, not when certifying a product built with a ski
 python3 scripts/skill-evals.py prepare --skill skills/ui-ux-design --output tasks/<task-id>/_qa/behavior-run
 ~~~
 
+For the entire local registry, use a fresh output path. Use canonical repository directories rather than host symlinks.
+
+~~~sh
+python3 scripts/skill-evals.py prepare --registered --output tasks/<task-id>/_qa/registered-run
+~~~
+
+This checks for at least two distinct prompts per registered skill before writing.
+A skill's own `evals/evals.json` takes precedence. For a registered skill without
+one, add the skill ID and its list of cases to [the shared scenarios](../evals/registered.json).
+Each case needs a unique ID within the skill, a prompt and nonempty expectations.
+Keep fixtures relative to the skill. The shared file keeps pack sources intact.
+Version changed scenarios before preparing a fresh run and preserve their prior
+definitions and completed evidence. See `evals/CHANGELOG.md` for the current BA
+fixture, hypothesis-driven Game rubric and local specialist additions. A version
+field records provenance; it does not approve a rubric or replace independent
+review. Never rewrite historical grades against a changed scenario.
+A newly registered skill without coverage stops preparation and names the gap.
+For a single scenario, add `--case business-analyst/2`. The report groups selected
+case counts by skill. It checks the registered source list and selected keys for
+runs prepared with this option. Retain the original plan separately for comparison.
+This is a consistency check, not tamper-proof storage.
+
 Use repeated --skill for multiple core or installed/pack source directories, and repeated --case skill-name/id for a bounded subset. An unselected case is not evaluated. The command only prepares inputs: PREPARED_NOT_RUN is never a behavioral PASS. No API/provider/network request, subprocess command from a scenario, package installation or worker starts automatically.
 
 3. Give a separate evaluator only each inputs/*.json, the named skill entrypoint/relevant references and authorized raw fixtures. Do not disclose plan.json, the rubric, intended answer or suspected failure. Execute through an already authorized agent/model environment, or a human using the skill; preserve its actual raw response at the plan's responses/*.md path and record observed evaluator/run/turn provenance. The maintenance maker must not invent responses or write expected answers into response files. Real product tests requested inside a scenario still require their own tools and authorization; planning is not execution.
+
+   For source-use evidence, the parent initializes the capture helper after
+   preparation and before dispatch. Only initialization reads the private plan;
+   its rubric-free index is safe for the evaluator. Run commands serially:
+
+   ~~~sh
+   python3 scripts/skill-eval-capture.py init <run> --evaluator <observed-worker-id>
+   python3 scripts/skill-eval-capture.py begin <run> <skill/id>
+   python3 scripts/skill-eval-capture.py sources <run> <absolute-reference-path>
+   python3 scripts/skill-eval-capture.py save <run> < answer.json
+   python3 scripts/skill-eval-capture.py verify <run>
+   ~~~
+
+   The begin command emits and hashes the input and mandatory skill bytes per case;
+   sources emits only frozen allowed references/scripts/fixtures for that case.
+   The answer.json contains exactly key, the raw answer, and the actual host
+   execution_id. A supplied source list is rejected. Missing mandatory emissions,
+   source/input drift, or an existing first answer prevents saving; verification
+   also checks the preserved responses and all recorded source hashes. Keep the
+   index/state and actual host observations with the run. An incomplete capture
+   cannot establish source-use PASS even if semantic grades pass. The helper
+   records emitted bytes, not comprehension or authenticated identities; the
+   parent independently confirms host/tool delivery, evaluator independence and
+   semantic review. Do not retrofit a missing historical read with a new event.
+
 4. An independent reviewer reads plan.json and the preserved responses, evaluates every expectation semantically, and creates reviews.json using the schema below. A quoted phrase must substantiate its criterion; keyword presence alone is insufficient. FAIL/NOT_RUN entries need specific reasons; preserve first failures and create a new prepared run after source changes. Independently review changes and their evidence before gate closure.
 5. Run the report command. Retain its output and the raw artifacts. Missing or invalid evidence returns nonzero; a passing report checks supplied evidence consistency, not the truth of self-declared identities or judgment. The orchestrator must observe actual dispatch and review, not trust a fabricated receipt.
 

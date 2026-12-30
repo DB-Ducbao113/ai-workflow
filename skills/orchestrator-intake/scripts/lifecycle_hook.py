@@ -247,8 +247,22 @@ def hook(event):
                                         "additionalContext": (
                                             "A subagent stopped. Match its actual identity and dispatch receipt, "
                                             "verify the submitted artifact, and update the task ledger. " + context)}}
-    if event_name in {"PostCompact"}:
-        return {"hookSpecificOutput": {"hookEventName": "PostCompact", "additionalContext": context}}
+    if event_name == "PostCompact":
+        # A compacted model may retain the task summary but lose skill instructions.
+        # Re-read only the canonical loader and the skills selected for this task;
+        # the hook itself never executes skill content or expands the selection.
+        reload = (" POST-COMPACTION SKILL RELOAD REQUIRED before any further work: "
+                  "read the CURRENT ai-workflow/skills/orchestrator-intake/SKILL.md and "
+                  "ai-workflow/workflow/SKILL-SELECTION.md from disk; inspect this "
+                  "task's dispatch-plan.json and 00-spec-and-routing.md to recover "
+                  "the currently selected skill IDs; resolve their paths against "
+                  "skills-index/SKILL-REGISTRY.json and re-read ONLY those selected "
+                  "SKILL.md files from disk. Reconcile task STATUS.md, loop-state.json, "
+                  "live source and worker status before resuming. Do not load all skills, "
+                  "trust the compacted summary as skill text, or mark a gate PASS "
+                  "merely because context was restored. If a selected skill or routing "
+                  "record is missing, report BLOCKED instead of guessing.")
+        return {"hookSpecificOutput": {"hookEventName": "PostCompact", "additionalContext": context + reload}}
     # SessionEnd / StopFailure: persist only; do not override host lifecycle.
     return {}
 

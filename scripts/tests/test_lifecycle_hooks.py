@@ -130,6 +130,24 @@ class LifecycleHookTests(unittest.TestCase):
         self.assertEqual(data["decision"], "CONTINUE")
         self.assertEqual(data["ledger_sha256"], loop.digest(self.task / "loop-state.json"))
 
+    def test_postcompact_requires_selected_skill_reload_without_loading_all(self):
+        self.bind()
+        result = hook.hook(self.event("PostCompact"))
+        self.assertEqual(result["hookSpecificOutput"]["hookEventName"], "PostCompact")
+        message = result["hookSpecificOutput"]["additionalContext"]
+        for required in ("POST-COMPACTION SKILL RELOAD REQUIRED", "orchestrator-intake/SKILL.md",
+                         "workflow/SKILL-SELECTION.md", "dispatch-plan.json",
+                         "SKILL-REGISTRY.json", "ONLY those selected", "loop-state.json",
+                         "worker status", "BLOCKED"):
+            self.assertIn(required, message)
+        self.assertIn("Do not load all skills", message)
+        before = hook.hook(self.event("PreCompact"))
+        self.assertIsInstance(before, str)
+        self.assertNotIn("POST-COMPACTION SKILL RELOAD REQUIRED", before)
+
+    def test_unbound_postcompact_does_not_claim_another_tasks_skills(self):
+        self.assertEqual(hook.hook(self.event("PostCompact")), {})
+
     def test_invalid_ledger_does_not_become_pass(self):
         self.bind()
         (self.task / "loop-plan.json").write_text('{"nodes":[]}')

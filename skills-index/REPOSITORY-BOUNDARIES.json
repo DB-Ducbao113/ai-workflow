@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "external_workspaces": [
+    {
+      "path": "integrations/career-ops/workspace",
+      "reason": "Independent career-ops checkout; not an AI Workflow skill source."
+    }
+  ]
+}

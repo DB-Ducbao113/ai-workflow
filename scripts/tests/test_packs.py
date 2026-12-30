@@ -23,7 +23,7 @@ SPEC.loader.exec_module(packs)
 class PackInstallTests(unittest.TestCase):
     def expected_skill_count(self, *names):
         catalog = json.loads(packs.CATALOG.read_text())
-        base = len(json.loads((SOURCE / "skills-index/SKILL-REGISTRY.json").read_text())["skills"])
+        base = 19  # Ten core roles plus nine Spec Kit tools in the isolated fixture.
         return base + sum(len(next(p["skills"] for p in catalog["packs"] if p["name"] == name)) for name in names)
 
     def setUp(self):
@@ -42,6 +42,18 @@ class PackInstallTests(unittest.TestCase):
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(SOURCE / path, target)
+        # This fixture copies only core roles and tools, even on expanded checkouts.
+        registry = self.root / "skills-index/SKILL-REGISTRY.json"
+        data = json.loads(registry.read_text())
+        data["skills"] = [s for s in data["skills"] if s["kind"] != "specialist"]
+        self.assertEqual(len(data["skills"]), 19)
+        registry.write_text(json.dumps(data))
+        marketplace = self.root / ".claude-plugin/marketplace.json"
+        plugins = json.loads(marketplace.read_text())
+        paths = plugins["plugins"][0]["skills"]
+        paths[:] = [p for p in paths if not p.startswith("./skills-it/skills/")]
+        self.assertEqual(len(paths), 19)
+        marketplace.write_text(json.dumps(plugins))
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         # Git 2.56+ can start asynchronous auto-maintenance during fixture
         # fetches; it can race TemporaryDirectory cleanup on fast CI workers.

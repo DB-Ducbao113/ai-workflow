@@ -37,8 +37,16 @@ class SkillSelectionTests(unittest.TestCase):
         self.orchestrator = (ROOT / "skills/orchestrator-intake/SKILL.md").read_text()
 
     def test_catalog_covers_every_registered_skill(self):
+        self.assertIn("../packs/CATALOG.json", self.catalog)
+        packs = json.loads((ROOT / "packs/CATALOG.json").read_text())["packs"]
+        candidates = [name for pack in packs
+                      for name in pack["skills"] + pack.get("local_only", [])]
+        self.assertEqual(len(candidates), len(set(candidates)))
         for skill in self.registry["skills"]:
-            self.assertIn(f"`{skill['id']}`", self.catalog, msg=skill["id"])
+            if skill["kind"] == "specialist":
+                self.assertIn(skill["id"], candidates)
+            else:
+                self.assertIn(f"`{skill['id']}`", self.catalog, msg=skill["id"])
 
     def test_catalog_covers_host_tool_skills(self):
         for name in HOST_TOOLS:

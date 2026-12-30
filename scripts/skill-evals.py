@@ -17,6 +17,9 @@ from uuid import uuid4
 
 
 SCHEMA = 1
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "skills-index/SKILL-REGISTRY.json"
+SUPPLEMENT = ROOT / "evals/registered.json"
 
 
 def require(condition, message):
@@ -49,8 +52,23 @@ def save(path, data):
         stream.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def source_snapshot(skill, fixture_paths):
-    paths = {"SKILL.md", "evals/evals.json", *fixture_paths}
+def registered_skills():
+    entries = load(REGISTRY)["skills"]
+    paths = []
+    for entry in entries:
+        relative = Path(entry["path"])
+        require(not relative.is_absolute() and ".." not in relative.parts
+                and relative.name == "SKILL.md" and relative.parent.name == entry["id"],
+                "Invalid registered skill path")
+        paths.append(ROOT / relative.parent)
+    require(paths and len(set(paths)) == len(paths), "Empty or duplicate skill registry")
+    return paths
+
+
+def source_snapshot(skill, fixture_paths, embedded=True):
+    paths = {"SKILL.md", *fixture_paths}
+    if embedded:
+        paths.add("evals/evals.json")
     for folder in ("references", "scripts"):
         base = skill / folder
         if base.exists():
@@ -67,9 +85,18 @@ def source_snapshot(skill, fixture_paths):
 def collect(skill):
     skill = Path(skill).absolute()
     require(not any(p.is_symlink() for p in (skill, *skill.parents)), "Symlink skill forbidden")
-    data = load(skill / "evals/evals.json")
+    local = skill / "evals/evals.json"
+    embedded = local.exists() or local.is_symlink()
+    if embedded:
+        data = load(local)
+    else:
+        require(skill in registered_skills(), f"No local evaluations for {skill}")
+        cases = load(SUPPLEMENT).get(skill.name)
+        require(cases, f"Missing evaluations for registered skill: {skill.name}")
+        data = {"skill_name": skill.name, "evals": cases}
     name = data.get("skill_name")
     require(isinstance(name, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name), "Invalid skill name")
+    require(name == skill.name, "Skill directory and evaluation identity differ")
     cases = data.get("evals")
     require(isinstance(cases, list) and cases, "No evaluation cases")
     seen = set()
@@ -87,11 +114,21 @@ def collect(skill):
         for file in files:
             digest(safe_path(skill, file))
             fixtures.add(file)
-    return skill, name, cases, source_snapshot(skill, fixtures)
+    snapshot = source_snapshot(skill, fixtures, embedded)
+    if not embedded:
+        snapshot["@registered"] = hashlib.sha256(
+            json.dumps(cases, sort_keys=True).encode("utf-8")).hexdigest()
+    return skill, name, cases, snapshot
 
 
-def prepare(skills, output, selected):
+def prepare(skills, output, selected, *, registered=False):
+    if registered:
+        skills = registered_skills()
     records = [collect(skill) for skill in skills]
+    if registered:
+        for _, name, cases, _ in records:
+            prompts = {" ".join(c["prompt"].split()).casefold() for c in cases}
+            require(len(prompts) >= 2, f"Need two distinct prompts for {name}")
     names = [r[1] for r in records]
     require(len(names) == len(set(names)), "Duplicate skill selection")
     available = {f"{name}/{case['id']}" for _, name, cases, _ in records for case in cases}
@@ -110,6 +147,8 @@ def prepare(skills, output, selected):
     require(not resolved.is_symlink(), "Symlink output forbidden")
     output = resolved
     plan = {"schema_version": SCHEMA, "run_id": uuid4().hex, "sources": [], "cases": []}
+    if registered:
+        plan["registry_selection"] = sorted(set(selected))
     inputs = []
     for skill, name, cases, snapshot in records:
         plan["sources"].append({"skill": name, "path": str(skill), "sha256": snapshot})
@@ -162,6 +201,14 @@ def validate_plan(run, plan):
         require(digest(input_path) == case["input_sha256"], "Evaluation input changed")
         data = load(input_path)
         require(data["key"] == key and data["prompt"] == original["prompt"] and data["files"] == original.get("files", []) and data["skill_dir"] == str(Path(next(s["path"] for s in plan["sources"] if s["skill"] == name)).absolute()), "Input/source mismatch")
+    if "registry_selection" in plan:
+        selected = plan["registry_selection"]
+        require(isinstance(selected, list) and all(isinstance(k, str) for k in selected),
+                "Malformed registry selection")
+        paths = {str(p) for p in registered_skills()}
+        require(paths == {s["path"] for s in plan["sources"]}, "Registry sources changed")
+        expected = set(selected) or {key for group in current.values() for key in group}
+        require(seen == expected, "Incomplete registered case coverage")
     return stale
 
 
@@ -204,7 +251,12 @@ def report(run_dir, review_path):
             status = "FAIL" if any(c["status"] == "FAIL" for c in checks) else "NOT_RUN" if any(c["status"] == "NOT_RUN" for c in checks) else "PASS"
             results.append({"key": case["key"], "status": status, "criteria": len(checks)})
         status = "FAIL" if any(c["status"] == "FAIL" for c in results) else "NOT_RUN" if any(c["status"] == "NOT_RUN" for c in results) else "PASS"
-        return {"status": status, "run_id": plan["run_id"], "cases": results, "limits": "Supplied review evidence checked; identity/execution authenticity and semantic judgment require independent observation. Not product runtime or user acceptance."}
+        summary = {}
+        for case in results:
+            name = case["key"].split("/", 1)[0]
+            counts = summary.setdefault(name, {"PASS": 0, "FAIL": 0, "NOT_RUN": 0})
+            counts[case["status"]] += 1
+        return {"status": status, "run_id": plan["run_id"], "skills": summary, "cases": results, "limits": "Supplied review evidence checked; identity/execution authenticity and semantic judgment require independent observation. Not product runtime or user acceptance."}
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         return {"status": "INVALID", "details": [str(error)]}
 
@@ -213,7 +265,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     prep = sub.add_parser("prepare")
-    prep.add_argument("--skill", type=Path, action="append", required=True)
+    selection = prep.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--skill", type=Path, action="append")
+    selection.add_argument("--registered", action="store_true",
+                           help="Prepare every skill in this checkout's registry")
     prep.add_argument("--case", action="append", default=[])
     prep.add_argument("--output", type=Path, required=True)
     check = sub.add_parser("report")
@@ -222,7 +277,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.action == "prepare":
-            plan = prepare(args.skill, args.output, args.case)
+            plan = prepare(args.skill, args.output, args.case, registered=args.registered)
             print(json.dumps({"status": "PREPARED_NOT_RUN", "run_id": plan["run_id"], "cases": len(plan["cases"])}, indent=2))
             return 0
         result = report(args.run, args.reviews)

@@ -64,6 +64,31 @@ jobs:
         run: |
           node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" guide "API gateway and database architecture" --json > "$RUNNER_TEMP/archify-guide.json"
           node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" validate architecture "$RUNNER_TEMP/archify-src/archify/examples/web-app.architecture.json" --quality showcase --json > "$RUNNER_TEMP/archify-validate.json"
+  source-tooling-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install offline toolchain dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender
+          npm ci --prefix tooling/gltf-validator --ignore-scripts
+          python -m pip install -r tooling/document-conversion/requirements.txt
+      - name: Reject malformed GLB fixtures
+        run: python scripts/test-glb-asset-qa.py
+      - name: Export a real Blender source and validate exact GLB output
+        run: python scripts/test-blender-glb-pipeline.py
+      - name: Verify animated skin deformation and corrupt-file rejection
+        run: python scripts/test-khronos-rigged-glb.py
+      - name: Convert a real document without changing source or edited output
+        run: python scripts/test-document-conversion.py
   scrolltide-browser-smoke:
     if: github.event_name == 'workflow_dispatch' && (inputs.smoke == 'scrolltide' || inputs.smoke == 'all')
     # The pinned Playwright release supports Ubuntu 24.04; latest can be 26.04.

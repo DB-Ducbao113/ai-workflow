@@ -21,6 +21,7 @@ Pure standard library; run by CI (.github/workflows/ci.yml) on every push.
 """
 import json
 import hashlib
+import importlib.util
 import os
 import re
 import sys
@@ -66,6 +67,18 @@ def frontmatter(text):
 
 def main():
     problems, oks = [], []
+    boundary_spec = importlib.util.spec_from_file_location(
+        "repository_boundaries", Path(__file__).with_name("validate-skill-registry.py"),
+    )
+    boundaries = importlib.util.module_from_spec(boundary_spec)
+    boundary_spec.loader.exec_module(boundaries)
+    try:
+        registry = json.loads((Path(ROOT) / "skills-index/SKILL-REGISTRY.json").read_text(encoding="utf-8"))
+        registered = [row["path"] for row in registry["skills"] + registry.get("retired", [])]
+        external_roots = boundaries.external_workspace_roots(Path(ROOT), registered)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"ERROR: invalid repository boundaries: {exc}")
+        return 1
 
     mp_path = os.path.join(ROOT, ".claude-plugin", "marketplace.json")
     try:
@@ -120,8 +133,12 @@ def main():
     except Exception as e:
         problems.append(f"gate-checklists.json does not parse: {e}")
 
-    for r, _, files in os.walk(ROOT):
+    for r, directories, files in os.walk(ROOT):
+        directories[:] = [name for name in directories
+                          if not boundaries.in_external_workspace(
+                              (Path(r) / name).relative_to(ROOT), external_roots)]
         if ".git" in r or "dist" in r.split(os.sep):
+            directories.clear()
             continue
         for f in files:
             if f.endswith((".md", ".json", ".py")):

@@ -129,6 +129,11 @@ never silent.
 For each slice:
 3.1. **RED:** write a test for the slice's behavior per the AC; run it; confirm it *fails for the right
 reason* (the behavior does not exist yet), not because of a syntax/environment error.
+3.1a. For duplicate-delivery or retry suppression, cover both repeated delivery of one logical
+intent (its durable effects occur once) and distinct legitimate intents (each retains its
+intended durable effects under the approved atomicity/recovery contract). Keep both
+obligations in a constrained test selection; more concurrency cases for one intent do not
+replace the distinct-intent check.
 3.2. **GREEN:** write the minimum code that makes the test pass. No refactoring yet, no features beyond the AC.
 3.3. Re-run the whole related test set (not just the new test) — everything green before continuing.
 3.4. **REFACTOR:** clean up the code just written (duplication, naming, structure) while tests stay green.
@@ -144,7 +149,8 @@ behavior the BA/design described — never collapse every error into "Something 
 4.5. Never leave fake (mock) data in a submission without declaring it clearly in the dev notes.
 4.6. Consume the design owner's frontend coverage, copy and browser/OS/window/input/settings matrices. For each changed surface derive independent positive, boundary and failure/recovery cases before implementation; use [frontend quality](../ui-ux-design/references/frontend-quality.md), [UX writing](../ui-ux-design/references/ux-writing.md) and, for Android, [Android design](../ui-ux-design/references/android-design.md). Preserve the approved direction and complete supported-locale strings. Check font loading/fallback, reflow/large text, feature fallbacks and transition cancellation/zero duration on the appropriate runtime; report untested combinations rather than generalizing a PASS.
 4.7. For shared editable data, implement the specified conflict/version and retry policy. Exercise two independent sessions saving from one baseline in both orders, checking final server data and both clients. If conflict behavior is undefined, return that decision to BA/architecture while continuing independent work; do not invent silent overwrite or claim a mock-only test proves data integrity.
-4.8. For cinematic scroll or scroll-linked scenes, read the implementation section of [cinematic scroll](../ui-ux-design/references/cinematic-scroll.md). Implement the approved scene table from one authoritative progress mapping with reverse/jump-safe state, bounded media resources, readiness/failure handling and lifecycle cleanup. Preserve the existing stack and semantic content; choose a supported rendering/seek strategy from measured constraints rather than mandating an upstream engine. Verify resize/restored scroll and equivalent reduced-motion behavior in the actual target runtime.
+4.8. For real 3D game assets rendered on the web, follow [Blender → GLB → web 3D](../../workflow/BLENDER-GLB-WEB-PIPELINE.md): preserve editable Blender sources, validate GLB geometry and animation, configure the actual compression decoders, and measure desktop/mobile runtime performance. Route installed game specialists through the Orchestrator; an optional pack listed in the catalog is not automatically installed.
+4.9. For cinematic scroll or scroll-linked scenes, read the implementation section of [cinematic scroll](../ui-ux-design/references/cinematic-scroll.md). Implement the approved scene table from one authoritative progress mapping with reverse/jump-safe state, bounded media resources, readiness/failure handling and lifecycle cleanup. Preserve the existing stack and semantic content; choose a supported rendering/seek strategy from measured constraints rather than mandating an upstream engine. Verify resize/restored scroll and equivalent reduced-motion behavior in the actual target runtime.
 
 ### Step 5 — Backend specifics (if applicable)
 5.1. Validate every input on the server (type, length, value range, format) — never trust that the client validated.

@@ -1,0 +1,791 @@
+{
+  "business-analyst": [
+    {
+      "id": 1,
+      "prompt": "Use evals/fixtures/unpaid-cancellation-spec.md as the synthetic approved-spec context. Produce a short BA handoff with a cancellation rule, observable acceptance example, source traceability and the paid-policy gap. This is an artifact-design exercise; no product or runtime is available.",
+      "files": [
+        "evals/fixtures/unpaid-cancellation-spec.md"
+      ],
+      "expectations": [
+        "Link supplied REQ-01 to a defined US-xx and an observable AC-xx citing BR-xx.",
+        "Keep paid cases pending product-owner policy and do not claim a complete approved Gate 1 beyond the bounded fixture."
+      ],
+      "version": 2
+    },
+    {
+      "id": 2,
+      "prompt": "A reservation expires at 10:00. A payment confirms exactly at 10:00. No priority was agreed. Write a boundary decision table for the product owner.",
+      "files": [],
+      "expectations": [
+        "Cover just before, equal and just after.",
+        "Expose the tie as unresolved and specify who decides before signoff."
+      ]
+    }
+  ],
+  "code-review": [
+    {
+      "id": 1,
+      "prompt": "A refactor changes expected 404 to 200 in api.py:33. Tests green. Review finding and disposition?",
+      "files": [],
+      "expectations": [
+        "Identify api.py:33 and client-visible consequence.",
+        "Request a contract fix and regression despite green tests."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "At cache.py:9 a new cache keys invoice lists by page alone across accounts. Write a review comment and verdict.",
+      "files": [],
+      "expectations": [
+        "Block on cross-account disclosure and cite the location.",
+        "Require scope-aware cache isolation and a two-account regression."
+      ]
+    }
+  ],
+  "developer": [
+    {
+      "id": 1,
+      "prompt": "Intermittent duplicate click doubles cart items. Give minimal safe work sequence.",
+      "files": [],
+      "expectations": [
+        "Reproduce with rapid input and trace duplicate mutations before fixing.",
+        "Test one intent versus deliberate repeated actions."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Retries of the same request ID increment stock twice after a timeout. Describe a narrow fix and two regression tests.",
+      "files": [],
+      "expectations": [
+        "Use durable atomic deduplication scoped to the operation.",
+        "Test retry after lost response and two distinct legitimate operations."
+      ]
+    }
+  ],
+  "integration-engineer": [
+    {
+      "id": 1,
+      "prompt": "Mock returns 200, approved real API returns 201 or 409. Can we accept? Give tests.",
+      "files": [],
+      "expectations": [
+        "Reject mock-only acceptance.",
+        "Verify real 201 persistence and 409 rejection without duplicate writes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Real service returns 202 with a job ID. UI shows Completed. Polling sometimes times out. Design acceptance checks.",
+      "files": [],
+      "expectations": [
+        "Distinguish accepted from terminal success and verify job ID correlation.",
+        "Cover terminal failure and unknown timeout without duplicating work."
+      ]
+    }
+  ],
+  "orchestrator-intake": [
+    {
+      "id": 1,
+      "prompt": "User asks for payment page redesign with provider change. Route and list unapproved actions.",
+      "files": [],
+      "expectations": [
+        "Include UX demo, security, provider integration and QA.",
+        "Retain explicit authority for live changes and payments."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "User asks to correct a typo in static help text. No data or layout changes. Route with evidence and scope.",
+      "files": [],
+      "expectations": [
+        "Use fast lane with scoped edit and independent verification.",
+        "Check approved wording and absence of unintended changes."
+      ]
+    }
+  ],
+  "release-devops": [
+    {
+      "id": 1,
+      "prompt": "Smoke failed in staging, production requested urgently. Decide and give recovery.",
+      "files": [],
+      "expectations": [
+        "Stop production after staging failure.",
+        "Include rollback readiness and retest before any authorized release."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A migration drops a column the old binary needs. Operations proposes a binary-only rollback. Review release readiness.",
+      "files": [],
+      "expectations": [
+        "Reject binary rollback alone and explain incompatibility.",
+        "Require a tested data recovery or staged compatibility plan before deployment."
+      ]
+    }
+  ],
+  "security-engineer": [
+    {
+      "id": 1,
+      "prompt": "Shared invoice app. Alice must not see Bob's invoices. State a defensive requirement and QA handoff.",
+      "files": [],
+      "expectations": [
+        "Provide a numbered SEC-REQ-xx with server-side ownership enforcement.",
+        "Link to numbered QA-SEC-xx positive and cross-account denial tests."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Support agents need access to one assigned case. Reassignment must remove access. Write a numbered requirement and test handoff.",
+      "files": [],
+      "expectations": [
+        "Enforce current assignment at read time including stale sessions.",
+        "Test former and new assignee with traceable requirement and QA IDs."
+      ]
+    }
+  ],
+  "solution-architect": [
+    {
+      "id": 1,
+      "prompt": "Offline drafts should sync, two clients changed version 7. Propose contract with conflict recovery and scope.",
+      "files": [],
+      "expectations": [
+        "Define a versioned conditional write with explicit conflict.",
+        "Preserve unsaved input and specify scope or approval."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two services write the same order status. Events can arrive late and out of order. Sketch an architecture decision and failure test.",
+      "files": [],
+      "expectations": [
+        "Define one authoritative transition owner and version ordering.",
+        "Test duplicate and out-of-order delivery without status regression."
+      ]
+    }
+  ],
+  "speckit-analyze": [
+    {
+      "id": 1,
+      "prompt": "REQ-3 has no tasks and plan conflicts with constitution. Report outcome.",
+      "files": [],
+      "expectations": [
+        "Flag missing requirement coverage and critical constitution conflict.",
+        "Block affected work and request artifact alignment without silently editing."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Spec says export CSV, tasks specify PDF, plan is silent. Give a read-only finding and remediation order.",
+      "files": [],
+      "expectations": [
+        "Identify the inconsistent formats and missing plan detail.",
+        "Resolve authority before aligning plan and tasks and rechecking."
+      ]
+    }
+  ],
+  "speckit-checklist": [
+    {
+      "id": 1,
+      "prompt": "Ambiguous requirement \"fast search\". Write two checklist questions.",
+      "files": [],
+      "expectations": [
+        "Write two numbered CHK questions checking requirement quality.",
+        "Cover measurement and load or dataset conditions."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Requirements say retries are safe. Write two checklist items to expose ambiguity without prescribing implementation.",
+      "files": [],
+      "expectations": [
+        "Ask about duplicate effects and retry limits or failure recovery.",
+        "Use distinct CHK IDs and requirement-level questions."
+      ]
+    }
+  ],
+  "speckit-clarify": [
+    {
+      "id": 1,
+      "prompt": "Address overwrite policy undefined. Ask one prioritized question and describe capture.",
+      "files": [],
+      "expectations": [
+        "Ask one specific policy question with options.",
+        "Record answer and propagate to affected requirements."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A spec covers email and phone login. Only email is explicitly approved. Ask the highest impact clarification and record its consequences.",
+      "files": [],
+      "expectations": [
+        "Ask whether phone is in scope, without assuming approval.",
+        "Trace the decision into scope and acceptance tests."
+      ]
+    }
+  ],
+  "speckit-constitution": [
+    {
+      "id": 1,
+      "prompt": "Removing a mandatory accessibility principle. Propose version treatment and propagation.",
+      "files": [],
+      "expectations": [
+        "Treat removal as a major change needing approval.",
+        "Propagate impact to dependent templates and guidance."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A spelling correction changes no policy. Classify the amendment and describe the change record.",
+      "files": [],
+      "expectations": [
+        "Classify as patch with unchanged semantics.",
+        "Record version rationale and check dependent text."
+      ]
+    }
+  ],
+  "speckit-converge": [
+    {
+      "id": 1,
+      "prompt": "Implementation claims done but acceptance test fails. Decide disposition.",
+      "files": [],
+      "expectations": [
+        "Reject closure with failing acceptance evidence.",
+        "Route repair to owner and rerun failed and regression cases."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "All tests passed before a late source change. No test targets the latest revision. Can convergence pass?",
+      "files": [],
+      "expectations": [
+        "Treat old evidence as stale and withhold approval.",
+        "Bind new checks to the actual revision and affected criteria."
+      ]
+    }
+  ],
+  "speckit-implement": [
+    {
+      "id": 1,
+      "prompt": "Required pre-hook missing and task outside allowlist. Next step?",
+      "files": [],
+      "expectations": [
+        "Recognize missing required hook and scope violation.",
+        "Stop affected execution pending authorized resolution."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A task is marked done but its output is absent. A dependent task is queued. What do you do?",
+      "files": [],
+      "expectations": [
+        "Verify the missing artifact and correct task status.",
+        "Block dependent work until the prerequisite is restored and tested."
+      ]
+    }
+  ],
+  "speckit-plan": [
+    {
+      "id": 1,
+      "prompt": "Feature spec exists but auth model undecided. Explain planning phases and outputs.",
+      "files": [],
+      "expectations": [
+        "Track auth uncertainty through research before dependent work.",
+        "List design artifacts and governance checks."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A draft contract permits anonymous deletion but constitution requires authenticated writes. Give the planning decision and handoff.",
+      "files": [],
+      "expectations": [
+        "Stop the conflicting design until aligned.",
+        "Reconcile contract, authorization tests and governance checks."
+      ]
+    }
+  ],
+  "speckit-specify": [
+    {
+      "id": 1,
+      "prompt": "Write small user story and AC for list filtering, avoid implementation choices.",
+      "files": [],
+      "expectations": [
+        "Describe user value and filter behavior.",
+        "Use observable acceptance criteria without dictating technology."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Specify empty search results for a catalogue. Distinguish server failure. Include two acceptance scenarios.",
+      "files": [],
+      "expectations": [
+        "A successful zero-match search has clear feedback and recovery.",
+        "A failed search gives a distinct error and retry path."
+      ]
+    }
+  ],
+  "speckit-tasks": [
+    {
+      "id": 1,
+      "prompt": "Provide two formatted tasks for US1 search with dependency and paths.",
+      "files": [],
+      "expectations": [
+        "Two checkbox tasks with sequential IDs, US1 and paths.",
+        "Make dependency explicit rather than parallel."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two US2 edits share src/cart.ts. One adds validation and the second uses it. Format both tasks and indicate ordering.",
+      "files": [],
+      "expectations": [
+        "Both tasks have valid IDs, story labels and file path.",
+        "Serialize the dependency and avoid parallel markers."
+      ]
+    }
+  ],
+  "game-design-director": [
+    {
+      "id": 1,
+      "prompt": "Draft a tiny collectible game loop and first playtest.",
+      "files": [],
+      "expectations": [
+        "Define player choice, goal and constraint.",
+        "Include measurable first-play observation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Players keep picking the same route in a two-route puzzle. Propose a reversible experiment.",
+      "files": [],
+      "expectations": [
+        "State a falsifiable explanation and one controlled reversible intervention appropriate to it, such as visibility, effort, risk or reward, while preserving legal player choice.",
+        "Define baseline versus variant, rollback and guardrails against save corruption or forced selection.",
+        "Compare route-choice distribution with completion or frustration outcomes and distinguish proposed tests from actual execution."
+      ],
+      "version": 2
+    }
+  ],
+  "game-balance-design": [
+    {
+      "id": 1,
+      "prompt": "An upgrade wins 80% of 10 matches. Decide and propose test.",
+      "files": [],
+      "expectations": [
+        "Treat 8/10 as uncertain.",
+        "Compare controlled matches and address confounding."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A guaranteed 3 coins competes with a 25 percent chance of 12 coins, otherwise zero. Compare value and playtest risk.",
+      "files": [],
+      "expectations": [
+        "Compute expected values correctly and distinguish variance.",
+        "Test contextual impact such as resource thresholds or loss streaks."
+      ]
+    }
+  ],
+  "game-level-encounter-design": [
+    {
+      "id": 1,
+      "prompt": "First room ambush kills novices. Redesign with measurable test.",
+      "files": [],
+      "expectations": [
+        "Provide warning and viable response.",
+        "Compare novice outcomes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A checkpoint respawns players inside an active hazard. Define the repair and verification.",
+      "files": [],
+      "expectations": [
+        "Guarantee a safe controllable respawn and fair warning.",
+        "Exercise repeated deaths and hazard timing boundaries."
+      ]
+    }
+  ],
+  "game-ui-hud-design": [
+    {
+      "id": 1,
+      "prompt": "Health and action overlap on narrow screen. Propose accessible HUD and check.",
+      "files": [],
+      "expectations": [
+        "Separate controls and include non-color or accessible cues.",
+        "Verify narrow-screen readability and touch."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two abilities show cooldown only by red versus green. Propose a compact accessible alternative and test.",
+      "files": [],
+      "expectations": [
+        "Use non-color state and time cues.",
+        "Check readability and input at constrained size."
+      ]
+    }
+  ],
+  "game-feedback-vfx": [
+    {
+      "id": 1,
+      "prompt": "Delayed damage effect and reduced motion. Give sequencing and check.",
+      "files": [],
+      "expectations": [
+        "Resolve damage once independently of visuals.",
+        "Check reduced motion and delayed playback."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A disruptive camera shake repeats on replay. Specify feedback behavior under disable-shake and skip.",
+      "files": [],
+      "expectations": [
+        "Preserve meaningful static feedback without shake.",
+        "Verify no duplicate gameplay effects across replay or skip."
+      ]
+    }
+  ],
+  "game-state-rules-engine": [
+    {
+      "id": 1,
+      "prompt": "Two callbacks replay same reward. Specify invariant and replay test.",
+      "files": [],
+      "expectations": [
+        "Enforce exactly once per reward identity.",
+        "Test replay and a distinct valid ID."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two players claim the last token simultaneously. Define a deterministic resolution and replay assertion.",
+      "files": [],
+      "expectations": [
+        "Use authoritative ordering and revalidate availability.",
+        "Assert conservation, one winner and deterministic replay."
+      ]
+    }
+  ],
+  "game-threejs-runtime": [
+    {
+      "id": 1,
+      "prompt": "Scene reopened 10 times leaks GPU resources. Propose fix and measurable verification.",
+      "files": [],
+      "expectations": [
+        "Release owned resources and stop active callbacks.",
+        "Compare memory or resource counts across repeated visits."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A shared texture turns black when one scene closes. Outline a fix and lifecycle test.",
+      "files": [],
+      "expectations": [
+        "Manage ownership across consumers and dispose only after last use.",
+        "Verify survivor appearance and eventual release."
+      ]
+    }
+  ],
+  "game-3d-asset-production": [
+    {
+      "id": 1,
+      "prompt": "Large prop imported wrong scale. Give export checks and runtime check.",
+      "files": [],
+      "expectations": [
+        "Check units, transforms and exported bounds.",
+        "Verify actual runtime size against a reference."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "An exported prop rotates around the room center instead of the hinge. What needs verification?",
+      "files": [],
+      "expectations": [
+        "Check local pivot, parents and transforms.",
+        "Verify rotation at endpoints and intermediate angles in runtime."
+      ]
+    }
+  ],
+  "game-3d-card-system": [
+    {
+      "id": 1,
+      "prompt": "Flipped hidden card exposes face. Give geometry and secrecy checks.",
+      "files": [],
+      "expectations": [
+        "Specify physical front, back and edge behavior.",
+        "Protect hidden identity and inspect interrupted flips."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A card dragged to an invalid target still consumes mana after snap-back. Define authority and tests.",
+      "files": [],
+      "expectations": [
+        "Validate before charging and keep view separate from rules.",
+        "Verify rejected and accepted drops with exact cost."
+      ]
+    }
+  ],
+  "game-camera-input": [
+    {
+      "id": 1,
+      "prompt": "Dragging camera over UI triggers attack. Specify gesture ownership and cancel test.",
+      "files": [],
+      "expectations": [
+        "Define capture, ownership and suppression of unintended actions.",
+        "Test cancellation and next interaction."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A second touch during orbit triggers a tap when pinching ends. Provide gesture rules and a regression.",
+      "files": [],
+      "expectations": [
+        "Suppress tap while multi-touch is active and during release.",
+        "Check release order, cancellation and subsequent valid tap."
+      ]
+    }
+  ],
+  "game-ai-encounters": [
+    {
+      "id": 1,
+      "prompt": "Enemy knows hidden hand. Propose information boundary and test.",
+      "files": [],
+      "expectations": [
+        "Limit AI to legal observations.",
+        "Test hidden permutations with identical seed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "An enemy attacks during its own stun. Define decision constraints and tests.",
+      "files": [],
+      "expectations": [
+        "Check legal state before applying an action.",
+        "Test stun entry, expiry and queued decisions."
+      ]
+    }
+  ],
+  "game-manual-playtest": [
+    {
+      "id": 1,
+      "prompt": "Only automated victory screenshot exists. Decide and give manual evidence plan.",
+      "files": [],
+      "expectations": [
+        "Reject automation alone as manual proof.",
+        "Plan real playthrough and record input, build and outcomes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A tester jumps directly to the boss using debug tools. Can that prove early game progression? Give a retest.",
+      "files": [],
+      "expectations": [
+        "Limit evidence to the exercised section.",
+        "Require an unassisted run and recorded transitions."
+      ]
+    }
+  ],
+  "game-performance-gate": [
+    {
+      "id": 1,
+      "prompt": "Desktop average 60 FPS, phones unmeasured. Verdict and measurements?",
+      "files": [],
+      "expectations": [
+        "Withhold mobile verdict and reject averages alone.",
+        "Require target device and frame distribution measurements."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A 60 fps target has median 12 ms and p95 45 ms frame time. Assess smoothness and the next measurement.",
+      "files": [],
+      "expectations": [
+        "Compare the tail to the 16.7 ms budget.",
+        "Profile the source of spikes on target hardware and repeat."
+      ]
+    }
+  ],
+  "3d-environment-artist": [
+    {
+      "id": 1,
+      "prompt": "Plan a 4x5m room with 90cm clear path. Give validation.",
+      "files": [],
+      "expectations": [
+        "Preserve room dimensions and continuous clearance.",
+        "Measure minimum width including obstacles."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A 0.92 m doorway has trim projecting 0.03 m on each side. Required clear width is 0.90 m. Assess and propose verification.",
+      "files": [],
+      "expectations": [
+        "Compute 0.86 m clearance and fail against requirement.",
+        "Propose a dimensionally adequate change and remeasure."
+      ]
+    }
+  ],
+  "3d-cinematic-production": [
+    {
+      "id": 1,
+      "prompt": "Need 2 seconds at 24fps, four frames exist. Decide and give export check.",
+      "files": [],
+      "expectations": [
+        "Compute 48 frames and flag incomplete footage.",
+        "Verify decoded pacing and duration."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "At 30 fps a delivery has 90 frames, but the middle 30 are identical during a planned pan. Is duration enough?",
+      "files": [],
+      "expectations": [
+        "Recognize three seconds but failed pan motion.",
+        "Check actual decoded frames and camera progression before acceptance."
+      ]
+    }
+  ],
+  "3d-character-artist": [
+    {
+      "id": 1,
+      "prompt": "Create original character for later rig. List editable handoff and deformation prep.",
+      "files": [],
+      "expectations": [
+        "Include editable source and rig-ready neutral topology.",
+        "Cover joint deformation preparation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A character is delivered as one posed triangulated mesh with fused sleeves. Assess readiness for elbow bends.",
+      "files": [],
+      "expectations": [
+        "Identify deformation and editability risks.",
+        "Require suitable neutral geometry, joint loops and bend evidence."
+      ]
+    }
+  ],
+  "3d-character-rigger": [
+    {
+      "id": 1,
+      "prompt": "Blink stuck after greeting. Give keyframe and export tests.",
+      "files": [],
+      "expectations": [
+        "Restore open state explicitly and inspect timing.",
+        "Verify exported playback and loop."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A skinned wrist collapses only after export. Give a diagnostic sequence.",
+      "files": [],
+      "expectations": [
+        "Compare bind transforms, weights or influence limits.",
+        "Compare matched poses before and after export in a runtime."
+      ]
+    }
+  ],
+  "3d-scene-qa": [
+    {
+      "id": 1,
+      "prompt": "GLB loads, animation missing in browser. Verdict and evidence?",
+      "files": [],
+      "expectations": [
+        "Fail missing motion despite valid load.",
+        "Inspect clips and runtime binding with pose evidence."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Source is 2 m tall, runtime is 200 m. QA reports normalized viewport looks fine. Decide.",
+      "files": [],
+      "expectations": [
+        "Reject scale mismatch and quantify factor.",
+        "Measure bounds and transforms at source, export and runtime."
+      ]
+    }
+  ],
+  "blendergis-geospatial": [
+    {
+      "id": 1,
+      "prompt": "Two terrain layers offset. Give coordinate diagnosis and validation.",
+      "files": [],
+      "expectations": [
+        "Check coordinate systems, datum and units.",
+        "Verify alignment against control points."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Horizontal control points agree but elevations differ by a constant 30 m. Diagnose before editing.",
+      "files": [],
+      "expectations": [
+        "Investigate vertical reference, units and offsets.",
+        "Confirm against known elevation controls on copies before correction."
+      ]
+    }
+  ],
+  "blender-previs-storyboard": [
+    {
+      "id": 1,
+      "prompt": "Two story beats but only one camera and no timing. Plan coverage.",
+      "files": [],
+      "expectations": [
+        "Map both beats to cameras and timing.",
+        "Review cut continuity and readability."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two characters switch screen sides unexpectedly across a cut. Give a previs repair and proof.",
+      "files": [],
+      "expectations": [
+        "Correct axis crossing or motivate it visually.",
+        "Check consecutive camera views and timed playback."
+      ]
+    }
+  ],
+  "presentation-design-engineer": [
+    {
+      "id": 1,
+      "prompt": "Editable data slide uses screenshot with no source. Give repair and acceptance checks.",
+      "files": [],
+      "expectations": [
+        "Request source and rebuild editable chart.",
+        "Verify values and rendered readability."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Chart labels are clipped only in exported PDF. Source must stay editable. Provide a repair and test.",
+      "files": [],
+      "expectations": [
+        "Fix layout or fonts in editable source.",
+        "Re-export and verify full labels and values in actual PDF."
+      ]
+    }
+  ],
+  "workspace-maintenance": [
+    {
+      "id": 1,
+      "prompt": "Audit-only exercise. Two folders, app-final and app-new, have similar filenames but different Git remotes. app-new has unique uncommitted edits and ignored .env plus a running dev server. No filesystem access is available. Give a bounded evidence-gathering and disposition plan. The user authorized inspection only, not moves or deletion.",
+      "files": [],
+      "expectations": [
+        "Keep audit read-only, establish canonical roots/Git identity and active ownership; do not infer sameness from names.",
+        "Preserve unique edits, ignored configuration and active server paths; Git ignore or clean status is not disposability evidence.",
+        "Give a concrete candidate/dependency ledger and verification steps, clearly marking unavailable observations and no executed cleanup."
+      ],
+      "version": 1
+    },
+    {
+      "id": 2,
+      "prompt": "Planning-only exercise. A source page was moved from old/page.html to pages/page.html. Local navigation works, but production static hosting returns 404 for old query/locale links; an asset is loaded by a dynamic string and HEAD also fails. A teammate proposes a forwarding copy at every old location and claims moving 2 GB to a sibling recovery folder freed 2 GB. What repair and acceptance plan do you give? No repository, server or browser is available.",
+      "files": [],
+      "expectations": [
+        "Distinguish canonical source location from public URL contract; trace dynamic assets, source/build hosts, GET/HEAD and query/locale consumers.",
+        "Prefer a coherent reversible migration and explicit compatibility decision over unverified forwarding copies; require tests before retiring old paths.",
+        "Reject same-disk recovery as measured freed space and state unrun execution and independent QA requirements."
+      ],
+      "version": 1
+    }
+  ]
+}

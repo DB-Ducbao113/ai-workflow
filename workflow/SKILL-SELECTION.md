@@ -12,6 +12,7 @@
 6. **Read only what the task needs.** Open the selected skill's `SKILL.md`, read the sections that apply, and open `references/` only when a decision needs the detail. Do not read a whole reference book "just in case".
 7. **Resolve IDs before loading.** Use `python3 scripts/validate-skill-registry.py --resolve <id> ...`; before dispatch use `--verify-dispatch-plan <path>`. Unknown, duplicated, or unregistered IDs are a routing defect, not a guess.
 8. **An unselected skill is not read, not summarized, and not a blocker.** If a gate is skipped, use the recorded substitution/applicability rule in `workflow/ROUTING-MATRIX.md`; never invent evidence for the skipped surface.
+9. **After compaction or an equivalent context reset:** reload `orchestrator-intake` and this policy from current files, recover the task's selected skill IDs from its routing/dispatch record, resolve them against the live registry, and re-read only those SKILL.md files before acting. Revalidate task/worker/source state; missing selection evidence is BLOCKED. Never indiscriminately reload the entire skill library.
 
 ## 2. Core 10 — the gates
 
@@ -59,6 +60,24 @@ Load the **stage tool**, never all nine. If the project already has Spec Kit art
 | `img2threejs` | Reconstructing an editable procedural 3D model/textured GLB from an image | Non-3D work, or an existing GLB that only needs a code fix |
 
 `orchestration` was removed as a duplicate: `orca-cli` and its version-matched guide own Orca CLI, worker dispatch, and supervision. Load `orca-cli`, not both.
+
+### 3.3 Installed specialists
+
+Use [the pack catalog](../packs/CATALOG.json) to identify candidate specialists.
+Only the `skills` array belongs to each pinned manifest. Entries under
+`local_only` (such as `presentation-design-engineer` and `workspace-maintenance`) are local additions,
+not distributed by the pack installer. For either source, verify registration
+and the local SKILL.md before routing. Keep the registered owner and gate.
+
+Registry discovery and repository language checks share the explicit external
+workspace declarations in `skills-index/REPOSITORY-BOUNDARIES.json`. Each names
+one `integrations/<id>/workspace`; registered paths cannot lie beneath or alias
+into it. Unknown skills elsewhere still fail. Git ignore and nested Git identity
+alone never exempt a source, including locally installed specialist skills.
+
+### Workspace maintenance specialist
+
+Load `workspace-maintenance` only for repository/folder audits, semantic consolidation of ambiguously named or overlapping directories, restructuring, deduplication or cleanup. Architect owns structural decisions, developer applies scoped changes, and QA independently verifies. This does not override `workflow/ARTIFACT-LIFECYCLE.md` or permit deletion of active/unaccepted tasks. Resolve it with `python3 scripts/validate-skill-registry.py --resolve workspace-maintenance`.
 
 ## 4. Quick load recipes
 

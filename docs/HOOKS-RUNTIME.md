@@ -119,7 +119,7 @@ failure, or a mistaken STOP from purging evidence while it is still needed.
 | `Stop` with `COMPLETE` | Confirm queue structurally complete | Allow stop; canonical final evidence is still required |
 | `Stop` with ledger error | Snapshot ERROR, never call it PASS | Block until resolved, subject to repetition guard |
 | `PreCompact` | Snapshot queue and checksum | Feed compact-safe resume instructions in Claude Code |
-| `PostCompact` | Refresh snapshot | Keep state current after context compaction |
+| `PostCompact` | Refresh snapshot and emit selective skill-reload directive | Re-read orchestrator, selection policy and only task-selected SKILL.md files from disk before resuming |
 | `SubagentStop` | Snapshot without accepting worker output | Ask prime to correlate worker receipt and verify deliverable |
 | `SessionEnd` | Snapshot current work state | No blocking, no background relaunch |
 | `StopFailure` (Claude Code only) | Snapshot failed turn | No retry or lifecycle override |

@@ -15,6 +15,9 @@
 
 ## Why AI Workflow?
 
+For the published document-conversion and Blender/GLB commands and their CI
+coverage, see [offline source tooling](docs/SOURCE-TOOLING.md).
+
 | **Capability** | **What it delivers** |
 | :--- | :--- |
 | **PLAN** | Turn a request into a traceable specification, choose owners and identify relevant specialists. |

@@ -75,7 +75,7 @@ class PinnedEccReferenceTests(unittest.TestCase):
         registry=json.loads((ROOT/"skills-index/SKILL-REGISTRY.json").read_text())
         # Only canonical core roles and Spec Kit tools live on the main
         # branch. Optional specialists remain in independently pinned packs.
-        self.assertEqual(len(registry["skills"]), 19)
+        self.assertEqual(sum(s["kind"] in {"core", "tool"} for s in registry["skills"]), 19)
         self.assertFalse(any(item["id"].lower() == "ecc" for item in registry["skills"]))
 
     def test_importer_help_and_tool_packaging_contract(self):

@@ -29,6 +29,17 @@ Immutable principles:
    an incomplete bug.
 6. **Honesty about what was not tested.** The report lists clearly what was not
    verified and why. An openly declared "not tested" is better than a fake "pass."
+7. **Guarded temporary visual evidence cleanup.** Screenshots and browser captures
+   are task-owned evidence under [the artifact lifecycle](../../workflow/ARTIFACT-LIFECYCLE.md).
+   Retain them while review, rework, independent verification or user acceptance
+   is pending, or any worker can still write. QA reports their count and retention
+   reason; a nonzero count alone does not fail QA before cleanup is eligible.
+   The Orchestrator cleans only after task-specific acceptance and quiescence
+   guards pass, including the King of Tokyo retirement
+   rule where applicable. Retain findings and test recipes; never
+   delete product artwork, textures, source references, user-provided images or
+   screenshots requested as permanent deliverables. Do not commit disposable
+   captures or delete evidence by extension.
 
 ## 2. When to Use / When NOT to Use
 
@@ -93,6 +104,16 @@ early, but the report must state clearly that the results are preliminary. If Se
 2.3. Test data must be concrete (actual values), never "enter valid data."
 2.4. Mark which test cases are mandatory security cases (from Gate 4) — this group
      is never cut when time runs short.
+2.5. For shared edits, deliver a concrete timeline: independent clients
+     (including the same account where supported) read
+     one version, then save in both orders. Also disconnect one client with an
+     unsaved or queued edit, save from the other, and reconnect the stale client;
+     distinguish this from reloading after both saves. Cover delayed/out-of-order
+     responses, retry after an uncertain outcome and duplicate submission as
+     applicable. Name the baseline data, request/version observations, final
+     authoritative data and both clients' feedback/retained drafts. Source the
+     expected conflict/retry behavior from approved AC and contracts; return an
+     undefined policy to BA/architecture while continuing independent checks.
 
 ### Step 3 — Prepare the environment and data
 3.1. Use the exact approved final artifact/build. If Integration is required, use its passed environment/build; if not, record the routed verification target and the reason Integration is not applicable.
@@ -147,6 +168,11 @@ early, but the report must state clearly that the results are preliminary. If Se
 8.2. Conclude PASS only when every condition in the Gate Checklist (Section 9)
      holds. A REWORK conclusion must state: which bugs block, and the conditions
      for re-verification.
+8.3. Inventory temporary visual evidence and report its count and retention reason.
+   Preserve it for independent review and task-specific user acceptance. Hand
+   eligible cleanup to the Orchestrator under the artifact lifecycle; verify and
+   report `TEMP_SCREENSHOTS_REMAINING=0` only after that guarded operation actually
+   completes. Keep QA acceptance and post-acceptance cleanup status distinct.
 
 ### Decision points & hard situations
 - **The AC and the product contradict each other and both sides insist:** the

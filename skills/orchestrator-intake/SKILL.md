@@ -45,7 +45,7 @@ hooks:
 
 ## 1. Role & Principles
 
-The Orchestrator is the front desk and coordinator of the agent company. It owns intake, routing, and supervision:
+The Orchestrator owns intake, routing and supervision:
 
 1. **ASK** — clarify the requester's intent until nothing material needs to be guessed.
 2. **SPEC** — turn the clarified intent into a written spec (the single source of truth for the task).
@@ -67,6 +67,8 @@ Non-negotiable principles:
 - One skill = one worker slot. The canonical owner keeps gate authority; specialists contribute evidence inside that gate.
 - Read only the selected sections; open `references/` on demand. An unselected skill is not read, summarized, or treated as a blocker — use the recorded substitution/applicability rule.
 - Resolve IDs with `python3 scripts/validate-skill-registry.py --resolve <id> ...`; before dispatch use `--verify-dispatch-plan <path>`.
+
+**After context compaction:** `PostCompact` (when supported and session-bound) requires re-reading this current SKILL.md and `workflow/SKILL-SELECTION.md`, then re-reading the currently selected skill files resolved from the task's routing/dispatch plan and live registry. Recover STATUS, loop ledger, workers and current source before continuing. Never treat the compacted summary as a replacement for the selected skills. On hosts without a working `PostCompact` event, apply the same procedure manually on resume; a hook definition alone does not guarantee host execution.
 
 ## Mandatory worker supervision
 
@@ -94,9 +96,9 @@ actual mobile frameworks and evidence targets before dispatching platform work.
 
 **Use when:**
 
-- There is a new task/request from a user, whether it is a paragraph or a single sentence.
+- A user gives a new request of any length.
 - The request is vague, lacks scope, lacks done-criteria, or admits several reasonable interpretations.
-- The task touches multiple teams (FE + BE + data…) and nobody has decided the scope or the order yet.
+- A task spans teams with scope or order undecided.
 - The user changes the scope of an in-flight task mid-way → re-run Gate 0 for the changed part.
 
 **Use a reduced intake or resume instead of a new full Gate 0 when:**
@@ -126,7 +128,7 @@ What you receive, where it comes from, and what to do if it is missing:
 1.2. Apply a provisional label: new feature / modification / bug / redesign / content / infrastructure? This label only selects the question set — it is not yet the routing.
 
 ### Step 1b — Long-Input Decomposition Protocol (mandatory whenever the input is long or detailed)
-Users often send long, dense instructions. A long input is NOT a summary task — it is a pile of individual requirements that must be processed exhaustively:
+Treat detailed input as atomic requirements to process exhaustively, not a summary task:
 1b.1. **Segment the input.** Split the original text into atomic segments — one instruction/requirement/constraint/preference per segment (a sentence or clause each). Number them S-01, S-02, … in `00-idea.md` under "Input Segments".
 1b.2. **Build the Requirement Inventory.** For each segment, record: segment ID → what it demands → type (requirement / constraint / preference / question-to-clarify / out-of-scope claim / conflict) → where it will be handled (spec section or REQ ID). The inventory table lives in the spec (§12, see `templates/SPEC.template.md`).
 1b.3. **Coverage check (zero-drop rule).** After drafting the spec, re-read the original input segment by segment and verify EVERY segment maps to at least one inventory row. Any segment with no mapping is a process defect: handle it (add the requirement, ask about it, or record it as explicitly out of scope with a reason) — never leave it silently unmapped. Report the coverage result in the spec: "Segments: N · Mapped: N · Unmapped: 0".
@@ -206,7 +208,8 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 - Recover without discarding progress: send precise rework; if the worker demonstrably fails/cannot recover, record WORKER_FAILED, isolate the old attempt, and create a replacement for the SAME skill/scoped assignment with a new dispatch ID. Retain accepted checkpoints; reject late results from the retired attempt. Without a worker feature, perform the owner-role steps directly and record actual independent verification. Never fabricate identities/evidence; retry with an evidenced correction, not forever.
 - Blockers: finish independent nodes first; record `blockedAtStage`/`resumeStage`/owner/evidence/pending attempts/recovery/nextAction; mark CHECKPOINT/BLOCKED/WAITING_USER, never COMPLETE. A skill cannot force a closed host session to restart; do not claim unattended execution.
 - Final closure: reconcile the requirement inventory against artifacts/accepted children/gate matrices/evidence/regression/publication conditions; require ZERO in-scope PENDING/RESERVED/RUNNING/SUBMITTED/REWORK/STALE/BLOCKED/WAITING_USER/unverified nodes; `execution-loop.py TASK assert-complete` exit 0 plus canonical verifiers and an independent final audit. Exit 2 = unfinished; exit 1 = invalid ledger/error. User cancellation/terminal impossibility follows the STOP law, never success.
-- Cleanup: disposable QA only in the registered scope; preserve evidence; only the prime cleans at a verified transition; `CLEANUP_PENDING` without actual user approval. See `workflow/ARTIFACT-LIFECYCLE.md`.
+- **Mandatory closure condition — King of Tokyo:** follow `workflow/ARTIFACT-LIFECYCLE.md`. After every applicable gate independently PASSes and the user accepts the exact task, retire its **entire `tasks/<task-id>/` directory in the same closure workflow**, without waiting for the next task or another cleanup request. Preserve deliverables/reusable tests, write an external closure receipt, check workers and dependencies, perform guarded retirement and verify the directory is absent. **Never mark `TASK_CLOSED` or report full completion while the directory exists.** Invoke `python3 scripts/retire-accepted-task.py --repo <king-of-tokyo-root> --task <task-id> --apply --confirm-user-approval --confirm-workers-quiescent` after read-only preflight. This guarded operation is implemented and tested; if any precondition fails, report `RETIREMENT_PENDING` and preserve the folder. The QA-only cleanup command does not retire whole directories. Do not claim a background scheduler exists. Incomplete, blocked or unaccepted tasks remain untouched.
+- **King of Tokyo screenshot session boundary:** Before any QA worker hands off or the coordinator ends a session, inspect its captured UI screenshots, retain concise textual review findings, then remove its disposable screenshots. The project provides `python3 scripts/cleanup-qa-screenshots.py --apply` for untracked captures under `test-results/` and `tasks/*/{_qa,evidence}/`; verify a second dry run reports zero. Coordinate with active workers before applying the repository-wide command. Do not delete tracked golden images, product assets, or evidence still needed for mandatory unfinished gate verification; report `CLEANUP_BLOCKED` instead of a false PASS. This session-level screenshot policy is separate from guarded full-task retirement and does not authorize deleting unfinished task folders.
 - Hooks: optional reinforcement. Handler `scripts/lifecycle_hook.py`; events Stop/SessionStart/PreCompact/PostCompact/SubagentStop/SessionEnd/StopFailure (last Claude-only). Stop consults the queue and allows a truthful checkpoint/closure; SessionStart restores context; PreCompact/session-end write diagnostics; SubagentStop reconciles. Hooks never accept gate evidence, dispatch workers, approve irreversible actions, or reawaken a closed session. The agent must obey the full loop without hooks. See `docs/HOOKS-RUNTIME.md`.
 
 | Situation | How to handle it |

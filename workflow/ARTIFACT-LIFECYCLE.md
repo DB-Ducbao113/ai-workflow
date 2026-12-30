@@ -1,18 +1,84 @@
 # QA artifact lifecycle and post-acceptance cleanup
 
+## Implemented King of Tokyo whole-task retirement (2026-12-28)
+
+The guarded implementation is `scripts/retire-accepted-task.py`. The
+Orchestrator **must invoke it during the same closure operation**, not on the
+next day's task. It never infers acceptance from dates or a COMPLETE heading.
+
+```bash
+python3 scripts/retire-accepted-task.py --repo '/path/to/King Of Tokyo' --scan
+python3 scripts/retire-accepted-task.py --repo '/path/to/King Of Tokyo' --task <task-id>
+python3 scripts/retire-accepted-task.py --repo '/path/to/King Of Tokyo' --task <task-id> --apply --confirm-user-approval --confirm-workers-quiescent
+```
+
+The last command is permitted **only after** the actual user accepts that
+specific task, all applicable gates PASS, all workers are quiescent, reusable
+artifacts have been moved into product locations, and task dependencies are
+cleared. The task must have `STATUS.md` with `Technical closure: COMPLETE` and
+`Worker state: QUIESCENT`, task-specific `APPROVAL.md` with the actual approval
+source/quote, and `RETIREMENT-READY.md` with `Gate verification: PASS`,
+`Deliverables preserved: YES`, `Dependencies cleared: YES`,
+`Workers inactive: YES`, and `Ledger verification: PASS`. Existing canonical
+ledgers must additionally pass the real `execution-loop.py assert-complete`
+check. The tool refuses partial ledgers, symlinks, missing records, and blocked
+states. It writes an external receipt in `tasks-archive/` and deletes the exact
+task directory using descriptor-relative operations. `--scan` and default
+per-task invocation are read-only. A blocked preflight is `RETIREMENT_PENDING`.
+
+This is an **Orchestrator-invoked closeout operation**, not a background daemon
+or a retroactive license to delete historical tasks without acceptance.
+
+**King of Tokyo task-directory retention override (2026-12-26 user directive):**
+After a task is genuinely complete, independently verified, and accepted, the
+Orchestrator must also retire its entire `tasks/<task-id>/` working directory,
+not merely delete screenshots. First move any approved deliverables, reusable
+tests, product code, and indispensable records out of that task directory to
+their canonical project locations. Write a concise closure receipt outside the
+directory (for example `tasks-archive/<task-id>.md`, containing status,
+verification summary and paths to retained deliverables), then delete the task
+directory after confirming there are no active workers, blocked gates, pending
+rework, or references that still depend on files inside it. Never interpret a
+status heading saying “complete” as sufficient proof of closure. A cancelled
+or abandoned task requires an explicit disposal decision; it is not a completed
+task. The QA-only cleanup command below does not retire whole directories;
+use the separately implemented guarded `retire-accepted-task.py` closeout tool.
+It is Orchestrator-invoked, not a background scheduler. This override applies to King of Tokyo task
+folders; other projects retain their original minimal-record policy.
+
+**2026-12-28 clarification:** For King of Tokyo, retire an accepted, fully
+verified task at closure rather than waiting for the user to request cleanup or
+for a subsequent task intake. Use the dedicated guarded retirement tool above;
+report `RETIREMENT_PENDING` when its checks fail. A task with any unresolved
+gate, missing acceptance, active worker, or retained dependency is ineligible.
+
+**Mandatory closeout gate (King of Tokyo):** `TASK_CLOSED` is forbidden while
+`tasks/<task-id>/` still exists after acceptance. The Orchestrator MUST run
+retirement in the same closeout operation, verify that the exact directory is
+absent, and include the external receipt path in its report. If retirement is
+blocked or the safe retirement implementation is unavailable, the outcome MUST
+be `RETIREMENT_PENDING`, never `COMPLETE` or `CLEANED`. This requirement cannot
+be waived by a worker, a passing QA report, or opening another task. Preserve
+product source, approved deliverables, reusable regression tests and essential
+audit information before deletion. Do not use a generic recursive deletion
+command as a substitute for a guarded, verified retirement operation.
+
 **Canonical policy.** Applies to every Orchestrator, implementation worker, QA worker, specialist, CI runner and report generator. This policy does not replace Gate 7 or the [execution loop](EXECUTION-LOOP.md). Deleting evidence is forbidden while a task is open, in rework, not independently verified, pending acceptance, or while an active worker can still write into its QA directories.
 
 ## State machine
 
 ```text
-TASK_IN_PROGRESS → QA_EVIDENCE_NEEDED → TECHNICALLY_COMPLETE
+King of Tokyo: TASK_IN_PROGRESS → QA_EVIDENCE_NEEDED → TECHNICALLY_COMPLETE
+  → USER_APPROVED → RETIREMENT_PREFLIGHT → RETIRED → TASK_CLOSED
+
+Other projects: TASK_IN_PROGRESS → QA_EVIDENCE_NEEDED → TECHNICALLY_COMPLETE
   → USER_APPROVED → NEXT_TASK_OPENED → CLEANUP_PREFLIGHT → CLEANED
 
 REWORK / BLOCKED / WAITING_USER / ACTIVE_WORKER
   → RETAIN_EVIDENCE, DO_NOT_CLEAN
 ```
 
-`TECHNICALLY_COMPLETE` alone does not authorize cleanup. Approval alone does not authorize cleanup. Merely opening another chat is not a new task. **Both an actual user acceptance of the specific task and a real next task intake must exist.** The user has authorized the general cleanup policy; do not ask for a second cleanup approval each time these two task-specific conditions have been established. Store the source of actual user acceptance instead of fabricating consent. If a task is unfinished but the user opens a separate task, retain its evidence until it is accepted or explicitly disposed of under its own authorized decision.
+`TECHNICALLY_COMPLETE` alone does not authorize cleanup. Approval alone does not authorize cleanup. Merely opening another chat is not a new task. **For King of Tokyo, actual acceptance plus complete verified gates triggers immediate whole-task retirement; no next-task intake is required.** For other projects using the legacy QA-only cleanup command, both task-specific acceptance and a real next-task intake remain required. The user has authorized the general cleanup policy; do not ask for a second cleanup approval once the applicable task-specific conditions are established. Store the source of actual user acceptance instead of fabricating consent. If a task is unfinished but the user opens a separate task, retain its evidence until it is accepted or explicitly disposed of under its own authorized decision.
 
 ## Artifact classes and owner
 

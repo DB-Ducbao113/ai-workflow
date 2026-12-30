@@ -8,5 +8,6 @@ dist/chatgpt-skills/
 # Python verification caches
 __pycache__/
 *.py[cod]
+tooling/gltf-validator/node_modules/
 # Domain packs are optional local installations, not main-branch sources.
 skills-it/skills/

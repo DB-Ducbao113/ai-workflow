@@ -1,0 +1,9 @@
+{
+  "name": "ai-workflow-gltf-validator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pinned Khronos glTF Validator for offline GLB acceptance",
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

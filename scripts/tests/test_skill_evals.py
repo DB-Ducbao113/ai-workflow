@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import uuid
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location("skill_evals", Path(__file__).resolve().parents[1] / "skill-evals.py")
 evals = importlib.util.module_from_spec(SPEC)
@@ -41,6 +42,7 @@ class SkillEvaluationTests(unittest.TestCase):
     def test_response_review_passes_and_plan_hides_rubric_from_input(self):
         result = self.report()
         self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["skills"]["sample"], {"PASS": 1, "FAIL": 0, "NOT_RUN": 0})
         data = (self.run_dir / self.plan["cases"][0]["input"]).read_text()
         self.assertNotIn("not exposed", data)
         self.assertNotIn("expectations", data)
@@ -138,6 +140,56 @@ class SkillEvaluationTests(unittest.TestCase):
         finally:
             import shutil
             shutil.rmtree(out, ignore_errors=True)
+
+    def test_registered_suite_covers_every_installed_skill(self):
+        records = evals.registered_skills()
+        plan = evals.prepare(None, self.root / "registered", [], registered=True)
+        self.assertEqual(len(plan["sources"]), len(records))
+        for source in plan["sources"]:
+            prompts = [json.loads((self.root / "registered" / case["input"]).read_text())["prompt"]
+                       for case in plan["cases"] if case["key"].startswith(source["skill"] + "/")]
+            self.assertGreaterEqual(len(set(prompts)), 2, source["skill"])
+        self.assertEqual(evals.validate_plan(self.root / "registered", plan), [])
+
+        plan["cases"].pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete registered"):
+            evals.validate_plan(self.root / "registered", plan)
+
+    def test_registered_subset_and_source_removal(self):
+        name = evals.registered_skills()[0].name
+        key = name + "/" + str(evals.collect(evals.registered_skills()[0])[2][0]["id"])
+        run = self.root / "subset"
+        plan = evals.prepare(None, run, [key], registered=True)
+        self.assertEqual([case["key"] for case in plan["cases"]], [key])
+        self.assertEqual(evals.validate_plan(run, plan), [])
+        plan["sources"].pop()
+        with self.assertRaisesRegex(ValueError, "Registry sources changed"):
+            evals.validate_plan(run, plan)
+
+    def test_supplement_requires_registered_path_and_detects_rubric_change(self):
+        local = self.skill / "evals/evals.json"
+        cases = json.loads(local.read_text())["evals"]
+        local.unlink()
+        supplement = self.root / "suite.json"
+        supplement.write_text(json.dumps({"sample": cases}))
+        with patch.object(evals, "SUPPLEMENT", supplement):
+            with self.assertRaisesRegex(ValueError, "No local evaluations"):
+                evals.collect(self.skill)
+            with patch.object(evals, "registered_skills", return_value=[self.skill]):
+                for inputs in [cases, cases + [dict(cases[0], id=2, prompt="  PLAN failed-save recovery. ")]]:
+                    supplement.write_text(json.dumps({"sample": inputs}))
+                    with self.assertRaisesRegex(ValueError, "two distinct prompts"):
+                        evals.prepare(None, self.root / "bad", [], registered=True)
+                run = self.root / "fallback"
+                cases.append(dict(cases[0], id=2, prompt="Recover after a timeout."))
+                supplement.write_text(json.dumps({"sample": cases}))
+                plan = evals.prepare(None, run, [], registered=True)
+                cases[0]["expectations"] = ["Changed rule"]
+                supplement.write_text(json.dumps({"sample": cases}))
+                self.assertIn("sample", evals.validate_plan(run, plan))
+                supplement.write_text("{}")
+                with self.assertRaisesRegex(ValueError, "Missing evaluations"):
+                    evals.collect(self.skill)
 
     def test_required_fixture_is_bound_to_run(self):
         data = json.loads((self.skill / "evals/evals.json").read_text())

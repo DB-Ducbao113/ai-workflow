@@ -27,6 +27,7 @@ Read this file before routing a task. The canonical workflow is [MASTER-WORKFLOW
 - **User decisions remain with the user:** respect approved architecture, design direction, risky operations and publication boundaries. Internal technical checks still require independent evidence.
 - **Language policy:** normative skill prose, evaluation instructions and references are written in English. Raw user requests and historical evidence may preserve their source language.
 - **Mandatory final report after every task:** use the four-part [Task Closeout Contract](workflow/TASK-CLOSEOUT-CONTRACT.md) in the user's language: plan complete YES/NO with counts; PASS/FAIL/BLOCKED/NOT_RUN per part; exact reason for stopping; exact support needed or next action. An incomplete task must never be reported as complete. Validate durable reports with scripts/verify-task-final-report.py.
+- **Mandatory King of Tokyo task retirement:** Once all applicable gates independently PASS and the user accepts the task, the Orchestrator MUST invoke `scripts/retire-accepted-task.py` to retire the entire `tasks/<task-id>/` directory **in that same closure workflow**, without waiting for another task or a cleanup reminder. First preserve approved deliverables/reusable tests and write a closure receipt outside `tasks/`; verify no active workers, blocked work or retained dependencies. Do not report final closure while the directory remains: mark `RETIREMENT_PENDING` and continue remediation. Never delete incomplete, unaccepted or active tasks. See `workflow/ARTIFACT-LIFECYCLE.md`. This is a guarded Orchestrator-invoked operation, not a background daemon.
 
 ## Commands and packages
 
@@ -62,6 +63,7 @@ independent checker. Verify source hashes with
 - [Worker guards](workflow/WORKER-GUARDS.md) — acceptance and recovery.
 - [Task closeout](workflow/TASK-CLOSEOUT-CONTRACT.md) — mandatory end-of-task reporting and truthful partial completion.
 - [Video production](workflow/VIDEO-PRODUCTION-CONTRACT.md) — mandatory motion/audio/visual review and resumable film artifacts.
+- [Blender → GLB → web 3D](workflow/BLENDER-GLB-WEB-PIPELINE.md) — editable 3D asset authoring, glTF export, compression, Three.js decoders and measured browser/mobile performance.
 - [Pack catalog](packs/CATALOG.json) — source branch, pinned commit, specialist IDs.
 - [Security policy](SECURITY.md) — safe handling and publication.
 
